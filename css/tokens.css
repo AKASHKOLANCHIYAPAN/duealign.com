@@ -1,0 +1,69 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   DUEALIGN × ATLAS STUDIO — Design System Tokens
+   Architectural Editorial Minimalism · Warm Off-White & Deep Obsidian
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Surface & Canvas Architecture ── */
+  --canvas:           #F8F8F6;
+  --surface:          #FFFFFF;
+  --surface-subtle:   #F2F2EE;
+  --obsidian:         #0D0D0F;
+  --obsidian-elev:    #16161A;
+
+  /* ── Ink Hierarchy ── */
+  --ink:              #0D0D0F;
+  --ink-secondary:    #5A5A62;
+  --ink-muted:        #74747E;
+  --ink-on-dark:      #FFFFFF;
+  --ink-on-dark-sub:  rgba(255, 255, 255, 0.66);
+  --ink-on-dark-mute: rgba(255, 255, 255, 0.44);
+
+  /* ── DueAlign Core Brand Accent (AA/AAA Contrast Refined) ── */
+  --accent:           #2563EB;
+  --accent-strong:    #1D4ED8;
+  --accent-ink:       #1D4ED8;
+  --accent-soft:      rgba(37, 99, 235, 0.08);
+  --accent-border:    rgba(37, 99, 235, 0.24);
+  --accent-glow:      rgba(37, 99, 235, 0.16);
+
+  /* ── Status / Semantic Colors ── */
+  --status-green:     #15803D;
+  --status-green-bg:  #ECFDF3;
+  --status-green-bd:  rgba(21, 128, 61, 0.22);
+  --status-amber-bg:  #FFFBEB;
+  --status-amber-bd:  #FDE68A;
+  --status-amber-ink: #92400E;
+
+  /* ── Architectural Hairlines ── */
+  --hairline:         rgba(13, 13, 15, 0.08);
+  --hairline-strong:  rgba(13, 13, 15, 0.16);
+  --hairline-dark:    rgba(255, 255, 255, 0.1);
+  --hairline-dark-hi: rgba(255, 255, 255, 0.22);
+
+  /* ── Typography Families ── */
+  --font-display:     'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── Motion Curves & Durations ── */
+  --ease-roll:        cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-reveal:      cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-roll:         0.35s;
+  --dur-reveal:       0.7s;
+  --dur-fast:         0.2s;
+
+  /* ── Layout & Radii ── */
+  --max-w:            1320px;
+  --gutter:           clamp(20px, 4vw, 56px);
+  --nav-h:            76px;
+  --radius-xs:        6px;
+  --radius-sm:        10px;
+  --radius-md:        16px;
+  --radius-lg:        24px;
+  --radius-pill:      9999px;
+
+  /* ── Tactile Elevation ── */
+  --shadow-soft:      0 1px 2px rgba(13, 13, 15, 0.04), 0 12px 32px rgba(13, 13, 15, 0.06);
+  --shadow-card:      0 1px 3px rgba(13, 13, 15, 0.04), 0 20px 44px rgba(13, 13, 15, 0.07);
+}
