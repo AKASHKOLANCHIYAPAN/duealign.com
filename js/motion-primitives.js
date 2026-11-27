@@ -1,5 +1,5 @@
 /**
- * DUEALIGN × ATLAS STUDIO — Reusable Motion & Interaction Primitives
+ * DUEALIGN × ATLAS STUDIO — Motion & Interaction Primitives
  * Zero-dependency, 60fps GPU-accelerated primitives with prefers-reduced-motion support.
  */
 (function (global) {
@@ -10,7 +10,7 @@
 
   /**
    * 1. RollingLink
-   * Hydrates `[data-rolling]` elements with a dual-layer vertical text swap
+   * Hydrates `[data-rolling]` elements with Atlas Studio's dual-layer vertical text swap
    * (`translateY(0%)` -> `translateY(-100%)`, 0.35s cubic-bezier(0.22, 1, 0.36, 1)).
    */
   class RollingLink {
@@ -50,7 +50,7 @@
   /**
    * 2. ScrollRevealText
    * Splits manifesto text inside `[data-scroll-scrub]` into word spans and
-   * interpolates opacity from `0.18` to `1.0` directly from scroll progress.
+   * illuminates opacity from `0.20` to `1.0` directly from scroll progress.
    */
   class ScrollRevealText {
     constructor(container) {
@@ -105,9 +105,8 @@
       const rect = this.container.getBoundingClientRect();
       const vh = window.innerHeight || 800;
 
-      // Start illuminating as the block enters bottom 85% of viewport, finish around top 28%
-      const startY = vh * 0.86;
-      const endY = vh * 0.24 - rect.height * 0.35;
+      const startY = vh * 0.85;
+      const endY = vh * 0.25 - rect.height * 0.35;
       const rawProgress = (startY - rect.top) / Math.max(startY - endY, 1);
       const progress = Math.min(Math.max(rawProgress, 0), 1);
 
@@ -117,7 +116,7 @@
       this.words.forEach((wordEl, idx) => {
         const threshold = (idx / Math.max(total - 1, 1)) * (1 - windowSpan);
         const local = Math.min(Math.max((progress - threshold) / windowSpan, 0), 1);
-        const opacity = 0.18 + local * 0.82;
+        const opacity = 0.2 + local * 0.8;
         wordEl.style.opacity = opacity.toFixed(3);
       });
     }
@@ -168,7 +167,6 @@
 
             const tick = (now) => {
               const t = Math.min((now - start) / duration, 1);
-              // Smooth expo out curve matching [0.16, 1, 0.3, 1]
               const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
               const current = target * eased;
               el.textContent = formatValue(current, decimals, prefix, suffix);
@@ -183,7 +181,7 @@
             obs.unobserve(el);
           });
         },
-        { threshold: 0.35 }
+        { threshold: 0.3 }
       );
 
       elements.forEach((el) => obs.observe(el));
@@ -192,8 +190,8 @@
 
   /**
    * 4. IndexedServices
-   * Accessible `[ 01 ]` – `[ 0N ]` service switcher with zero-CLS grid cross-fade,
-   * Back / Next controls, and Up/Down arrow keyboard navigation.
+   * Interactive `[ 01 ]` – `[ 07 ]` service switcher supporting click, desktop hover,
+   * Back / Next controls, and Up/Down arrow keys with zero CLS.
    */
   class IndexedServices {
     constructor(container) {
@@ -214,6 +212,9 @@
     bind() {
       this.tabs.forEach((tab, idx) => {
         tab.addEventListener('click', () => this.activate(idx, false));
+        tab.addEventListener('mouseenter', () => {
+          if (window.innerWidth > 1100) this.activate(idx, false);
+        });
         tab.addEventListener('keydown', (e) => {
           if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
             e.preventDefault();
@@ -271,8 +272,7 @@
 
   /**
    * 5. InfiniteMarquee
-   * Clones the primary `.marquee-group` once inside `.marquee-track` so the
-   * GPU `translate3d(-50%, 0, 0)` loop stays seamless at all viewport sizes.
+   * Seamless GPU infinite loop via duplicated track group.
    */
   class InfiniteMarquee {
     static initAll(root = document) {
@@ -291,7 +291,7 @@
 
   /**
    * 6. MaskedReveal
-   * Subtle upward entrance reveals (`y: 24px -> 0`, `opacity: 0 -> 1`, 60ms stagger).
+   * Subtle upward section & card reveals (`y: 22px -> 0`, 60ms stagger).
    */
   class MaskedReveal {
     static initAll(root = document) {
@@ -318,12 +318,11 @@
             obs.unobserve(target);
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
       );
 
       nodes.forEach((n) => obs.observe(n));
 
-      // Safety check for nodes already visible on initial load
       setTimeout(() => {
         nodes.forEach((n) => {
           const r = n.getBoundingClientRect();
@@ -338,8 +337,7 @@
 
   /**
    * 7. CarouselSlider
-   * Tactile horizontal slider with `Back / Next` controls, dot navigation,
-   * and live `[ 01 / 0N ]` slide index updates.
+   * Horizontal slider with `Back / Next` controls and dot navigation.
    */
   class CarouselSlider {
     constructor(container) {

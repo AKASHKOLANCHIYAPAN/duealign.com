@@ -20,15 +20,14 @@
 
   <link rel="canonical" href="https://duealign.com" />
 
-  <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="logo.jpeg" />
   <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg" />
   <link rel="apple-touch-icon" href="logo.jpeg" />
 
-  <!-- Editorial Typography Pairing: Plus Jakarta Sans · Inter · JetBrains Mono -->
+  <!-- Matched Atlas Studio Typography: Golos Text + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -41,7 +40,7 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════
-       1. MINIMAL FLOATING / STICKY NAVBAR
+       1. NAVBAR (Matched to Atlas Studio Top Bar)
   ═══════════════════════════════════════════════════════════════ -->
   <header class="site-header" id="navbar">
     <nav class="nav-shell" aria-label="Main navigation">
@@ -57,18 +56,24 @@
       </a>
 
       <ul class="nav-links" role="list">
+        <li><a href="#about" class="nav-link" data-rolling><span data-rolling-text>About</span></a></li>
+        <li><a href="#our-work" class="nav-link" data-rolling><span data-rolling-text>Work</span></a></li>
         <li><a href="#services" class="nav-link" data-rolling><span data-rolling-text>Services</span></a></li>
-        <li><a href="#how-we-work" class="nav-link" data-rolling><span data-rolling-text>How We Work</span></a></li>
-        <li><a href="#our-work" class="nav-link" data-rolling><span data-rolling-text>Our Work</span></a></li>
+        <li><a href="#how-we-work" class="nav-link" data-rolling><span data-rolling-text>Process</span></a></li>
         <li><a href="#plans" class="nav-link" data-rolling><span data-rolling-text>Pricing</span></a></li>
         <li><a href="#team" class="nav-link" data-rolling><span data-rolling-text>Team</span></a></li>
         <li><a href="#join-team" class="nav-link" data-rolling><span data-rolling-text>Careers</span></a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="#contact" class="btn-pill btn-pill--primary btn-pill--nav" id="navCta" data-rolling>
+        <a href="#contact" class="atlas-btn atlas-btn--dark" id="navCta" data-rolling>
           <span data-rolling-text>Let's Talk</span>
-          <span class="rolling-link__arrow" aria-hidden="true">→</span>
+          <span class="atlas-btn__circle atlas-btn__circle--white" aria-hidden="true">
+            <span class="atlas-btn__arrow-track">
+              <span class="atlas-btn__arrow-main">↗</span>
+              <span class="atlas-btn__arrow-clone">↗</span>
+            </span>
+          </span>
         </a>
         <button class="nav-toggle" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
           <span class="nav-toggle__line"></span>
@@ -79,35 +84,36 @@
     </nav>
 
     <div class="mobile-drawer" id="mobileNav" aria-hidden="true">
-      <a href="#services" class="mobile-drawer__link">Services <span>[ 01 ]</span></a>
-      <a href="#how-we-work" class="mobile-drawer__link">How We Work <span>[ 02 ]</span></a>
-      <a href="#our-work" class="mobile-drawer__link">Our Work <span>[ 03 ]</span></a>
-      <a href="#plans" class="mobile-drawer__link">Pricing <span>[ 04 ]</span></a>
-      <a href="#team" class="mobile-drawer__link">Team <span>[ 05 ]</span></a>
-      <a href="#join-team" class="mobile-drawer__link">Careers / Join Us <span>[ 06 ]</span></a>
-      <a href="#contact" class="btn-pill btn-pill--primary mobile-drawer__cta">Let's Talk →</a>
+      <a href="#about" class="mobile-drawer__link">About <span>[ 01 ]</span></a>
+      <a href="#our-work" class="mobile-drawer__link">Our Work <span>[ 02 ]</span></a>
+      <a href="#services" class="mobile-drawer__link">Services <span>[ 03 ]</span></a>
+      <a href="#how-we-work" class="mobile-drawer__link">How We Work <span>[ 04 ]</span></a>
+      <a href="#plans" class="mobile-drawer__link">Pricing <span>[ 05 ]</span></a>
+      <a href="#team" class="mobile-drawer__link">Team <span>[ 06 ]</span></a>
+      <a href="#join-team" class="mobile-drawer__link">Careers / Join Us <span>[ 07 ]</span></a>
+      <a href="#contact" class="atlas-btn mobile-drawer__cta">
+        <span>Let's Talk</span>
+        <span class="atlas-btn__circle" aria-hidden="true">↗</span>
+      </a>
     </div>
   </header>
 
   <main id="home">
 
     <!-- ═══════════════════════════════════════════════════════════════
-         2. EDITORIAL HERO + PROOF CAROUSEL + 3-STEP COST ESTIMATOR
+         2. HERO SECTION (Atlas Dark Canvas + Slideshow + 3-Step Estimator)
     ═══════════════════════════════════════════════════════════════ -->
-    <section class="hero-band" aria-labelledby="heroTitle">
-      <div class="container">
-        <div class="hero-top-meta">
-          <div class="hero-brand-pill">
-            <img src="logo.jpeg" alt="DueAlign Studio Emblem" />
-            <span class="bracket-eyebrow">[REMOTE AGENCY · EST. 2026]</span>
-          </div>
-          <span class="bracket-eyebrow">[TWO MINDS, ONE VISION]</span>
-        </div>
+    <section class="section-band hero-band" aria-labelledby="heroTitle">
+      <div class="rail-frame rail-frame--hero">
+        <div class="hero-top-grid">
+          <!-- Left Hero Editorial Column -->
+          <div class="hero-left">
+            <div class="hero-eyebrow-row">
+              <span class="atlas-tag">[REMOTE AGENCY · EST. 2026]</span>
+              <span class="atlas-index">TWO MINDS, ONE VISION</span>
+            </div>
 
-        <div class="hero-grid">
-          <!-- Left Editorial Column -->
-          <div class="hero-editorial">
-            <h1 class="display-xl" id="heroTitle">
+            <h1 class="display-hero" id="heroTitle">
               We Build Websites,<br />
               <span class="text-accent">Automate Your Work</span><br />
               &amp; Design What Sells.
@@ -117,345 +123,412 @@
               DueAlign is a small remote team that handles your website, branding, AI automation, and content — so you can focus on running your business. We keep things simple, deliver on time, and actually care about your results.
             </p>
 
-            <p class="hero-trust-banner">
+            <p class="hero-trust-line">
               <strong>Trusted by startups, businesses &amp; individuals</strong> who want real work done without the runaround.
             </p>
 
-            <div class="hero-actions">
-              <a href="#contact" class="btn-pill btn-pill--accent" data-rolling>
+            <div class="hero-cta-row">
+              <a href="#contact" class="atlas-btn" data-rolling>
                 <span data-rolling-text>Start a Project</span>
-                <span class="rolling-link__arrow" aria-hidden="true">→</span>
+                <span class="atlas-btn__circle" aria-hidden="true">
+                  <span class="atlas-btn__arrow-track">
+                    <span class="atlas-btn__arrow-main">↗</span>
+                    <span class="atlas-btn__arrow-clone">↗</span>
+                  </span>
+                </span>
               </a>
-              <a href="#services" class="btn-pill btn-pill--outline" data-rolling>
-                <span data-rolling-text>See What We Do</span>
-                <span aria-hidden="true">↓</span>
+
+              <a href="#services" class="atlas-btn atlas-btn--ghost" data-rolling>
+                <span data-rolling-text>See What We Do ↓</span>
               </a>
             </div>
 
-            <a href="mailto:duealigntechsolution@gmail.com" class="hero-direct-email" aria-label="Email DueAlign" data-rolling>
+            <!-- Atlas Rating Badge -->
+            <div class="atlas-rating-pill">
+              <div class="rating-avatars" aria-hidden="true">
+                <span class="rating-avatar av-a">JK</span>
+                <span class="rating-avatar av-b">RV</span>
+                <span class="rating-avatar av-c">PS</span>
+                <span class="rating-avatar av-d">AM</span>
+              </div>
+              <div>
+                <div class="rating-score">
+                  <span>4.9</span>
+                  <span class="rating-stars" aria-label="4.9 out of 5 stars">★★★★★</span>
+                </div>
+                <span class="rating-sub">Client Satisfaction · 18+ Projects Delivered</span>
+              </div>
+            </div>
+
+            <a href="mailto:duealigntechsolution@gmail.com" class="hero-email-row" aria-label="Email DueAlign" data-rolling>
               <img src="svc_content.png" alt="" aria-hidden="true" />
               <span data-rolling-text>duealigntechsolution@gmail.com</span>
             </a>
-
-            <!-- Hero Proof Showcase Carousel -->
-            <div class="hero-proof-module" data-carousel aria-label="Featured client proof showcase">
-              <div class="proof-head">
-                <span class="bracket-eyebrow">[RECENT DELIVERABLES]</span>
-                <div class="proof-controls">
-                  <button type="button" class="carousel-btn" data-slider-prev aria-label="Previous project">← Back</button>
-                  <span class="carousel-counter" data-slider-counter>01 / 03</span>
-                  <button type="button" class="carousel-btn" data-slider-next aria-label="Next project">Next →</button>
-                </div>
-              </div>
-              <div class="proof-viewport">
-                <div class="proof-track" data-slider-track>
-                  <article class="proof-slide" data-slider-slide>
-                    <div class="proof-slide__media">
-                      <img src="work_ministry.png" alt="CEFM Ministries full website preview" />
-                    </div>
-                    <div class="proof-slide__body">
-                      <div>
-                        <span class="bracket-index">[ 01 ] WEBSITE · RESPONSIVE</span>
-                        <h2 class="proof-slide__title">CEFM Ministries — Full Website</h2>
-                        <p class="proof-slide__meta">Complete global ministry platform with sermon library, event pages, and contact workflows.</p>
-                      </div>
-                      <div class="proof-slide__chips">
-                        <span class="chip-metric">+140% More Visitors</span>
-                        <span class="chip-metric">3x Faster Loading</span>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="proof-slide" data-slider-slide>
-                    <div class="proof-slide__media">
-                      <img src="work_portfolio.png" alt="Developer Portfolio Akash K preview" />
-                    </div>
-                    <div class="proof-slide__body">
-                      <div>
-                        <span class="bracket-index">[ 02 ] PORTFOLIO · UI DESIGN</span>
-                        <h2 class="proof-slide__title">Developer Portfolio — Akash K</h2>
-                        <p class="proof-slide__meta">Personal portfolio built for an AI Engineer and Full-Stack Developer — fast, animated, and clean.</p>
-                      </div>
-                      <div class="proof-slide__chips">
-                        <span class="chip-metric">Perfect Lighthouse Score</span>
-                        <span class="chip-metric">Premium Feel</span>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="proof-slide" data-slider-slide>
-                    <div class="proof-slide__media">
-                      <img src="work_ai.png" alt="AI Content Creator Agent preview" />
-                    </div>
-                    <div class="proof-slide__body">
-                      <div>
-                        <span class="bracket-index">[ 03 ] AI AGENT · PYTHON</span>
-                        <h2 class="proof-slide__title">AI Content Creator — Social Media Agent</h2>
-                        <p class="proof-slide__meta">Automated pipeline finding trending topics, generating posts &amp; visuals, and scheduling across 4 platforms.</p>
-                      </div>
-                      <div class="proof-slide__chips">
-                        <span class="chip-metric">Saves 20+ hrs/week</span>
-                        <span class="chip-metric">Fully Automated</span>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              </div>
-            </div>
           </div>
 
-          <!-- Right Column: Interactive 3-Step Project Cost Estimator -->
-          <aside class="estimator-panel" aria-label="Project cost estimator">
-            <div class="estimator-top">
-              <div>
-                <h2 class="estimator-title">Get a Quick Estimate</h2>
-                <p class="estimator-subtitle">Answer 3 questions — we'll show you what to expect</p>
-              </div>
-              <span class="estimator-badge">Free · No Commitment</span>
-            </div>
-
-            <!-- Step 1 -->
-            <div class="est-step" id="step1">
-              <p class="est-q">What do you need help with?</p>
-              <div class="est-options" id="serviceOptions">
-                <button type="button" class="est-opt" data-val="website">Website</button>
-                <button type="button" class="est-opt" data-val="app">Mobile App</button>
-                <button type="button" class="est-opt" data-val="ai">AI / Automation</button>
-                <button type="button" class="est-opt" data-val="design">UI/UX Design</button>
-                <button type="button" class="est-opt" data-val="content">Content Creation</button>
-                <button type="button" class="est-opt" data-val="graphic">Graphic / Branding</button>
-                <button type="button" class="est-opt" data-val="fullpackage">Full Package</button>
-              </div>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="est-step hidden" id="step2">
-              <p class="est-q">How big is your project?</p>
-              <div class="est-options" id="sizeOptions">
-                <button type="button" class="est-opt" data-val="small">Small — Just getting started</button>
-                <button type="button" class="est-opt" data-val="medium">Medium — Growing business</button>
-                <button type="button" class="est-opt" data-val="large">Large — Full-scale build</button>
-              </div>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="est-step hidden" id="step3">
-              <p class="est-q">When do you need it?</p>
-              <div class="est-options" id="urgencyOptions">
-                <button type="button" class="est-opt" data-val="asap">As soon as possible</button>
-                <button type="button" class="est-opt" data-val="month">Within a month</button>
-                <button type="button" class="est-opt" data-val="flexible">I'm flexible</button>
-              </div>
-            </div>
-
-            <!-- Result -->
-            <div class="est-result hidden" id="estResult" aria-live="polite">
-              <div class="est-result-grid">
-                <div class="est-result-item">
-                  <span class="est-result-label">Estimated Timeline</span>
-                  <span class="est-result-val" id="resTimeline">—</span>
-                </div>
-                <div class="est-result-item">
-                  <span class="est-result-label">Starting From</span>
-                  <span class="est-result-val" id="resPrice">—</span>
-                </div>
-                <div class="est-result-item">
-                  <span class="est-result-label">What's Included</span>
-                  <span class="est-result-val est-result-val--sm" id="resIncludes">—</span>
+          <!-- Right Hero Column: Atlas Slideshow + 3-Step Cost Estimator -->
+          <div class="hero-right">
+            <div class="hero-slideshow" data-carousel aria-label="Featured client outcomes slideshow">
+              <div class="slideshow-bar">
+                <span class="atlas-tag">[FEATURED RESULTS]</span>
+                <div class="slideshow-controls">
+                  <button type="button" class="atlas-mini-btn" data-slider-prev aria-label="Previous slide">← Back</button>
+                  <span class="slideshow-counter" data-slider-counter>01 / 03</span>
+                  <button type="button" class="atlas-mini-btn" data-slider-next aria-label="Next slide">Next →</button>
                 </div>
               </div>
-              <p class="est-note">
-                This is a rough idea — your actual quote will be custom. <a href="#contact" class="est-link">Talk to us for an exact number.</a>
-              </p>
-              <button type="button" class="est-restart" id="restartBtn">← Start Over</button>
-            </div>
 
-            <div class="est-footer-bar">
-              <span class="est-step-counter" id="estStepCounter">STEP 01 / 03</span>
-              <div class="est-progress" id="estProgress" aria-hidden="true">
-                <span class="est-progress-dot active" id="dot1"></span>
-                <span class="est-progress-dot" id="dot2"></span>
-                <span class="est-progress-dot" id="dot3"></span>
+              <div class="slideshow-viewport">
+                <div class="slideshow-track" data-slider-track>
+                  <article class="hero-slide" data-slider-slide>
+                    <div class="hero-slide__media">
+                      <img src="work_ministry.png" alt="CEFM Ministries website" />
+                    </div>
+                    <div class="hero-slide__body">
+                      <span class="hero-slide__metric">+140% MORE VISITORS · 3X FASTER</span>
+                      <h2 class="hero-slide__title">CEFM Ministries — Full Website</h2>
+                      <p class="hero-slide__desc">Global ministry website with sermon library, event pages, and responsive contact system.</p>
+                    </div>
+                  </article>
+
+                  <article class="hero-slide" data-slider-slide>
+                    <div class="hero-slide__media">
+                      <img src="work_portfolio.png" alt="Developer portfolio Akash K" />
+                    </div>
+                    <div class="hero-slide__body">
+                      <span class="hero-slide__metric">PERFECT LIGHTHOUSE SCORE</span>
+                      <h2 class="hero-slide__title">Developer Portfolio — Akash K</h2>
+                      <p class="hero-slide__desc">Personal portfolio for an AI Engineer and Full-Stack Developer — fast, animated, and clean.</p>
+                    </div>
+                  </article>
+
+                  <article class="hero-slide" data-slider-slide>
+                    <div class="hero-slide__media">
+                      <img src="work_ai.png" alt="AI Content Creator Agent" />
+                    </div>
+                    <div class="hero-slide__body">
+                      <span class="hero-slide__metric">SAVES 20+ HRS/WEEK · 4 PLATFORMS</span>
+                      <h2 class="hero-slide__title">AI Content Creator — Social Agent</h2>
+                      <p class="hero-slide__desc">Automated AI pipeline finding trending topics, writing posts, creating visuals, and scheduling.</p>
+                    </div>
+                  </article>
+                </div>
               </div>
             </div>
-          </aside>
+
+            <!-- Interactive 3-Step Project Cost Estimator -->
+            <aside class="estimator-panel" aria-label="Project cost estimator">
+              <div class="estimator-top">
+                <div>
+                  <h2 class="estimator-title">Get a Quick Estimate</h2>
+                  <p class="estimator-sub">Answer 3 questions — we'll show you what to expect</p>
+                </div>
+                <span class="estimator-badge">Free · No Commitment</span>
+              </div>
+
+              <div class="est-step" id="step1">
+                <p class="est-q">What do you need help with?</p>
+                <div class="est-options" id="serviceOptions">
+                  <button type="button" class="est-opt" data-val="website">Website</button>
+                  <button type="button" class="est-opt" data-val="app">Mobile App</button>
+                  <button type="button" class="est-opt" data-val="ai">AI / Automation</button>
+                  <button type="button" class="est-opt" data-val="design">UI/UX Design</button>
+                  <button type="button" class="est-opt" data-val="content">Content Creation</button>
+                  <button type="button" class="est-opt" data-val="graphic">Graphic / Branding</button>
+                  <button type="button" class="est-opt" data-val="fullpackage">Full Package</button>
+                </div>
+              </div>
+
+              <div class="est-step hidden" id="step2">
+                <p class="est-q">How big is your project?</p>
+                <div class="est-options" id="sizeOptions">
+                  <button type="button" class="est-opt" data-val="small">Small — Just getting started</button>
+                  <button type="button" class="est-opt" data-val="medium">Medium — Growing business</button>
+                  <button type="button" class="est-opt" data-val="large">Large — Full-scale build</button>
+                </div>
+              </div>
+
+              <div class="est-step hidden" id="step3">
+                <p class="est-q">When do you need it?</p>
+                <div class="est-options" id="urgencyOptions">
+                  <button type="button" class="est-opt" data-val="asap">As soon as possible</button>
+                  <button type="button" class="est-opt" data-val="month">Within a month</button>
+                  <button type="button" class="est-opt" data-val="flexible">I'm flexible</button>
+                </div>
+              </div>
+
+              <div class="est-result hidden" id="estResult" aria-live="polite">
+                <div class="est-result-grid">
+                  <div class="est-result-item">
+                    <span class="est-result-label">Estimated Timeline</span>
+                    <span class="est-result-val" id="resTimeline">—</span>
+                  </div>
+                  <div class="est-result-item">
+                    <span class="est-result-label">Starting From</span>
+                    <span class="est-result-val" id="resPrice">—</span>
+                  </div>
+                  <div class="est-result-item est-result-item--full">
+                    <span class="est-result-label">What's Included</span>
+                    <span class="est-result-val est-result-val--sm" id="resIncludes">—</span>
+                  </div>
+                </div>
+                <p class="est-note">
+                  This is a rough idea — your actual quote will be custom. <a href="#contact" class="est-link">Talk to us for an exact number.</a>
+                </p>
+                <button type="button" class="est-restart" id="restartBtn">← Start Over</button>
+              </div>
+
+              <div class="est-footer-bar">
+                <span class="est-step-counter" id="estStepCounter">STEP 01 / 03</span>
+                <div class="est-progress" id="estProgress" aria-hidden="true">
+                  <span class="est-progress-dot active" id="dot1"></span>
+                  <span class="est-progress-dot" id="dot2"></span>
+                  <span class="est-progress-dot" id="dot3"></span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Atlas Bottom Hero Discipline Bar -->
+        <div class="hero-bottom-strip">
+          <div class="service-dot-list">
+            <span class="service-dot-item">Web Development</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span class="service-dot-item">AI Automation</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span class="service-dot-item">UI/UX Design</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span class="service-dot-item">Content &amp; Branding</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span class="service-dot-item">Mobile Apps</span>
+          </div>
+          <span class="atlas-index">100% REMOTE · INDIA</span>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         3. INFINITE MARQUEE / DISCIPLINE STRIP
+         3. TICKER SECTION (#111317 Band)
     ═══════════════════════════════════════════════════════════════ -->
-    <div class="marquee-band" data-marquee aria-label="DueAlign core capabilities">
+    <div class="marquee-band" data-marquee aria-label="DueAlign core disciplines">
       <div class="marquee-viewport">
         <div class="marquee-track">
           <div class="marquee-group">
-            <span class="marquee-item">Website &amp; Web App Development <span class="marquee-sep" aria-hidden="true">◆</span></span>
-            <span class="marquee-item">AI Tools &amp; Workflow Automation <span class="marquee-sep" aria-hidden="true">◆</span></span>
-            <span class="marquee-item">UI/UX Design <span class="marquee-sep" aria-hidden="true">◆</span></span>
-            <span class="marquee-item">Content Creation <span class="marquee-sep" aria-hidden="true">◆</span></span>
-            <span class="marquee-item">Graphic Design &amp; Branding <span class="marquee-sep" aria-hidden="true">◆</span></span>
-            <span class="marquee-item">Dedicated Remote Team <span class="marquee-sep" aria-hidden="true">◆</span></span>
-            <span class="marquee-item">Mobile App Development <span class="marquee-sep" aria-hidden="true">◆</span></span>
+            <span class="marquee-item">Website &amp; Web App Development <span class="marquee-dot" aria-hidden="true"></span></span>
+            <span class="marquee-item">AI Tools &amp; Workflow Automation <span class="marquee-dot" aria-hidden="true"></span></span>
+            <span class="marquee-item">UI/UX Design <span class="marquee-dot" aria-hidden="true"></span></span>
+            <span class="marquee-item">Content Creation <span class="marquee-dot" aria-hidden="true"></span></span>
+            <span class="marquee-item">Graphic Design &amp; Branding <span class="marquee-dot" aria-hidden="true"></span></span>
+            <span class="marquee-item">Dedicated Remote Team <span class="marquee-dot" aria-hidden="true"></span></span>
+            <span class="marquee-item">Mobile App Development <span class="marquee-dot" aria-hidden="true"></span></span>
           </div>
         </div>
       </div>
     </div>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         4. ABOUT + SCROLL-SCRUBBED MANIFESTO + KEY METRICS
+         4. ABOUT SECTION + SCROLL-SCRUBBED MANIFESTO
     ═══════════════════════════════════════════════════════════════ -->
-    <section class="section-band section-band--surface" id="about" aria-labelledby="trustTitle">
-      <div class="container">
-        <div class="manifesto-grid">
-          <div class="manifesto-side" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--accent">[ABOUT DUEALIGN]</span>
-            <h2 class="display-lg" id="trustTitle">
+    <section class="section-band" id="about" aria-labelledby="trustTitle">
+      <div class="rail-frame">
+        <div class="about-grid">
+          <div class="about-sticky-left" data-mask-reveal>
+            <span class="atlas-tag">[ABOUT DUEALIGN]</span>
+            <h2 class="display-section" id="trustTitle">
               A Remote Team That <span class="text-accent">Actually Gets Things Done.</span>
             </h2>
-          </div>
-
-          <div data-scroll-scrub>
-            <p class="manifesto-text" data-scrub-paragraph>
-              We're Akash and Praveen — two people who started DueAlign because we were tired of seeing businesses overpay for slow, overcomplex agencies that don't communicate.
-            </p>
-            <p class="manifesto-text manifesto-text--sub" data-scrub-paragraph>
-              We work remotely, respond fast, and treat every project like it's our own. Whether you need a simple website or a full AI-powered workflow, we'll figure it out together and build something you're proud of.
-            </p>
-          </div>
-        </div>
-
-        <div class="about-principles">
-          <div class="principle-card" data-mask-reveal>
-            <img src="svc_remote.png" alt="Remote team" />
-            <div>
-              <strong>We work 100% remotely</strong>
-              <p>No office visits needed. Everything happens online — fast and smoothly.</p>
-            </div>
-          </div>
-
-          <div class="principle-card" data-mask-reveal>
-            <img src="svc_web.png" alt="On time delivery" />
-            <div>
-              <strong>We actually meet deadlines</strong>
-              <p>We set realistic timelines and stick to them. No excuses, no ghosting.</p>
-            </div>
-          </div>
-
-          <div class="about-cta-wrap" data-mask-reveal>
-            <a href="#contact" class="btn-pill btn-pill--primary" data-rolling>
+            <a href="#contact" class="atlas-btn" data-rolling>
               <span data-rolling-text>Work With Us</span>
-              <span class="rolling-link__arrow" aria-hidden="true">→</span>
+              <span class="atlas-btn__circle" aria-hidden="true">
+                <span class="atlas-btn__arrow-track">
+                  <span class="atlas-btn__arrow-main">↗</span>
+                  <span class="atlas-btn__arrow-clone">↗</span>
+                </span>
+              </span>
             </a>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Viewport Odometer Metrics Band -->
-    <section class="metrics-band" aria-label="Key numbers">
-      <div class="container">
-        <div class="metrics-grid">
-          <div class="metric-cell" data-mask-reveal>
-            <div class="metric-value" data-count="18" data-suffix="+">0+</div>
-            <span class="metric-label">Projects Delivered</span>
-          </div>
-          <div class="metric-cell" data-mask-reveal>
-            <div class="metric-value" data-count="100" data-suffix="%">0%</div>
-            <span class="metric-label">On-Time Delivery</span>
-          </div>
-          <div class="metric-cell" data-mask-reveal>
-            <div class="metric-value">
-              <span data-count="4.9" data-decimals="1">0.0</span><small>/5</small>
+          <div class="about-right">
+            <div data-scroll-scrub>
+              <p class="manifesto-copy" data-scrub-paragraph>
+                We're Akash and Praveen — two people who started DueAlign because we were tired of seeing businesses overpay for slow, overcomplex agencies that don't communicate.
+              </p>
+              <p class="manifesto-copy manifesto-copy--sub" data-scrub-paragraph>
+                We work remotely, respond fast, and treat every project like it's our own. Whether you need a simple website or a full AI-powered workflow, we'll figure it out together and build something you're proud of.
+              </p>
             </div>
-            <span class="metric-label">Client Satisfaction</span>
-          </div>
-          <div class="metric-cell" data-mask-reveal>
-            <div class="metric-value">
-              <span data-count="2" data-prefix="&lt;">&lt;0</span><small>hrs</small>
+
+            <div class="about-cards-row">
+              <div class="principle-card" data-mask-reveal>
+                <img src="svc_remote.png" alt="Remote team" />
+                <div>
+                  <strong>We work 100% remotely</strong>
+                  <p>No office visits needed. Everything happens online — fast and smoothly.</p>
+                </div>
+              </div>
+
+              <div class="principle-card" data-mask-reveal>
+                <img src="svc_web.png" alt="On time delivery" />
+                <div>
+                  <strong>We actually meet deadlines</strong>
+                  <p>We set realistic timelines and stick to them. No excuses, no ghosting.</p>
+                </div>
+              </div>
             </div>
-            <span class="metric-label">Response Time</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         5. INTERACTIVE INDEXED SERVICES [ 01 ] – [ 07 ]
+         STAT SECTION (82px Golos Text Odometer Counters)
+    ═══════════════════════════════════════════════════════════════ -->
+    <section class="section-band" id="stats" aria-label="Key numbers">
+      <div class="rail-frame rail-frame--compact">
+        <div class="stats-grid">
+          <div class="stat-card" data-mask-reveal>
+            <div class="stat-odometer" data-count="18" data-suffix="+">0+</div>
+            <p class="stat-caption"><strong>Projects Delivered</strong>Websites, AI agents, apps, and brand systems launched cleanly.</p>
+          </div>
+          <div class="stat-card" data-mask-reveal>
+            <div class="stat-odometer" data-count="100" data-suffix="%">0%</div>
+            <p class="stat-caption"><strong>On-Time Delivery</strong>Realistic schedules kept with zero excuses and zero ghosting.</p>
+          </div>
+          <div class="stat-card" data-mask-reveal>
+            <div class="stat-odometer">
+              <span data-count="4.9" data-decimals="1">0.0</span><small>/5</small>
+            </div>
+            <p class="stat-caption"><strong>Client Satisfaction</strong>Trusted by startups, businesses, and individuals.</p>
+          </div>
+          <div class="stat-card" data-mask-reveal>
+            <div class="stat-odometer">
+              <span data-count="2" data-prefix="&lt;">&lt;0</span><small>hrs</small>
+            </div>
+            <p class="stat-caption"><strong>Response Time</strong>Direct communication every day with real updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         5. WORK SECTION [OUR WORK]
+    ═══════════════════════════════════════════════════════════════ -->
+    <section class="section-band" id="our-work" aria-labelledby="workTitle">
+      <div class="rail-frame">
+        <div class="work-split-layout">
+          <div class="work-sticky-head" data-mask-reveal>
+            <span class="atlas-tag">[OUR WORK]</span>
+            <h2 class="display-giant" id="workTitle">
+              Featured<br />Works
+            </h2>
+            <p class="body-copy">
+              We don't just talk about what we can do — here are actual projects we've completed for real clients.
+            </p>
+            <a href="#contact" class="atlas-btn" data-rolling>
+              <span data-rolling-text>Start Your Project</span>
+              <span class="atlas-btn__circle" aria-hidden="true">
+                <span class="atlas-btn__arrow-track">
+                  <span class="atlas-btn__arrow-main">↗</span>
+                  <span class="atlas-btn__arrow-clone">↗</span>
+                </span>
+              </span>
+            </a>
+          </div>
+
+          <div class="work-grid">
+            <article class="work-card" data-mask-reveal>
+              <div class="work-card__top-metrics">
+                <span class="work-metric-chip">+140% More Visitors</span>
+                <span class="work-metric-chip">3x Faster Loading</span>
+              </div>
+              <div class="work-card__media">
+                <img src="work_ministry.png" alt="CEFM Ministries website" loading="lazy" />
+              </div>
+              <div class="work-card__bottom">
+                <div class="work-tags">
+                  <span class="work-tag">Website</span>
+                  <span class="work-tag">· HTML/CSS/JS</span>
+                  <span class="work-tag">· Responsive</span>
+                </div>
+                <h3 class="work-card__title">CEFM Ministries — Full Website</h3>
+                <p class="work-card__desc">A complete website for a global Christian ministry. Features a sermon library, event pages, and a contact system that works on any device.</p>
+                <div class="work-card__link-row">
+                  <a href="https://akashkolanchiyapan.github.io/cefm-ministries/index.html" target="_blank" rel="noopener noreferrer" class="work-link-text" data-rolling>
+                    <span data-rolling-text>View Live Site ↗</span>
+                  </a>
+                  <span class="atlas-index">[ 01 ]</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card" data-mask-reveal>
+              <div class="work-card__top-metrics">
+                <span class="work-metric-chip">Perfect Lighthouse Score</span>
+                <span class="work-metric-chip">Premium Feel</span>
+              </div>
+              <div class="work-card__media">
+                <img src="work_portfolio.png" alt="Student developer portfolio" loading="lazy" />
+              </div>
+              <div class="work-card__bottom">
+                <div class="work-tags">
+                  <span class="work-tag">Portfolio</span>
+                  <span class="work-tag">· UI Design</span>
+                  <span class="work-tag">· Animations</span>
+                </div>
+                <h3 class="work-card__title">Developer Portfolio — Akash K</h3>
+                <p class="work-card__desc">A modern personal portfolio for an AI Engineer and Full-Stack Developer. Built to impress recruiters and clients at first glance — fast, animated, and clean.</p>
+                <div class="work-card__link-row">
+                  <a href="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="work-link-text" data-rolling>
+                    <span data-rolling-text>View Live Site ↗</span>
+                  </a>
+                  <span class="atlas-index">[ 02 ]</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card work-card--wide" data-mask-reveal>
+              <div class="work-card__media">
+                <img src="work_ai.png" alt="AI Social Content Creator Agent" loading="lazy" />
+              </div>
+              <div class="work-card__bottom">
+                <div class="work-card__top-metrics" style="padding:0 0 12px 0;border-bottom:1px solid var(--rail-border);">
+                  <span class="work-metric-chip">Saves 20+ hrs/week</span>
+                  <span class="work-metric-chip">Posts on 4 Platforms</span>
+                  <span class="work-metric-chip">Fully Automated</span>
+                </div>
+                <div class="work-tags">
+                  <span class="work-tag" style="color:var(--accent);">AI Agent</span>
+                  <span class="work-tag">· Automation</span>
+                  <span class="work-tag">· Python</span>
+                  <span class="work-tag">· Open Source</span>
+                </div>
+                <h3 class="work-card__title">AI Content Creator — Automatic Social Media Agent</h3>
+                <p class="work-card__desc">An AI system that automatically finds trending topics, writes social media posts, creates matching visuals, and schedules them across platforms. The client went from spending 4 hours a day on content to doing nothing — the AI handles it all.</p>
+                <div class="work-card__link-row">
+                  <a href="https://github.com/AKASHKOLANCHIYAPAN/social-content-creator-agent" target="_blank" rel="noopener noreferrer" class="work-link-text" data-rolling>
+                    <span data-rolling-text>View on GitHub ↗</span>
+                  </a>
+                  <span class="atlas-index">[ 03 ]</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         6. SERVICES SECTION (Exact Atlas Split: Left Card + Right Giant [01]–[07])
     ═══════════════════════════════════════════════════════════════ -->
     <section class="section-band" id="services" aria-labelledby="servicesTitle">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__title-group" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--accent">[SERVICES]</span>
-            <h2 class="display-lg" id="servicesTitle">
-              Here's How We Can <span class="text-accent">Help Your Business.</span>
-            </h2>
-          </div>
-          <p class="lead-copy" data-mask-reveal>
-            We cover everything digital — from your first website to AI tools that save you hours every week. Pick what you need, or let us put together the right combination.
-          </p>
-        </div>
-
-        <div class="indexed-services-layout" data-indexed-services>
-          <!-- Indexed Switcher Rows -->
-          <div class="svc-index-list" role="tablist" aria-label="DueAlign services">
-            <button type="button" class="svc-index-row is-active" role="tab" aria-selected="true" aria-controls="svcPanel01" id="svcTab01" data-service-tab>
-              <span class="bracket-index">[ 01 ]</span>
-              <span class="svc-row-title">Website &amp; Web App Development</span>
-              <span class="svc-row-indicator" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel02" id="svcTab02" data-service-tab>
-              <span class="bracket-index">[ 02 ]</span>
-              <span class="svc-row-title">AI Tools &amp; Workflow Automation</span>
-              <span class="svc-row-indicator" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel03" id="svcTab03" data-service-tab>
-              <span class="bracket-index">[ 03 ]</span>
-              <span class="svc-row-title">UI/UX Design</span>
-              <span class="svc-row-indicator" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel04" id="svcTab04" data-service-tab>
-              <span class="bracket-index">[ 04 ]</span>
-              <span class="svc-row-title">Content Creation</span>
-              <span class="svc-row-indicator" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel05" id="svcTab05" data-service-tab>
-              <span class="bracket-index">[ 05 ]</span>
-              <span class="svc-row-title">Graphic Design &amp; Branding</span>
-              <span class="svc-row-indicator" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel06" id="svcTab06" data-service-tab>
-              <span class="bracket-index">[ 06 ]</span>
-              <span class="svc-row-title">Dedicated Remote Team</span>
-              <span class="svc-row-indicator" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel07" id="svcTab07" data-service-tab>
-              <span class="bracket-index">[ 07 ]</span>
-              <span class="svc-row-title">Mobile App Development</span>
-              <span class="svc-row-indicator" aria-hidden="true">→</span>
-            </button>
-          </div>
-
-          <!-- Zero-CLS Sticky Crossfade Preview Stage -->
-          <div class="svc-stage-sticky">
-            <div class="svc-stage-topbar">
-              <span class="bracket-eyebrow" data-service-counter>[ 01 / 07 ]</span>
-              <div class="proof-controls">
-                <button type="button" class="carousel-btn" data-service-prev aria-label="Previous service">← Back</button>
-                <button type="button" class="carousel-btn" data-service-next aria-label="Next service">Next →</button>
-              </div>
-            </div>
-
+      <div class="rail-frame">
+        <div class="services-split" data-indexed-services>
+          <!-- Left Sticky Description Card -->
+          <div class="svc-left-col">
             <div class="svc-stage-stack">
               <article class="svc-detail-panel is-active" role="tabpanel" id="svcPanel01" aria-labelledby="svcTab01" data-service-panel>
-                <div class="svc-detail-visual">
+                <div class="svc-visual-box">
                   <img src="svc_web.png" alt="Web Development" />
                 </div>
                 <h3 class="svc-detail-title">Website &amp; Web App Development</h3>
@@ -469,7 +542,7 @@
               </article>
 
               <article class="svc-detail-panel" role="tabpanel" id="svcPanel02" aria-labelledby="svcTab02" data-service-panel aria-hidden="true">
-                <div class="svc-detail-visual">
+                <div class="svc-visual-box">
                   <img src="svc_ai.png" alt="AI and Automation" loading="lazy" />
                 </div>
                 <h3 class="svc-detail-title">AI Tools &amp; Workflow Automation</h3>
@@ -483,7 +556,7 @@
               </article>
 
               <article class="svc-detail-panel" role="tabpanel" id="svcPanel03" aria-labelledby="svcTab03" data-service-panel aria-hidden="true">
-                <div class="svc-detail-visual">
+                <div class="svc-visual-box">
                   <img src="svc_uiux.png" alt="UI UX Design" loading="lazy" />
                 </div>
                 <h3 class="svc-detail-title">UI/UX Design</h3>
@@ -497,7 +570,7 @@
               </article>
 
               <article class="svc-detail-panel" role="tabpanel" id="svcPanel04" aria-labelledby="svcTab04" data-service-panel aria-hidden="true">
-                <div class="svc-detail-visual">
+                <div class="svc-visual-box">
                   <img src="svc_content.png" alt="Content Creation" loading="lazy" />
                 </div>
                 <h3 class="svc-detail-title">Content Creation</h3>
@@ -511,7 +584,7 @@
               </article>
 
               <article class="svc-detail-panel" role="tabpanel" id="svcPanel05" aria-labelledby="svcTab05" data-service-panel aria-hidden="true">
-                <div class="svc-detail-visual">
+                <div class="svc-visual-box">
                   <img src="svc_graphic.png" alt="Graphic Design" loading="lazy" />
                 </div>
                 <h3 class="svc-detail-title">Graphic Design &amp; Branding</h3>
@@ -525,7 +598,7 @@
               </article>
 
               <article class="svc-detail-panel" role="tabpanel" id="svcPanel06" aria-labelledby="svcTab06" data-service-panel aria-hidden="true">
-                <div class="svc-detail-visual">
+                <div class="svc-visual-box">
                   <img src="svc_remote.png" alt="Dedicated Remote Team" loading="lazy" />
                 </div>
                 <h3 class="svc-detail-title">Dedicated Remote Team</h3>
@@ -539,7 +612,7 @@
               </article>
 
               <article class="svc-detail-panel" role="tabpanel" id="svcPanel07" aria-labelledby="svcTab07" data-service-panel aria-hidden="true">
-                <div class="svc-detail-visual">
+                <div class="svc-visual-box">
                   <img src="svc_ai.png" alt="Mobile App Development" loading="lazy" />
                 </div>
                 <h3 class="svc-detail-title">Mobile App Development</h3>
@@ -552,184 +625,143 @@
                 </ul>
               </article>
             </div>
+
+            <div class="svc-stage-controls">
+              <span class="atlas-index" data-service-counter>[ 01 / 07 ]</span>
+              <div class="slideshow-controls">
+                <button type="button" class="atlas-mini-btn" data-service-prev aria-label="Previous service">← Back</button>
+                <button type="button" class="atlas-mini-btn" data-service-next aria-label="Next service">Next →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Atlas Giant Indexed List -->
+          <div class="svc-right-col">
+            <div class="svc-right-header">
+              <span class="atlas-tag" id="servicesTitle">[OUR SERVICES]</span>
+              <p class="body-copy" style="max-width:44ch;">We cover everything digital — from your first website to AI tools that save you hours every week.</p>
+            </div>
+
+            <div class="svc-index-list" role="tablist" aria-label="DueAlign services">
+              <button type="button" class="svc-index-row is-active" role="tab" aria-selected="true" aria-controls="svcPanel01" id="svcTab01" data-service-tab>
+                <span class="svc-row-num">[ 01 ]</span>
+                <span class="svc-row-giant">Website &amp; Web App Development</span>
+              </button>
+
+              <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel02" id="svcTab02" data-service-tab>
+                <span class="svc-row-num">[ 02 ]</span>
+                <span class="svc-row-giant">AI Tools &amp; Workflow Automation</span>
+              </button>
+
+              <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel03" id="svcTab03" data-service-tab>
+                <span class="svc-row-num">[ 03 ]</span>
+                <span class="svc-row-giant">UI/UX Design</span>
+              </button>
+
+              <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel04" id="svcTab04" data-service-tab>
+                <span class="svc-row-num">[ 04 ]</span>
+                <span class="svc-row-giant">Content Creation</span>
+              </button>
+
+              <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel05" id="svcTab05" data-service-tab>
+                <span class="svc-row-num">[ 05 ]</span>
+                <span class="svc-row-giant">Graphic Design &amp; Branding</span>
+              </button>
+
+              <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel06" id="svcTab06" data-service-tab>
+                <span class="svc-row-num">[ 06 ]</span>
+                <span class="svc-row-giant">Dedicated Remote Team</span>
+              </button>
+
+              <button type="button" class="svc-index-row" role="tab" aria-selected="false" aria-controls="svcPanel07" id="svcTab07" data-service-tab>
+                <span class="svc-row-num">[ 07 ]</span>
+                <span class="svc-row-giant">Mobile App Development</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         6. STRUCTURED PROCESS [OUR PROCESS]
+         7. PROCESS SECTION [OUR PROCESS]
     ═══════════════════════════════════════════════════════════════ -->
-    <section class="section-band section-band--surface" id="how-we-work" aria-labelledby="processTitle">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__title-group" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--accent">[OUR PROCESS]</span>
-            <h2 class="display-lg" id="processTitle">
+    <section class="section-band" id="how-we-work" aria-labelledby="processTitle">
+      <div class="rail-frame">
+        <div class="atlas-sec-head">
+          <div class="atlas-sec-head__left" data-mask-reveal>
+            <span class="atlas-tag">[OUR PROCESS]</span>
+            <h2 class="display-section" id="processTitle">
               No Confusion. No Delays.<br /><span class="text-accent">Just Clear Steps.</span>
             </h2>
           </div>
-          <p class="lead-copy" data-mask-reveal>
+          <p class="body-lead atlas-sec-head__right" data-mask-reveal>
             Our process is designed to be as simple as possible for you. We handle the complexity — you just need to tell us what you want.
           </p>
         </div>
 
         <div class="process-grid">
-          <article class="process-step" data-mask-reveal>
-            <span class="process-step__num">[ 01 ]</span>
-            <h3 class="process-step__title">Tell Us What You Need</h3>
-            <p class="process-step__desc">Fill in our quick form or send us an email. Tell us what you're working on, what you need, and roughly when you need it by. No technical jargon required.</p>
+          <article class="process-card" data-mask-reveal>
+            <span class="process-card__num">[ 01 ]</span>
+            <div>
+              <h3 class="process-card__title">Tell Us What You Need</h3>
+              <p class="process-card__desc">Fill in our quick form or send us an email. Tell us what you're working on, what you need, and roughly when you need it by. No technical jargon required.</p>
+            </div>
           </article>
 
-          <article class="process-step" data-mask-reveal>
-            <span class="process-step__num">[ 02 ]</span>
-            <h3 class="process-step__title">We Send You a Clear Plan</h3>
-            <p class="process-step__desc">Within 24 hours, we'll send you a straightforward breakdown of what we'll do, how long it'll take, and what it costs. No hidden fees, no confusing fine print.</p>
+          <article class="process-card" data-mask-reveal>
+            <span class="process-card__num">[ 02 ]</span>
+            <div>
+              <h3 class="process-card__title">We Send You a Clear Plan</h3>
+              <p class="process-card__desc">Within 24 hours, we'll send you a straightforward breakdown of what we'll do, how long it'll take, and what it costs. No hidden fees, no confusing fine print.</p>
+            </div>
           </article>
 
-          <article class="process-step" data-mask-reveal>
-            <span class="process-step__num">[ 03 ]</span>
-            <h3 class="process-step__title">We Build &amp; Keep You Updated</h3>
-            <p class="process-step__desc">Once you approve, we get to work. You'll get regular updates so you always know where things stand. You can give feedback any time — we want you to love the result.</p>
+          <article class="process-card" data-mask-reveal>
+            <span class="process-card__num">[ 03 ]</span>
+            <div>
+              <h3 class="process-card__title">We Build &amp; Keep You Updated</h3>
+              <p class="process-card__desc">Once you approve, we get to work. You'll get regular updates so you always know where things stand. You can give feedback any time — we want you to love the result.</p>
+            </div>
           </article>
 
-          <article class="process-step" data-mask-reveal>
-            <span class="process-step__num">[ 04 ]</span>
-            <h3 class="process-step__title">Delivered. Done Right.</h3>
-            <p class="process-step__desc">We hand over your finished project on time. Every engagement includes follow-up support, so if something needs tweaking after delivery, we're still here.</p>
+          <article class="process-card" data-mask-reveal>
+            <span class="process-card__num">[ 04 ]</span>
+            <div>
+              <h3 class="process-card__title">Delivered. Done Right.</h3>
+              <p class="process-card__desc">We hand over your finished project on time. Every engagement includes follow-up support, so if something needs tweaking after delivery, we're still here.</p>
+            </div>
           </article>
         </div>
 
         <div class="process-hook-bar" data-mask-reveal>
           <p class="process-hook-quote">"The longer you wait, the more your competitors gain ground. Let's start today."</p>
-          <a href="#contact" class="btn-pill btn-pill--light" data-rolling>
+          <a href="#contact" class="atlas-btn" data-rolling>
             <span data-rolling-text>Book a Free 20-Min Call</span>
-            <span class="rolling-link__arrow" aria-hidden="true">→</span>
+            <span class="atlas-btn__circle" aria-hidden="true">
+              <span class="atlas-btn__arrow-track">
+                <span class="atlas-btn__arrow-main">↗</span>
+                <span class="atlas-btn__arrow-clone">↗</span>
+              </span>
+            </span>
           </a>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         7. FEATURED WORK / SOLUTIONS [OUR WORK]
+         8. PRICING SECTION [OUR PRICING]
     ═══════════════════════════════════════════════════════════════ -->
-    <section class="section-band" id="our-work" aria-labelledby="workTitle">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__title-group" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--accent">[OUR WORK]</span>
-            <h2 class="display-lg" id="workTitle">
-              Things We've <span class="text-accent">Built &amp; Delivered.</span>
-            </h2>
-          </div>
-          <p class="lead-copy" data-mask-reveal>
-            We don't just talk about what we can do — here are actual projects we've completed for real clients.
-          </p>
-        </div>
-
-        <div class="work-list">
-          <article class="work-card" data-mask-reveal>
-            <div class="work-card__media">
-              <img src="work_ministry.png" alt="CEFM Ministries website" loading="lazy" />
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta-top">
-                <div class="work-tags">
-                  <span class="work-tag">Website</span>
-                  <span class="work-tag">HTML/CSS/JS</span>
-                  <span class="work-tag">Responsive</span>
-                </div>
-                <span class="bracket-index">[ 01 ]</span>
-              </div>
-              <h3 class="work-card__title">CEFM Ministries — Full Website</h3>
-              <p class="work-card__desc">A complete website for a global Christian ministry. Features a sermon library, event pages, and a contact system that works on any device.</p>
-              <div class="work-card__outcomes">
-                <span class="chip-metric">+140% More Visitors</span>
-                <span class="chip-metric">3x Faster Loading</span>
-              </div>
-              <div class="work-card__footer">
-                <a href="https://akashkolanchiyapan.github.io/cefm-ministries/index.html" target="_blank" rel="noopener noreferrer" class="work-ext-link" data-rolling>
-                  <span data-rolling-text>View Live Site</span>
-                  <span class="rolling-link__arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card" data-mask-reveal>
-            <div class="work-card__media">
-              <img src="work_portfolio.png" alt="Student developer portfolio" loading="lazy" />
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta-top">
-                <div class="work-tags">
-                  <span class="work-tag">Portfolio</span>
-                  <span class="work-tag">UI Design</span>
-                  <span class="work-tag">Animations</span>
-                </div>
-                <span class="bracket-index">[ 02 ]</span>
-              </div>
-              <h3 class="work-card__title">Developer Portfolio — Akash K</h3>
-              <p class="work-card__desc">A modern personal portfolio for an AI Engineer and Full-Stack Developer. Built to impress recruiters and clients at first glance — fast, animated, and clean.</p>
-              <div class="work-card__outcomes">
-                <span class="chip-metric">Perfect Lighthouse Score</span>
-                <span class="chip-metric">Premium Feel</span>
-              </div>
-              <div class="work-card__footer">
-                <a href="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="work-ext-link" data-rolling>
-                  <span data-rolling-text>View Live Site</span>
-                  <span class="rolling-link__arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card work-card--featured" data-mask-reveal>
-            <div class="work-card__media">
-              <img src="work_ai.png" alt="AI Social Content Creator Agent" loading="lazy" />
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta-top">
-                <div class="work-tags">
-                  <span class="work-tag work-tag--ai">AI Agent</span>
-                  <span class="work-tag">Automation</span>
-                  <span class="work-tag">Python</span>
-                  <span class="work-tag">Open Source</span>
-                </div>
-                <span class="bracket-index">[ 03 ]</span>
-              </div>
-              <h3 class="work-card__title">AI Content Creator — Automatic Social Media Agent</h3>
-              <p class="work-card__desc">An AI system that automatically finds trending topics, writes social media posts, creates matching visuals, and schedules them across platforms. The client went from spending 4 hours a day on content to doing nothing — the AI handles it all.</p>
-              <div class="work-card__outcomes">
-                <span class="chip-metric">Saves 20+ hrs/week</span>
-                <span class="chip-metric">Posts on 4 Platforms</span>
-                <span class="chip-metric">Fully Automated</span>
-              </div>
-              <div class="work-card__footer">
-                <a href="https://github.com/AKASHKOLANCHIYAPAN/social-content-creator-agent" target="_blank" rel="noopener noreferrer" class="work-ext-link" data-rolling>
-                  <span data-rolling-text>View on GitHub</span>
-                  <span class="rolling-link__arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════════
-         8. PRICING / ENGAGEMENT MODELS [PRICING OPTIONS]
-    ═══════════════════════════════════════════════════════════════ -->
-    <section class="section-band section-band--surface" id="plans" aria-labelledby="plansTitle">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__title-group" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--accent">[PRICING OPTIONS]</span>
-            <h2 class="display-lg" id="plansTitle">
+    <section class="section-band" id="plans" aria-labelledby="plansTitle">
+      <div class="rail-frame">
+        <div class="atlas-sec-head">
+          <div class="atlas-sec-head__left" data-mask-reveal>
+            <span class="atlas-tag">[OUR PRICING]</span>
+            <h2 class="display-section" id="plansTitle">
               Pick the Option That <span class="text-accent">Fits Where You Are.</span>
             </h2>
           </div>
-          <div class="plans-toolbar" data-mask-reveal>
+          <div data-mask-reveal>
             <div class="plans-switch" role="group" aria-label="Engagement billing model">
               <button type="button" class="tog-btn tog-active" id="togOne" aria-pressed="true">One-Time Project</button>
               <button type="button" class="tog-btn" id="togMonthly" aria-pressed="false">Ongoing Monthly</button>
@@ -739,52 +771,73 @@
 
         <div class="plans-grid" id="plansGrid">
           <article class="plan-card" data-mask-reveal tabindex="0">
-            <span class="plan-tag">STARTER</span>
-            <h3 class="plan-name">Quick Sprint</h3>
-            <p class="plan-desc">Perfect for a specific deliverable — a landing page, a logo, a social media kit, or a small automation. Get it done in days, not months.</p>
+            <div>
+              <span class="plan-tag">STARTER</span>
+              <h3 class="plan-name">Quick Sprint</h3>
+              <p class="plan-desc">Perfect for a specific deliverable — a landing page, a logo, a social media kit, or a small automation. Get it done in days, not months.</p>
+            </div>
             <ul class="plan-feats">
-              <li>✓ Delivered in 3–7 days</li>
-              <li>✓ One focused deliverable</li>
-              <li>✓ 2 rounds of revisions</li>
-              <li>✓ All source files included</li>
+              <li>Delivered in 3–7 days</li>
+              <li>One focused deliverable</li>
+              <li>2 rounds of revisions</li>
+              <li>All source files included</li>
             </ul>
-            <a href="#contact" class="btn-pill btn-pill--outline plan-btn-full" data-rolling>
+            <a href="#contact" class="atlas-btn atlas-btn--dark atlas-btn--full" data-rolling>
               <span data-rolling-text>Get Started</span>
-              <span class="rolling-link__arrow" aria-hidden="true">→</span>
+              <span class="atlas-btn__circle" aria-hidden="true">
+                <span class="atlas-btn__arrow-track">
+                  <span class="atlas-btn__arrow-main">↗</span>
+                  <span class="atlas-btn__arrow-clone">↗</span>
+                </span>
+              </span>
             </a>
           </article>
 
           <article class="plan-card plan-card--featured" data-mask-reveal tabindex="0">
-            <span class="plan-badge-top">Most Chosen</span>
-            <span class="plan-tag">RECOMMENDED</span>
-            <h3 class="plan-name">Full Project</h3>
-            <p class="plan-desc">For businesses that need a complete solution — a full website, a design system, or an AI tool built end-to-end. This is where we do our best work.</p>
+            <span class="plan-popular-ribbon">Most Chosen</span>
+            <div>
+              <span class="plan-tag">RECOMMENDED</span>
+              <h3 class="plan-name">Full Project</h3>
+              <p class="plan-desc">For businesses that need a complete solution — a full website, a design system, or an AI tool built end-to-end. This is where we do our best work.</p>
+            </div>
             <ul class="plan-feats">
-              <li>✓ Complete end-to-end delivery</li>
-              <li>✓ Regular progress check-ins</li>
-              <li>✓ Unlimited revisions until you're happy</li>
-              <li>✓ Post-launch support included</li>
-              <li>✓ Full handover with documentation</li>
+              <li>Complete end-to-end delivery</li>
+              <li>Regular progress check-ins</li>
+              <li>Unlimited revisions until you're happy</li>
+              <li>Post-launch support included</li>
+              <li>Full handover with documentation</li>
             </ul>
-            <a href="#contact" class="btn-pill btn-pill--light plan-btn-full" data-rolling>
+            <a href="#contact" class="atlas-btn atlas-btn--full" data-rolling>
               <span data-rolling-text>Let's Build This</span>
-              <span class="rolling-link__arrow" aria-hidden="true">→</span>
+              <span class="atlas-btn__circle" aria-hidden="true">
+                <span class="atlas-btn__arrow-track">
+                  <span class="atlas-btn__arrow-main">↗</span>
+                  <span class="atlas-btn__arrow-clone">↗</span>
+                </span>
+              </span>
             </a>
           </article>
 
           <article class="plan-card" data-mask-reveal tabindex="0">
-            <span class="plan-tag">ENTERPRISE</span>
-            <h3 class="plan-name">Ongoing Partner</h3>
-            <p class="plan-desc">For businesses that need a reliable team available every month — updates, new features, content, support, and strategy on a rolling basis.</p>
+            <div>
+              <span class="plan-tag">ENTERPRISE</span>
+              <h3 class="plan-name">Ongoing Partner</h3>
+              <p class="plan-desc">For businesses that need a reliable team available every month — updates, new features, content, support, and strategy on a rolling basis.</p>
+            </div>
             <ul class="plan-feats">
-              <li>✓ Dedicated hours each month</li>
-              <li>✓ Priority response always</li>
-              <li>✓ Strategy + execution together</li>
-              <li>✓ Flexible scope each month</li>
+              <li>Dedicated hours each month</li>
+              <li>Priority response always</li>
+              <li>Strategy + execution together</li>
+              <li>Flexible scope each month</li>
             </ul>
-            <a href="#contact" class="btn-pill btn-pill--outline plan-btn-full" data-rolling>
+            <a href="#contact" class="atlas-btn atlas-btn--dark atlas-btn--full" data-rolling>
               <span data-rolling-text>Talk to Us</span>
-              <span class="rolling-link__arrow" aria-hidden="true">→</span>
+              <span class="atlas-btn__circle" aria-hidden="true">
+                <span class="atlas-btn__arrow-track">
+                  <span class="atlas-btn__arrow-main">↗</span>
+                  <span class="atlas-btn__arrow-clone">↗</span>
+                </span>
+              </span>
             </a>
           </article>
         </div>
@@ -792,115 +845,133 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         9. CLIENT TESTIMONIALS SLIDER (Back / Next Controls)
+         9. TESTIMONIALS SECTION [TESTIMONIALS]
     ═══════════════════════════════════════════════════════════════ -->
     <section class="section-band" id="reviews" aria-labelledby="reviewsTitle">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__title-group" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--accent">[WHAT CLIENTS SAY]</span>
-            <h2 class="display-lg" id="reviewsTitle">
+      <div class="rail-frame">
+        <div class="atlas-sec-head">
+          <div class="atlas-sec-head__left" data-mask-reveal>
+            <span class="atlas-tag">[TESTIMONIALS]</span>
+            <h2 class="display-section" id="reviewsTitle">
               Don't Take Our Word for It.<br /><span class="text-accent">Take Theirs.</span>
             </h2>
           </div>
-          <p class="lead-copy" data-mask-reveal>
-            Real feedback from founders, directors, and teams who trusted DueAlign with their digital presence and AI automation.
+          <p class="body-lead atlas-sec-head__right" data-mask-reveal>
+            Verified feedback from directors, founders, marketing leads, and builders who shipped with DueAlign.
           </p>
         </div>
 
-        <div class="testimonials-shell" data-carousel data-mask-reveal aria-label="Client testimonials slider">
-          <div class="testimonials-topbar">
-            <span class="bracket-eyebrow">[CLIENT REVIEWS]</span>
-            <div class="proof-controls">
-              <button type="button" class="carousel-btn" data-slider-prev aria-label="Previous testimonial">← Back</button>
-              <span class="carousel-counter" data-slider-counter>01 / 04</span>
-              <button type="button" class="carousel-btn" data-slider-next aria-label="Next testimonial">Next →</button>
-            </div>
+        <div class="reviews-split">
+          <div class="reviews-summary-card" data-mask-reveal>
+            <span class="atlas-tag">[CLIENT RATING]</span>
+            <div class="reviews-summary-score">4.9 / 5</div>
+            <div class="testimonial-stars" style="margin-bottom:0;" aria-label="5 stars">★★★★★</div>
+            <p class="body-copy">100% on-time delivery and under 2-hour average response across 18+ delivered engagements.</p>
+            <a href="#our-work" class="atlas-btn" data-rolling>
+              <span data-rolling-text>See Our Work</span>
+              <span class="atlas-btn__circle" aria-hidden="true">
+                <span class="atlas-btn__arrow-track">
+                  <span class="atlas-btn__arrow-main">↗</span>
+                  <span class="atlas-btn__arrow-clone">↗</span>
+                </span>
+              </span>
+            </a>
           </div>
 
-          <div class="testimonials-viewport">
-            <div class="testimonials-track" data-slider-track>
-              <article class="testimonial-slide" data-slider-slide>
-                <div>
-                  <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-                  <blockquote class="testimonial-quote">"They built our ministry website exactly the way we imagined it. Communication was great throughout and they delivered ahead of schedule. Very professional team."</blockquote>
-                </div>
-                <div class="testimonial-author">
-                  <div class="review-avatar av1" aria-hidden="true">JK</div>
-                  <div>
-                    <p class="rev-name">James K.</p>
-                    <p class="rev-role">Director, CEFM Ministries</p>
-                  </div>
-                </div>
-              </article>
-
-              <article class="testimonial-slide" data-slider-slide>
-                <div>
-                  <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-                  <blockquote class="testimonial-quote">"My portfolio looks absolutely incredible. Every recruiter who visits it mentions how impressive it is. DueAlign understood my style immediately and nailed it."</blockquote>
-                </div>
-                <div class="testimonial-author">
-                  <div class="review-avatar av2" aria-hidden="true">RV</div>
-                  <div>
-                    <p class="rev-name">Rohan V.</p>
-                    <p class="rev-role">CS Student &amp; Developer</p>
-                  </div>
-                </div>
-              </article>
-
-              <article class="testimonial-slide" data-slider-slide>
-                <div>
-                  <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-                  <blockquote class="testimonial-quote">"The AI automation they built saves our team more than 20 hours every single week. It was confusing at first but they walked us through everything patiently. Absolutely worth it."</blockquote>
-                </div>
-                <div class="testimonial-author">
-                  <div class="review-avatar av3" aria-hidden="true">PS</div>
-                  <div>
-                    <p class="rev-name">Priya S.</p>
-                    <p class="rev-role">Marketing Lead</p>
-                  </div>
-                </div>
-              </article>
-
-              <article class="testimonial-slide" data-slider-slide>
-                <div>
-                  <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-                  <blockquote class="testimonial-quote">"Fast, responsive, and they actually listen. I've worked with several agencies before and none of them communicated as clearly as DueAlign. Will definitely work with them again."</blockquote>
-                </div>
-                <div class="testimonial-author">
-                  <div class="review-avatar av4" aria-hidden="true">AM</div>
-                  <div>
-                    <p class="rev-name">Arjun M.</p>
-                    <p class="rev-role">Startup Founder</p>
-                  </div>
-                </div>
-              </article>
+          <div class="testimonials-shell" data-carousel data-mask-reveal aria-label="Client testimonials slider">
+            <div class="testimonials-topbar">
+              <span class="atlas-tag">[CLIENT REVIEWS]</span>
+              <div class="slideshow-controls">
+                <button type="button" class="atlas-mini-btn" data-slider-prev aria-label="Previous testimonial">← Back</button>
+                <span class="slideshow-counter" data-slider-counter>01 / 04</span>
+                <button type="button" class="atlas-mini-btn" data-slider-next aria-label="Next testimonial">Next →</button>
+              </div>
             </div>
-          </div>
 
-          <div class="testimonials-dots" role="tablist" aria-label="Testimonial slides">
-            <button type="button" class="slider-dot is-active" data-slider-dot aria-label="Testimonial 1"></button>
-            <button type="button" class="slider-dot" data-slider-dot aria-label="Testimonial 2"></button>
-            <button type="button" class="slider-dot" data-slider-dot aria-label="Testimonial 3"></button>
-            <button type="button" class="slider-dot" data-slider-dot aria-label="Testimonial 4"></button>
+            <div class="testimonials-viewport">
+              <div class="testimonials-track" data-slider-track>
+                <article class="testimonial-slide" data-slider-slide>
+                  <div>
+                    <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+                    <blockquote class="testimonial-quote">"They built our ministry website exactly the way we imagined it. Communication was great throughout and they delivered ahead of schedule. Very professional team."</blockquote>
+                  </div>
+                  <div class="testimonial-author">
+                    <div class="review-avatar av1" aria-hidden="true">JK</div>
+                    <div>
+                      <p class="rev-name">James K.</p>
+                      <p class="rev-role">Director, CEFM Ministries</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="testimonial-slide" data-slider-slide>
+                  <div>
+                    <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+                    <blockquote class="testimonial-quote">"My portfolio looks absolutely incredible. Every recruiter who visits it mentions how impressive it is. DueAlign understood my style immediately and nailed it."</blockquote>
+                  </div>
+                  <div class="testimonial-author">
+                    <div class="review-avatar av2" aria-hidden="true">RV</div>
+                    <div>
+                      <p class="rev-name">Rohan V.</p>
+                      <p class="rev-role">CS Student &amp; Developer</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="testimonial-slide" data-slider-slide>
+                  <div>
+                    <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+                    <blockquote class="testimonial-quote">"The AI automation they built saves our team more than 20 hours every single week. It was confusing at first but they walked us through everything patiently. Absolutely worth it."</blockquote>
+                  </div>
+                  <div class="testimonial-author">
+                    <div class="review-avatar av3" aria-hidden="true">PS</div>
+                    <div>
+                      <p class="rev-name">Priya S.</p>
+                      <p class="rev-role">Marketing Lead</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="testimonial-slide" data-slider-slide>
+                  <div>
+                    <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+                    <blockquote class="testimonial-quote">"Fast, responsive, and they actually listen. I've worked with several agencies before and none of them communicated as clearly as DueAlign. Will definitely work with them again."</blockquote>
+                  </div>
+                  <div class="testimonial-author">
+                    <div class="review-avatar av4" aria-hidden="true">AM</div>
+                    <div>
+                      <p class="rev-name">Arjun M.</p>
+                      <p class="rev-role">Startup Founder</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="testimonials-dots" role="tablist" aria-label="Testimonial slides">
+              <button type="button" class="slider-dot is-active" data-slider-dot aria-label="Testimonial 1"></button>
+              <button type="button" class="slider-dot" data-slider-dot aria-label="Testimonial 2"></button>
+              <button type="button" class="slider-dot" data-slider-dot aria-label="Testimonial 3"></button>
+              <button type="button" class="slider-dot" data-slider-dot aria-label="Testimonial 4"></button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         10. LEADERSHIP TEAM & CAREERS [THE TEAM] / [WORK WITH US]
+         10. TEAM & CAREERS [OUR TEAM] / [WORK WITH US]
     ═══════════════════════════════════════════════════════════════ -->
-    <section class="section-band section-band--surface" id="team" aria-labelledby="teamTitle">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__title-group" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--accent">[THE TEAM]</span>
-            <h2 class="display-lg" id="teamTitle">
+    <section class="section-band" id="team" aria-labelledby="teamTitle">
+      <div class="rail-frame">
+        <div class="atlas-sec-head">
+          <div class="atlas-sec-head__left" data-mask-reveal>
+            <span class="atlas-tag">[OUR TEAM]</span>
+            <h2 class="display-section" id="teamTitle">
               Two People.<br /><span class="text-accent">One Common Goal.</span>
             </h2>
           </div>
-          <p class="lead-copy" data-mask-reveal>
+          <p class="body-lead atlas-sec-head__right" data-mask-reveal>
             DueAlign is built on a simple belief: a small, focused team that genuinely cares will always outperform a large agency that doesn't.
           </p>
         </div>
@@ -923,8 +994,7 @@
                 <span>Automation</span>
               </div>
               <a href="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="team-link" data-rolling>
-                <span data-rolling-text>View Portfolio</span>
-                <span class="rolling-link__arrow" aria-hidden="true">↗</span>
+                <span data-rolling-text>View Portfolio ↗</span>
               </a>
             </div>
           </article>
@@ -935,7 +1005,7 @@
               <div class="team-photo-fallback" style="display:none">SP</div>
             </div>
             <div class="team-info">
-              <span class="team-badge team-badge--alt">Co-Founder</span>
+              <span class="team-badge">Co-Founder</span>
               <h3 class="team-name">S. Praveen</h3>
               <p class="team-role">Creative Director · UI/UX Designer · Content Strategist</p>
               <p class="team-bio">Praveen is the creative brain behind everything you see at DueAlign. He designs interfaces, writes content, and makes sure every project looks great and communicates clearly. His job is to make sure clients feel confident — and their audience feels understood.</p>
@@ -946,8 +1016,7 @@
                 <span>Video Editing</span>
               </div>
               <a href="#contact" class="team-link" data-rolling>
-                <span data-rolling-text>Say Hello</span>
-                <span class="rolling-link__arrow" aria-hidden="true">↗</span>
+                <span data-rolling-text>Say Hello ↗</span>
               </a>
             </div>
           </article>
@@ -955,13 +1024,12 @@
       </div>
     </section>
 
-    <!-- Join Our Team / Careers -->
     <section class="section-band" id="join-team" aria-labelledby="joinTeamTitle">
-      <div class="container">
+      <div class="rail-frame">
         <div class="careers-grid">
           <div class="careers-copy" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--accent">[WORK WITH US]</span>
-            <h2 class="display-lg" id="joinTeamTitle">
+            <span class="atlas-tag">[WORK WITH US]</span>
+            <h2 class="display-section" id="joinTeamTitle">
               Are You a Developer<br />or Designer? <span class="text-accent">We'd Love to Have You.</span>
             </h2>
             <p class="body-copy">
@@ -989,8 +1057,8 @@
             <div class="roles-grid">
               <div class="role-card">
                 <div class="role-card__top">
-                  <span class="role-icon" aria-hidden="true">💻</span>
-                  <span class="bracket-index">[ 01 ]</span>
+                  <span aria-hidden="true">💻</span>
+                  <span class="atlas-index">[ 01 ]</span>
                 </div>
                 <h3 class="role-title">Web Developer</h3>
                 <p class="role-desc">HTML, CSS, JavaScript, React, or any backend — if you build websites well, we want you.</p>
@@ -998,8 +1066,8 @@
 
               <div class="role-card">
                 <div class="role-card__top">
-                  <span class="role-icon" aria-hidden="true">📱</span>
-                  <span class="bracket-index">[ 02 ]</span>
+                  <span aria-hidden="true">📱</span>
+                  <span class="atlas-index">[ 02 ]</span>
                 </div>
                 <h3 class="role-title">App Developer</h3>
                 <p class="role-desc">React Native, Flutter, or native Android/iOS. Experience with real apps preferred.</p>
@@ -1007,8 +1075,8 @@
 
               <div class="role-card">
                 <div class="role-card__top">
-                  <span class="role-icon" aria-hidden="true">🤖</span>
-                  <span class="bracket-index">[ 03 ]</span>
+                  <span aria-hidden="true">🤖</span>
+                  <span class="atlas-index">[ 03 ]</span>
                 </div>
                 <h3 class="role-title">AI / ML Engineer</h3>
                 <p class="role-desc">Python, LLMs, automation pipelines, AI agents. If you've built something cool, show us.</p>
@@ -1016,8 +1084,8 @@
 
               <div class="role-card">
                 <div class="role-card__top">
-                  <span class="role-icon" aria-hidden="true">🎨</span>
-                  <span class="bracket-index">[ 04 ]</span>
+                  <span aria-hidden="true">🎨</span>
+                  <span class="atlas-index">[ 04 ]</span>
                 </div>
                 <h3 class="role-title">UI/UX Designer</h3>
                 <p class="role-desc">Figma, design systems, user research. Show us your portfolio and we'll talk.</p>
@@ -1025,8 +1093,8 @@
 
               <div class="role-card">
                 <div class="role-card__top">
-                  <span class="role-icon" aria-hidden="true">✍️</span>
-                  <span class="bracket-index">[ 05 ]</span>
+                  <span aria-hidden="true">✍️</span>
+                  <span class="atlas-index">[ 05 ]</span>
                 </div>
                 <h3 class="role-title">Content Writer</h3>
                 <p class="role-desc">Website copy, social media, blogs. Clear, human writing that actually connects.</p>
@@ -1034,8 +1102,8 @@
 
               <div class="role-card">
                 <div class="role-card__top">
-                  <span class="role-icon" aria-hidden="true">🖌️</span>
-                  <span class="bracket-index">[ 06 ]</span>
+                  <span aria-hidden="true">🖌️</span>
+                  <span class="atlas-index">[ 06 ]</span>
                 </div>
                 <h3 class="role-title">Graphic Designer</h3>
                 <p class="role-desc">Logos, branding, social creatives. Strong visual sense and attention to detail.</p>
@@ -1047,49 +1115,53 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         11. PRE-FOOTER DARK OBSIDIAN CTA BAND + DISCIPLINE MARQUEE
+         11. PRE-FOOTER CTA BAND (Pure Black #000000 + Discipline Strip)
     ═══════════════════════════════════════════════════════════════ -->
-    <section class="prefooter-band" aria-labelledby="prefooterTitle">
-      <div class="container">
+    <section class="section-band section-band--black" aria-labelledby="prefooterTitle">
+      <div class="rail-frame rail-frame--compact">
         <div class="prefooter-inner">
-          <div class="prefooter-copy" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--dark">[LET'S WORK TOGETHER]</span>
-            <h2 class="display-lg display-lg--dark" id="prefooterTitle">
-              Ready to Get Started? We'd Love to Hear From You.
+          <div style="display:flex;flex-direction:column;gap:14px;max-width:740px;" data-mask-reveal>
+            <span class="atlas-tag">[LET'S WORK TOGETHER]</span>
+            <h2 class="display-section" id="prefooterTitle">
+              Transform Your Digital Presence Today
             </h2>
           </div>
-          <a href="#contact" class="btn-pill btn-pill--light" data-rolling data-mask-reveal>
-            <span data-rolling-text>Start Your Project</span>
-            <span class="rolling-link__arrow" aria-hidden="true">→</span>
+          <a href="#contact" class="atlas-btn" data-rolling data-mask-reveal>
+            <span data-rolling-text>Get Started</span>
+            <span class="atlas-btn__circle" aria-hidden="true">
+              <span class="atlas-btn__arrow-track">
+                <span class="atlas-btn__arrow-main">↗</span>
+                <span class="atlas-btn__arrow-clone">↗</span>
+              </span>
+            </span>
           </a>
         </div>
-      </div>
 
-      <div class="marquee-band marquee-band--dark" data-marquee aria-hidden="true">
-        <div class="marquee-viewport">
-          <div class="marquee-track">
-            <div class="marquee-group">
-              <span class="marquee-item">Websites &amp; Web Apps <span class="marquee-sep">◆</span></span>
-              <span class="marquee-item">AI Workflow Automation <span class="marquee-sep">◆</span></span>
-              <span class="marquee-item">UI/UX Design Systems <span class="marquee-sep">◆</span></span>
-              <span class="marquee-item">Brand Identity &amp; Copy <span class="marquee-sep">◆</span></span>
-              <span class="marquee-item">Android &amp; iOS Mobile Apps <span class="marquee-sep">◆</span></span>
-              <span class="marquee-item">Dedicated Remote Team <span class="marquee-sep">◆</span></span>
-            </div>
+        <div class="hero-bottom-strip" style="padding-bottom:0;">
+          <div class="service-dot-list">
+            <span class="service-dot-item">Websites &amp; Web Apps</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span class="service-dot-item">AI Automation</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span class="service-dot-item">UI/UX Design</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span class="service-dot-item">Content &amp; Branding</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span class="service-dot-item">Mobile Apps</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         CONTACT STUDIO [CONTACT]
+         CONTACT STUDIO (#000000)
     ═══════════════════════════════════════════════════════════════ -->
-    <section class="section-band" id="contact" aria-labelledby="contactTitle">
-      <div class="container">
+    <section class="section-band section-band--black" id="contact" aria-labelledby="contactTitle">
+      <div class="rail-frame">
         <div class="contact-grid">
           <div class="contact-left" data-mask-reveal>
-            <span class="bracket-eyebrow bracket-eyebrow--accent">[LET'S WORK TOGETHER]</span>
-            <h2 class="display-lg" id="contactTitle">
+            <span class="atlas-tag">[CONTACT DUEALIGN]</span>
+            <h2 class="display-section" id="contactTitle">
               Ready to Get Started?<br /><span class="text-accent">We'd Love to Hear From You.</span>
             </h2>
             <p class="body-copy">
@@ -1129,7 +1201,6 @@
             </div>
           </div>
 
-          <!-- FormSubmit + Mailto Fallback -->
           <div data-mask-reveal>
             <form
               class="contact-form"
@@ -1186,9 +1257,14 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn-pill btn-pill--primary form-submit" id="submitBtn" data-rolling>
+              <button type="submit" class="atlas-btn atlas-btn--full" id="submitBtn" data-rolling>
                 <span data-rolling-text>Send Message — We'll Reply in 2 Hours</span>
-                <span class="rolling-link__arrow" aria-hidden="true">→</span>
+                <span class="atlas-btn__circle" aria-hidden="true">
+                  <span class="atlas-btn__arrow-track">
+                    <span class="atlas-btn__arrow-main">↗</span>
+                    <span class="atlas-btn__arrow-clone">↗</span>
+                  </span>
+                </span>
               </button>
 
               <p class="form-note">
@@ -1203,21 +1279,35 @@
   </main>
 
   <!-- ═══════════════════════════════════════════════════════════════
-       ARCHITECTURAL 3-COLUMN FOOTER
+       ATLAS FOOTER (#000000 with Vertical Rails)
   ═══════════════════════════════════════════════════════════════ -->
   <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
+    <div class="footer-rail">
+      <div class="footer-top">
         <div class="footer-brand">
-          <img src="logo.jpeg" alt="DueAlign" class="footer-logo" />
-          <p class="footer-tagline">Two Minds, One Vision.<br />Real work. Real results.</p>
-          <a href="mailto:duealigntechsolution@gmail.com" class="footer-email" data-rolling>
-            <span data-rolling-text>duealigntechsolution@gmail.com</span>
+          <a href="#home" class="brand-lockup" aria-label="DueAlign Home">
+            <img src="logo.jpeg" alt="DueAlign" class="brand-emblem" />
+            <span class="brand-wordmark">DueAlign<sup>®</sup></span>
           </a>
+          <p class="footer-tagline">Two Minds, One Vision.<br />Real work. Real results.</p>
+          <div class="footer-socials">
+            <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="soc-btn" aria-label="GitHub">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.instagram.com/duealign?igsh=MTRmM3o5NXlvYTZ1OA==" target="_blank" rel="noopener noreferrer" class="soc-btn" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </a>
+            <a href="mailto:duealigntechsolution@gmail.com" class="soc-btn" aria-label="Email">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Email
+            </a>
+          </div>
         </div>
 
         <div>
-          <h4 class="footer-col-title">[ SERVICES ]</h4>
+          <h4 class="footer-col-title">Services</h4>
           <ul class="footer-links">
             <li><a href="#services" class="footer-link" data-rolling><span data-rolling-text>Website Development</span></a></li>
             <li><a href="#services" class="footer-link" data-rolling><span data-rolling-text>AI &amp; Automation</span></a></li>
@@ -1228,7 +1318,7 @@
         </div>
 
         <div>
-          <h4 class="footer-col-title">[ COMPANY ]</h4>
+          <h4 class="footer-col-title">Pages</h4>
           <ul class="footer-links">
             <li><a href="#our-work" class="footer-link" data-rolling><span data-rolling-text>Our Work</span></a></li>
             <li><a href="#team" class="footer-link" data-rolling><span data-rolling-text>Our Team</span></a></li>
@@ -1239,31 +1329,12 @@
         </div>
 
         <div>
-          <h4 class="footer-col-title">[ CONNECT WITH US ]</h4>
-          <div class="footer-socials">
-            <a href="https://github.com/AKASHKOLANCHIYAPAN" target="_blank" rel="noopener noreferrer" class="soc-btn" aria-label="GitHub">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a href="https://www.instagram.com/duealign?igsh=MTRmM3o5NXlvYTZ1OA==" target="_blank" rel="noopener noreferrer" class="soc-btn" aria-label="Instagram">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-              Instagram
-            </a>
-            <a href="mailto:duealigntechsolution@gmail.com" class="soc-btn" aria-label="Email">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              Email
-            </a>
-          </div>
-          <div class="footer-cta-stack">
-            <a href="mailto:duealigntechsolution@gmail.com" class="footer-action-link" data-rolling>
-              <span data-rolling-text>Send Us an Email</span>
-              <span class="rolling-link__arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="https://www.instagram.com/duealign?igsh=MTRmM3o5NXlvYTZ1OA==" target="_blank" rel="noopener noreferrer" class="footer-action-link" data-rolling>
-              <span data-rolling-text>Follow on Instagram</span>
-              <span class="rolling-link__arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
+          <h4 class="footer-col-title">Connect</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:duealigntechsolution@gmail.com" class="footer-link" data-rolling><span data-rolling-text>duealigntechsolution@gmail.com</span></a></li>
+            <li><a href="https://www.instagram.com/duealign?igsh=MTRmM3o5NXlvYTZ1OA==" target="_blank" rel="noopener noreferrer" class="footer-link" data-rolling><span data-rolling-text>Follow on Instagram →</span></a></li>
+            <li><a href="mailto:duealigntechsolution@gmail.com" class="footer-link" data-rolling><span data-rolling-text>Send Us an Email →</span></a></li>
+          </ul>
         </div>
       </div>
 

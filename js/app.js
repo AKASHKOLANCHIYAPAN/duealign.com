@@ -1,7 +1,6 @@
 /**
  * DUEALIGN × ATLAS STUDIO — Application Controller
- * Preserves 100% of DueAlign's estimator logic, pricing toggle, form integration,
- * mobile navigation drawer, and legal info dialogs.
+ * Estimator logic, pricing toggle, mobile drawer, FormSubmit + mailto fallback, legal modal.
  */
 (function () {
   'use strict';
@@ -16,7 +15,6 @@
     CarouselSlider,
   } = window.DueAlignMotion;
 
-  /* ── Initialize Motion Primitives ── */
   RollingLink.init();
   ScrollRevealText.initAll();
   CountUpMetric.initAll();
@@ -25,7 +23,7 @@
   MaskedReveal.initAll();
   CarouselSlider.initAll();
 
-  /* ── Scroll Progress & Sticky Navbar State ── */
+  /* ── Scroll Progress & Sticky Navbar ── */
   const scrollBar = document.getElementById('scrollBar');
   const navbar = document.getElementById('navbar');
 
@@ -74,7 +72,7 @@
     });
   }
 
-  /* ── Smooth Anchor Scroll (Header Offset) ── */
+  /* ── Smooth Anchor Scroll ── */
   const bindSmoothScroll = (scope = document) => {
     scope.querySelectorAll('a[href^="#"]').forEach((link) => {
       if (link.dataset.smoothBound === 'true') return;
@@ -85,7 +83,7 @@
         const target = document.querySelector(href);
         if (!target) return;
         e.preventDefault();
-        const navHeight = navbar ? navbar.offsetHeight : 76;
+        const navHeight = navbar ? navbar.offsetHeight : 74;
         const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
         window.scrollTo({ top, behavior: 'smooth' });
       });
@@ -222,7 +220,7 @@
   showStep(0);
 
   /* ═══════════════════════════════════════════════════════════════
-     PRICING / ENGAGEMENT MODELS TOGGLE
+     PRICING / ENGAGEMENT MODELS TOGGLE (Atlas Split-Pill Buttons)
   ═══════════════════════════════════════════════════════════════ */
   const togOne = document.getElementById('togOne');
   const togMonthly = document.getElementById('togMonthly');
@@ -234,10 +232,10 @@
         name: 'Quick Sprint',
         desc: 'Perfect for a specific deliverable — a landing page, a logo, a social media kit, or a small automation. Get it done in days, not months.',
         feats: [
-          '✓ Delivered in 3–7 days',
-          '✓ One focused deliverable',
-          '✓ 2 rounds of revisions',
-          '✓ All source files included',
+          'Delivered in 3–7 days',
+          'One focused deliverable',
+          '2 rounds of revisions',
+          'All source files included',
         ],
         cta: 'Get Started',
         featured: false,
@@ -247,11 +245,11 @@
         name: 'Full Project',
         desc: 'For businesses that need a complete solution — a full website, a design system, or an AI tool built end-to-end. This is where we do our best work.',
         feats: [
-          '✓ Complete end-to-end delivery',
-          '✓ Regular progress check-ins',
-          "✓ Unlimited revisions until you're happy",
-          '✓ Post-launch support included',
-          '✓ Full handover with documentation',
+          'Complete end-to-end delivery',
+          'Regular progress check-ins',
+          "Unlimited revisions until you're happy",
+          'Post-launch support included',
+          'Full handover with documentation',
         ],
         cta: "Let's Build This",
         featured: true,
@@ -261,10 +259,10 @@
         name: 'Ongoing Partner',
         desc: 'For businesses that need a reliable team available every month — updates, new features, content, support, and strategy on a rolling basis.',
         feats: [
-          '✓ Dedicated hours each month',
-          '✓ Priority response always',
-          '✓ Strategy + execution together',
-          '✓ Flexible scope each month',
+          'Dedicated hours each month',
+          'Priority response always',
+          'Strategy + execution together',
+          'Flexible scope each month',
         ],
         cta: 'Talk to Us',
         featured: false,
@@ -276,10 +274,10 @@
         name: 'Essentials',
         desc: 'Regular maintenance, content updates, and small improvements to keep your digital presence fresh and working. Great for solo founders.',
         feats: [
-          '✓ 10 hours of work/month',
-          '✓ Priority email support',
-          '✓ Monthly progress report',
-          '✓ No long-term contract',
+          '10 hours of work/month',
+          'Priority email support',
+          'Monthly progress report',
+          'No long-term contract',
         ],
         cta: 'Start Monthly',
         featured: false,
@@ -289,11 +287,11 @@
         name: 'Growth Squad',
         desc: 'A dedicated mini-team working on your project every single month — development, design, and content all covered. This is where real growth happens.',
         feats: [
-          '✓ 40 hours of work/month',
-          '✓ Developer + Designer included',
-          '✓ Weekly calls & updates',
-          '✓ Slack/WhatsApp communication',
-          '✓ Flexible priorities each month',
+          '40 hours of work/month',
+          'Developer + Designer included',
+          'Weekly calls & updates',
+          'Slack/WhatsApp communication',
+          'Flexible priorities each month',
         ],
         cta: 'Get Your Squad',
         featured: true,
@@ -303,10 +301,10 @@
         name: 'Total Partnership',
         desc: 'We become your outsourced tech and creative department. Everything from strategy to execution, handled every month without you having to manage it.',
         feats: [
-          '✓ Unlimited scope discussions',
-          '✓ Full team at your disposal',
-          '✓ Custom SLA & reporting',
-          '✓ Dedicated project manager',
+          'Unlimited scope discussions',
+          'Full team at your disposal',
+          'Custom SLA & reporting',
+          'Dedicated project manager',
         ],
         cta: 'Talk to Us',
         featured: false,
@@ -322,16 +320,23 @@
       .map(
         (plan) => `
       <article class="plan-card ${plan.featured ? 'plan-card--featured' : ''}" tabindex="0">
-        ${plan.featured ? '<span class="plan-badge-top">Most Chosen</span>' : ''}
-        <span class="plan-tag">${plan.tag}</span>
-        <h3 class="plan-name">${plan.name}</h3>
-        <p class="plan-desc">${plan.desc}</p>
+        ${plan.featured ? '<span class="plan-popular-ribbon">Most Chosen</span>' : ''}
+        <div>
+          <span class="plan-tag">${plan.tag}</span>
+          <h3 class="plan-name">${plan.name}</h3>
+          <p class="plan-desc">${plan.desc}</p>
+        </div>
         <ul class="plan-feats">
           ${plan.feats.map((feat) => `<li>${feat}</li>`).join('')}
         </ul>
-        <a href="#contact" class="btn-pill ${plan.featured ? 'btn-pill--light' : 'btn-pill--outline'} plan-btn-full" data-rolling>
+        <a href="#contact" class="atlas-btn ${plan.featured ? '' : 'atlas-btn--dark'} atlas-btn--full" data-rolling>
           <span data-rolling-text>${plan.cta}</span>
-          <span class="rolling-link__arrow" aria-hidden="true">→</span>
+          <span class="atlas-btn__circle" aria-hidden="true">
+            <span class="atlas-btn__arrow-track">
+              <span class="atlas-btn__arrow-main">↗</span>
+              <span class="atlas-btn__arrow-clone">↗</span>
+            </span>
+          </span>
         </a>
       </article>
     `
@@ -397,7 +402,7 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     LEGAL MODAL (Privacy Policy & Terms of Use)
+     LEGAL MODAL
   ═══════════════════════════════════════════════════════════════ */
   const legalModal = document.getElementById('legalModal');
   const legalTitle = document.getElementById('legalModalTitle');
@@ -442,9 +447,7 @@
     btn.addEventListener('click', () => openLegal(btn.getAttribute('data-legal-open')));
   });
 
-  if (legalClose) {
-    legalClose.addEventListener('click', closeLegal);
-  }
+  if (legalClose) legalClose.addEventListener('click', closeLegal);
   if (legalModal) {
     legalModal.addEventListener('click', (e) => {
       if (e.target === legalModal) closeLegal();

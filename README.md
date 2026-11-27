@@ -55,9 +55,9 @@ DueAlign® is built on a clean, architectural white editorial design system engi
 ## 🛠️ Technology Stack
 
 - **HTML5**: Semantic, accessible structure with OpenGraph & Twitter Meta tags for SEO.
-- **Modular CSS3 (`css/tokens.css`, `css/components.css`)**: Architectural design tokens (`#F8F8F6` / `#FFFFFF` / `#0D0D0F`), hairline grid borders, responsive breakpoints, and `prefers-reduced-motion` accessibility.
+- **Modular CSS3 (`css/tokens.css`, `css/components.css`)**: Atlas-inspired dark architectural design tokens (`#0C0E12` / `#000000` / `#111317` / `#FF4112`), hairline container rails, responsive breakpoints, and `prefers-reduced-motion` accessibility.
 - **Modular JavaScript (`js/motion-primitives.js`, `js/app.js`)**: Reusable motion primitives (`RollingLink`, `ScrollRevealText`, `CountUpMetric`, `IndexedServices`, `InfiniteMarquee`, `MaskedReveal`, `CarouselSlider`), interactive 3-step estimator engine, pricing toggle, and mobile navigation drawer.
-- **Fonts**: Google Fonts (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`).
+- **Fonts**: Google Fonts (`Golos Text`, `JetBrains Mono`).
 
 ---
 
