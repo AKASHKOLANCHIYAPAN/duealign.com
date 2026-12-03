@@ -55,9 +55,9 @@ DueAlign® is built on a clean, architectural white editorial design system engi
 ## 🛠️ Technology Stack
 
 - **HTML5**: Semantic, accessible structure with OpenGraph & Twitter Meta tags for SEO.
-- **Modular CSS3 (`css/tokens.css`, `css/components.css`)**: Atlas-inspired dark architectural design tokens (`#0C0E12` / `#000000` / `#111317` / `#FF4112`), hairline container rails, responsive breakpoints, and `prefers-reduced-motion` accessibility.
-- **Modular JavaScript (`js/motion-primitives.js`, `js/app.js`)**: Reusable motion primitives (`RollingLink`, `ScrollRevealText`, `CountUpMetric`, `IndexedServices`, `InfiniteMarquee`, `MaskedReveal`, `CarouselSlider`), interactive 3-step estimator engine, pricing toggle, and mobile navigation drawer.
-- **Fonts**: Google Fonts (`Golos Text`, `JetBrains Mono`).
+- **Vanilla CSS3**: Custom design tokens, CSS variables, glassmorphism, responsive grid & flex layouts.
+- **Vanilla JavaScript (ES6+)**: Scroll progress bar, IntersectionObserver scroll-reveal animations, interactive estimator state machine, counter animations, and mobile nav drawer toggle.
+- **Fonts**: Google Fonts (`Outfit`, `Space Grotesk`, `JetBrains Mono`).
 
 ---
 
@@ -65,14 +65,10 @@ DueAlign® is built on a clean, architectural white editorial design system engi
 
 ```text
 duealign/
-├── index.html               # Main HTML markup (All sections + SEO meta)
-├── css/
-│   ├── tokens.css           # Design tokens, typography, color & motion variables
-│   └── components.css       # Editorial layout, components & responsive rules
-├── js/
-│   ├── motion-primitives.js # Reusable motion & UI interaction primitives
-│   └── app.js               # Estimator engine, plans toggle, form & modal logic
-├── README.md                # Project documentation
+├── index.html            # Main HTML markup (All sections + SEO meta)
+├── style.css             # Architectural white design system & media queries
+├── script.js             # Client-side interactive logic & Estimator engine
+├── README.md             # Project documentation
 ├── logo.jpeg             # DueAlign brand logo
 ├── AKASH-IMAGE.jpeg      # Founder photo (Akash K.)
 ├── praveen_cofounder.png # Co-Founder photo (S. Praveen)
