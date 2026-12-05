@@ -35,6 +35,7 @@
 
   <!-- Odometer Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__ring"></div>
     <span class="preloader__brand">DueAlign® · Studio Engine</span>
     <div class="preloader__odometer" id="preloaderNum">00%</div>
     <div class="preloader__bar">
@@ -46,6 +47,14 @@
   <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
     <span class="custom-cursor__label">VIEW ↗</span>
   </div>
+
+  <!-- Studio Telemetry HUD -->
+  <aside class="telemetry-hud" id="telemetryHud" aria-label="Chapter telemetry">
+    <span class="telemetry-hud__chapter" id="telemetryChapter">01 / HERO</span>
+    <div class="telemetry-hud__track">
+      <div class="telemetry-hud__fill" id="telemetryFill"></div>
+    </div>
+  </aside>
 
   <!-- Persistent Full-Viewport WebGL Canvas -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
@@ -79,14 +88,21 @@
           <li><a href="#join-team" class="nav-link">Careers</a></li>
         </ul>
 
-        <a href="#contact" class="lusion-btn lusion-btn--nav" id="navCta" data-cursor="TALK">
-          <span class="lusion-btn__dot" aria-hidden="true"></span>
-          <span>Let's Talk →</span>
-        </a>
+        <div class="nav-right">
+          <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Toggle tactile UI sound">
+            <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>SOUND</span>
+          </button>
 
-        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+          <a href="#contact" class="lusion-btn lusion-btn--nav" id="navCta" data-cursor="OPEN">
+            <span class="lusion-btn__dot" aria-hidden="true"></span>
+            <span>Let's Talk →</span>
+          </a>
+
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -113,15 +129,10 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-text">
-              <div class="hero-logo-center">
-                <img src="logo.jpeg" alt="DueAlign" class="hero-logo-img" />
-                <span class="eyebrow" style="margin-bottom:0;">Remote Agency · Est. 2026</span>
-              </div>
+              <span class="eyebrow" style="margin-bottom:0;">Remote Agency · Est. 2026</span>
 
               <h1 class="hero-title" id="heroTitle">
-                We Build Websites,<br />
-                <span class="text-accent">Automate Your Work</span><br />
-                &amp; Design What Sells.
+                We Build Websites, <br /><span class="text-accent">Automate Your Work</span> <br />&amp; Design What Sells.
               </h1>
 
               <p class="hero-desc">
@@ -133,24 +144,24 @@
               </p>
 
               <div class="hero-btns">
-                <a href="#contact" class="lusion-btn" data-cursor="START">
+                <a href="#contact" class="lusion-btn" data-cursor="OPEN">
                   <span class="lusion-btn__dot" aria-hidden="true"></span>
                   <span>Start a Project →</span>
                 </a>
-                <a href="#services" class="lusion-btn lusion-btn--outline" data-cursor="EXPLORE">
+                <a href="#services" class="lusion-btn lusion-btn--outline" data-cursor="VIEW ↗">
                   <span class="lusion-btn__dot" aria-hidden="true"></span>
                   <span>See What We Do ↓</span>
                 </a>
               </div>
 
-              <a href="mailto:duealigntechsolution@gmail.com" class="hero-email-link" aria-label="Email DueAlign" data-cursor="EMAIL">
-                <img src="svc_content.png" alt="" class="email-icon-img" aria-hidden="true" />
+              <a href="mailto:duealigntechsolution@gmail.com" class="hero-email-link" aria-label="Email DueAlign" data-cursor="OPEN">
+                <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><polyline points="3,7 12,13 21,7" /></svg>
                 duealigntechsolution@gmail.com
               </a>
             </div>
 
             <!-- Project Cost Estimator HUD -->
-            <div class="estimator-card" id="estimatorCard" aria-label="Project cost estimator" data-cursor="ESTIMATE">
+            <div class="estimator-card" id="estimatorCard" aria-label="Project cost estimator">
               <div class="estimator-header">
                 <div>
                   <p class="estimator-label">Get a Quick Estimate</p>
@@ -205,7 +216,7 @@
                     <span class="est-result-val est-result-val--sm" id="resIncludes">—</span>
                   </div>
                 </div>
-                <p class="est-note">This is a rough idea — your actual quote will be custom. <a href="#contact" class="est-link">Talk to us for an exact number.</a></p>
+                <p class="est-note">This is a rough idea — your actual quote will be custom. <a href="#contact" class="est-link" id="estContactHandoff" data-cursor="OPEN">Talk to us for an exact number.</a></p>
                 <button type="button" class="est-restart" id="restartBtn">← Start Over</button>
               </div>
 
@@ -225,7 +236,7 @@
       <!-- ═══════════════════════════════
            STATS BAR
       ═══════════════════════════════ -->
-      <section class="stats-bar" aria-label="Key numbers">
+      <section class="stats-bar" id="stats" aria-label="Key numbers">
         <div class="container" style="padding-inline:0;">
           <div class="stats-inner">
             <div class="stat-item">
@@ -235,7 +246,7 @@
               <span class="stat-lbl">Projects Delivered</span>
             </div>
             <div class="stat-item">
-              <span class="stat-num" data-count="100" data-suffix="%">100%</span>
+              <div class="stat-num" data-count="100" data-suffix="%">100%</div>
               <span class="stat-lbl">On-Time Delivery</span>
             </div>
             <div class="stat-item">
@@ -251,7 +262,7 @@
       </section>
 
       <!-- ═══════════════════════════════
-           TRUST SECTION (Dark Chapter · Orbiting WebGL Spheres)
+           WHO WE ARE (#0B0C10 · Scroll-Scrubbed Words · Orbiting Spheres)
       ═══════════════════════════════ -->
       <section class="section-pad section-dark" id="about" aria-labelledby="trustTitle">
         <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
@@ -262,15 +273,15 @@
             <div class="trust-left">
               <span class="eyebrow">Who We Are</span>
               <h2 class="section-title" id="trustTitle">
-                A Remote Team That<br /><span class="text-accent">Actually Gets Things Done.</span>
+                A Remote Team That <br /><span class="text-accent">Actually Gets Things Done.</span>
               </h2>
-              <p class="body-text">
+              <p class="body-text" data-scrub-text>
                 We're Akash and Praveen — two people who started DueAlign because we were tired of seeing businesses overpay for slow, overcomplex agencies that don't communicate.
               </p>
-              <p class="body-text" style="margin-top:16px;margin-bottom:32px;">
+              <p class="body-text" data-scrub-text style="margin-top:16px;margin-bottom:32px;">
                 We work remotely, respond fast, and treat every project like it's our own. Whether you need a simple website or a full AI-powered workflow, we'll figure it out together and build something you're proud of.
               </p>
-              <a href="#contact" class="lusion-btn lusion-btn--light" data-cursor="PARTNER">
+              <a href="#contact" class="lusion-btn lusion-btn--light" data-cursor="OPEN">
                 <span class="lusion-btn__dot" aria-hidden="true"></span>
                 <span>Work With Us →</span>
               </a>
@@ -279,14 +290,18 @@
             <div class="trust-right">
               <div class="trust-cards">
                 <div class="trust-card">
-                  <img src="svc_remote.png" alt="Remote team" class="trust-card-img" />
+                  <div class="trust-card-icon" aria-hidden="true">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+                  </div>
                   <div>
                     <strong>We work 100% remotely</strong>
                     <p>No office visits needed. Everything happens online — fast and smoothly.</p>
                   </div>
                 </div>
                 <div class="trust-card">
-                  <img src="svc_web.png" alt="On time delivery" class="trust-card-img" />
+                  <div class="trust-card-icon" aria-hidden="true">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg>
+                  </div>
                   <div>
                     <strong>We actually meet deadlines</strong>
                     <p>We set realistic timelines and stick to them. No excuses, no ghosting.</p>
@@ -299,9 +314,9 @@
       </section>
 
       <!-- ═══════════════════════════════
-           SERVICES (01–07) — Lusion Editorial Interactive Accordion
+           WHAT WE DO — 01 to 07 (#0B0C10 · 7 Procedural 3D Forms)
       ═══════════════════════════════ -->
-      <section class="section-pad section-light" id="services" aria-labelledby="servicesTitle">
+      <section class="section-pad section-dark" id="services" aria-labelledby="servicesTitle">
         <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
         <span class="crosshair-tick crosshair-tr" aria-hidden="true"></span>
 
@@ -313,14 +328,14 @@
           <div class="section-header centered">
             <span class="eyebrow">What We Do</span>
             <h2 class="section-title" id="servicesTitle">
-              Here's How We Can<br /><span class="text-accent">Help Your Business.</span>
+              Here's How We Can <br /><span class="text-accent">Help Your Business.</span>
             </h2>
             <p class="section-sub">We cover everything digital — from your first website to AI tools that save you hours every week. Pick what you need, or let us put together the right combination.</p>
           </div>
 
           <div class="services-editorial">
             <article class="svc-row is-open" data-preview="svc_web.png">
-              <button type="button" class="svc-trigger" aria-expanded="true" data-cursor="EXPAND">
+              <button type="button" class="svc-trigger" aria-expanded="true" data-cursor="SELECT">
                 <span class="svc-num">01</span>
                 <h3 class="svc-title">Website &amp; Web App Development</h3>
                 <span class="svc-plus" aria-hidden="true">+</span>
@@ -344,7 +359,7 @@
             </article>
 
             <article class="svc-row" data-preview="svc_ai.png">
-              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="EXPAND">
+              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="SELECT">
                 <span class="svc-num">02</span>
                 <h3 class="svc-title">AI Tools &amp; Workflow Automation</h3>
                 <span class="svc-plus" aria-hidden="true">+</span>
@@ -368,7 +383,7 @@
             </article>
 
             <article class="svc-row" data-preview="svc_uiux.png">
-              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="EXPAND">
+              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="SELECT">
                 <span class="svc-num">03</span>
                 <h3 class="svc-title">UI/UX Design</h3>
                 <span class="svc-plus" aria-hidden="true">+</span>
@@ -392,7 +407,7 @@
             </article>
 
             <article class="svc-row" data-preview="svc_content.png">
-              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="EXPAND">
+              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="SELECT">
                 <span class="svc-num">04</span>
                 <h3 class="svc-title">Content Creation</h3>
                 <span class="svc-plus" aria-hidden="true">+</span>
@@ -416,7 +431,7 @@
             </article>
 
             <article class="svc-row" data-preview="svc_graphic.png">
-              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="EXPAND">
+              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="SELECT">
                 <span class="svc-num">05</span>
                 <h3 class="svc-title">Graphic Design &amp; Branding</h3>
                 <span class="svc-plus" aria-hidden="true">+</span>
@@ -440,7 +455,7 @@
             </article>
 
             <article class="svc-row" data-preview="svc_remote.png">
-              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="EXPAND">
+              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="SELECT">
                 <span class="svc-num">06</span>
                 <h3 class="svc-title">Dedicated Remote Team</h3>
                 <span class="svc-plus" aria-hidden="true">+</span>
@@ -464,7 +479,7 @@
             </article>
 
             <article class="svc-row" data-preview="svc_ai.png">
-              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="EXPAND">
+              <button type="button" class="svc-trigger" aria-expanded="false" data-cursor="SELECT">
                 <span class="svc-num">07</span>
                 <h3 class="svc-title">Mobile App Development</h3>
                 <span class="svc-plus" aria-hidden="true">+</span>
@@ -491,50 +506,44 @@
       </section>
 
       <!-- ═══════════════════════════════
-           HOW WE WORK + Scroll-Drawn SVG Path
+           HOW WE WORK (#F0F1FA · Three.js 3D TubeGeometry Chapter)
       ═══════════════════════════════ -->
-      <section class="section-pad section-surface" id="how-we-work" aria-labelledby="processTitle">
+      <section class="section-pad section-light" id="how-we-work" aria-labelledby="processTitle">
         <div class="container">
           <div class="section-header centered">
             <span class="eyebrow">How We Work</span>
             <h2 class="section-title" id="processTitle">
-              No Confusion. No Delays.<br /><span class="text-accent">Just Clear Steps.</span>
+              No Confusion. No Delays. <br /><span class="text-accent">Just Clear Steps.</span>
             </h2>
             <p class="section-sub">Our process is designed to be as simple as possible for you. We handle the complexity — you just need to tell us what you want.</p>
           </div>
 
-          <div class="process-stage">
-            <svg class="process-svg-rail" viewBox="0 0 1200 100" fill="none" preserveAspectRatio="none" aria-hidden="true">
-              <path id="processDrawPath" d="M 20 50 C 200 10, 320 90, 480 50 C 640 10, 760 90, 920 50 C 1040 20, 1120 65, 1180 50" stroke="#1A2FFB" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
-
-            <div class="steps-grid">
-              <div class="step-card">
-                <span class="step-num">01</span>
-                <h3>Tell Us What You Need</h3>
-                <p>Fill in our quick form or send us an email. Tell us what you're working on, what you need, and roughly when you need it by. No technical jargon required.</p>
-              </div>
-              <div class="step-card">
-                <span class="step-num">02</span>
-                <h3>We Send You a Clear Plan</h3>
-                <p>Within 24 hours, we'll send you a straightforward breakdown of what we'll do, how long it'll take, and what it costs. No hidden fees, no confusing fine print.</p>
-              </div>
-              <div class="step-card">
-                <span class="step-num">03</span>
-                <h3>We Build &amp; Keep You Updated</h3>
-                <p>Once you approve, we get to work. You'll get regular updates so you always know where things stand. You can give feedback any time — we want you to love the result.</p>
-              </div>
-              <div class="step-card">
-                <span class="step-num">04</span>
-                <h3>Delivered. Done Right.</h3>
-                <p>We hand over your finished project on time. Every engagement includes follow-up support, so if something needs tweaking after delivery, we're still here.</p>
-              </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">01</span>
+              <h3>Tell Us What You Need</h3>
+              <p>Fill in our quick form or send us an email. Tell us what you're working on, what you need, and roughly when you need it by. No technical jargon required.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">02</span>
+              <h3>We Send You a Clear Plan</h3>
+              <p>Within 24 hours, we'll send you a straightforward breakdown of what we'll do, how long it'll take, and what it costs. No hidden fees, no confusing fine print.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">03</span>
+              <h3>We Build &amp; Keep You Updated</h3>
+              <p>Once you approve, we get to work. You'll get regular updates so you always know where things stand. You can give feedback any time — we want you to love the result.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">04</span>
+              <h3>Delivered. Done Right.</h3>
+              <p>We hand over your finished project on time. Every engagement includes follow-up support, so if something needs tweaking after delivery, we're still here.</p>
             </div>
           </div>
 
           <div class="process-cta-box">
             <p class="process-hook">"The longer you wait, the more your competitors gain ground. Let's start today."</p>
-            <a href="#contact" class="lusion-btn lusion-btn--light" data-cursor="BOOK">
+            <a href="#contact" class="lusion-btn lusion-btn--light" data-cursor="OPEN">
               <span class="lusion-btn__dot" aria-hidden="true"></span>
               <span>Book a Free 20-Min Call →</span>
             </a>
@@ -543,21 +552,21 @@
       </section>
 
       <!-- ═══════════════════════════════
-           ENGAGEMENT MODELS
+           PRICING OPTIONS (#F0F1FA · Elastic Toggle + 3D Camera Dolly)
       ═══════════════════════════════ -->
-      <section class="section-pad section-light" id="plans" aria-labelledby="plansTitle">
+      <section class="section-pad section-surface" id="plans" aria-labelledby="plansTitle">
         <div class="container" style="text-align:center;">
           <div class="section-header centered">
             <span class="eyebrow">Pricing Options</span>
             <h2 class="section-title" id="plansTitle">
-              Pick the Option That<br /><span class="text-accent">Fits Where You Are.</span>
+              Pick the Option That <br /><span class="text-accent">Fits Where You Are.</span>
             </h2>
           </div>
 
           <div class="toggle-wrap" id="plansToggleWrap">
             <span class="toggle-slider" aria-hidden="true"></span>
-            <button type="button" class="tog-btn tog-active" id="togOne" data-cursor="SWITCH">One-Time Project</button>
-            <button type="button" class="tog-btn" id="togMonthly" data-cursor="SWITCH">Ongoing Monthly</button>
+            <button type="button" class="tog-btn tog-active" id="togOne" data-cursor="SELECT">One-Time Project</button>
+            <button type="button" class="tog-btn" id="togMonthly" data-cursor="SELECT">Ongoing Monthly</button>
           </div>
 
           <div class="plans-grid" style="text-align:left;">
@@ -615,23 +624,25 @@
       </section>
 
       <!-- ═══════════════════════════════
-           OUR WORK (16:10, 15px Radius + Liquid Distortion)
+           REAL WORK (#0B0C10 · DOM-Synced Three.js PlaneGeometry)
       ═══════════════════════════════ -->
-      <section class="section-pad section-surface" id="our-work" aria-labelledby="workTitle">
+      <section class="section-pad section-dark" id="our-work" aria-labelledby="workTitle">
+        <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
+        <span class="crosshair-tick crosshair-tr" aria-hidden="true"></span>
+
         <div class="container">
           <div class="section-header centered">
             <span class="eyebrow">Real Work, Real Results</span>
             <h2 class="section-title" id="workTitle">
-              Things We've<br /><span class="text-accent">Built &amp; Delivered.</span>
+              Things We've <br /><span class="text-accent">Built &amp; Delivered.</span>
             </h2>
             <p class="section-sub">We don't just talk about what we can do — here are actual projects we've completed for real clients.</p>
           </div>
 
           <div class="work-grid">
             <article class="work-card" tabindex="0" data-cursor="VIEW ↗">
-              <div class="work-img-wrap">
+              <div class="work-img-wrap" data-webgl-img="work_ministry.png">
                 <img src="work_ministry.png" alt="CEFM Ministries website" class="work-img" loading="lazy" />
-                <canvas class="work-liquid-canvas" aria-hidden="true"></canvas>
                 <div class="work-overlay">
                   <a href="https://akashkolanchiyapan.github.io/cefm-ministries/index.html" target="_blank" rel="noopener noreferrer" class="work-view-btn" aria-label="View CEFM Ministries project">View Live Site ↗</a>
                 </div>
@@ -652,9 +663,8 @@
             </article>
 
             <article class="work-card" tabindex="0" data-cursor="VIEW ↗">
-              <div class="work-img-wrap">
+              <div class="work-img-wrap" data-webgl-img="work_portfolio.png">
                 <img src="work_portfolio.png" alt="Student developer portfolio" class="work-img" loading="lazy" />
-                <canvas class="work-liquid-canvas" aria-hidden="true"></canvas>
                 <div class="work-overlay">
                   <a href="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="work-view-btn" aria-label="View portfolio project">View Live Site ↗</a>
                 </div>
@@ -675,9 +685,8 @@
             </article>
 
             <article class="work-card work-card-wide" tabindex="0" data-cursor="VIEW ↗">
-              <div class="work-img-wrap">
+              <div class="work-img-wrap" data-webgl-img="work_ai.png">
                 <img src="work_ai.png" alt="AI Social Content Creator Agent" class="work-img" loading="lazy" />
-                <canvas class="work-liquid-canvas" aria-hidden="true"></canvas>
                 <div class="work-overlay">
                   <a href="https://github.com/AKASHKOLANCHIYAPAN/social-content-creator-agent" target="_blank" rel="noopener noreferrer" class="work-view-btn" aria-label="View AI agent on GitHub">View on GitHub ↗</a>
                 </div>
@@ -703,14 +712,14 @@
       </section>
 
       <!-- ═══════════════════════════════
-           REVIEWS (Kinetic Horizontal Track)
+           WHAT CLIENTS SAY (#F0F1FA · Kinetic Z-Perspective Marquee)
       ═══════════════════════════════ -->
-      <section class="section-pad section-light" aria-labelledby="reviewsTitle">
+      <section class="section-pad section-light" id="reviews" aria-labelledby="reviewsTitle">
         <div class="container">
           <div class="section-header centered">
             <span class="eyebrow">What Clients Say</span>
             <h2 class="section-title" id="reviewsTitle">
-              Don't Take Our Word for It.<br /><span class="text-accent">Take Theirs.</span>
+              Don't Take Our Word for It. <br /><span class="text-accent">Take Theirs.</span>
             </h2>
           </div>
         </div>
@@ -777,72 +786,63 @@
       </section>
 
       <!-- ═══════════════════════════════
-           TEAM (3D Tilt Cards)
+           THE TEAM (Photo-Free Swiss Editorial 2-Column Layout)
       ═══════════════════════════════ -->
       <section class="section-pad section-surface" id="team" aria-labelledby="teamTitle">
         <div class="container">
           <div class="section-header centered">
             <span class="eyebrow">The Team</span>
             <h2 class="section-title" id="teamTitle">
-              Two People.<br /><span class="text-accent">One Common Goal.</span>
+              Two People. <br /><span class="text-accent">One Common Goal.</span>
             </h2>
             <p class="section-sub">DueAlign is built on a simple belief: a small, focused team that genuinely cares will always outperform a large agency that doesn't.</p>
           </div>
 
-          <div class="team-grid">
-            <article class="team-card" tabindex="0">
-              <div class="team-photo-wrap">
-                <img src="AKASH-IMAGE.jpeg" alt="Akash K, Founder of DueAlign" class="team-photo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                <div class="team-photo-fallback" style="display:none">AK</div>
+          <div class="team-swiss-grid">
+            <article class="team-swiss-col">
+              <span class="team-swiss-role-label">Founder</span>
+              <h3 class="team-name">Akash. K</h3>
+              <p class="team-role">AI Engineer · Web Developer · Automation Architect</p>
+              <p class="team-bio">Akash handles all the technical work at DueAlign. He's built AI agents, full-stack web apps, and machine learning systems. If it's complex and technical, he figures it out. He started DueAlign because he wanted to make good tech accessible to everyone — not just big companies.</p>
+              <div class="team-skills">
+                <span>AI Agents</span>
+                <span>Full-Stack Web</span>
+                <span>ML Systems</span>
+                <span>Automation</span>
               </div>
-              <div class="team-info">
-                <span class="team-badge">Founder</span>
-                <h3 class="team-name">Akash. K</h3>
-                <p class="team-role">AI Engineer · Web Developer · Automation Architect</p>
-                <p class="team-bio">Akash handles all the technical work at DueAlign. He's built AI agents, full-stack web apps, and machine learning systems. If it's complex and technical, he figures it out. He started DueAlign because he wanted to make good tech accessible to everyone — not just big companies.</p>
-                <div class="team-skills">
-                  <span>AI Agents</span>
-                  <span>Full-Stack Web</span>
-                  <span>ML Systems</span>
-                  <span>Automation</span>
-                </div>
-                <a href="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="team-link" data-cursor="VIEW ↗">View Portfolio ↗</a>
-              </div>
+              <a href="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="team-link" data-cursor="VIEW ↗">View Portfolio ↗</a>
             </article>
 
-            <article class="team-card" tabindex="0">
-              <div class="team-photo-wrap">
-                <img src="praveen_cofounder.png" alt="S.Praveen, Co-Founder of DueAlign" class="team-photo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-                <div class="team-photo-fallback" style="display:none">SP</div>
+            <article class="team-swiss-col">
+              <span class="team-swiss-role-label">Co-Founder</span>
+              <h3 class="team-name">S. Praveen</h3>
+              <p class="team-role">Creative Director · UI/UX Designer · Content Strategist</p>
+              <p class="team-bio">Praveen is the creative brain behind everything you see at DueAlign. He designs interfaces, writes content, and makes sure every project looks great and communicates clearly. His job is to make sure clients feel confident — and their audience feels understood.</p>
+              <div class="team-skills">
+                <span>UI/UX Design</span>
+                <span>Content Creation</span>
+                <span>Graphic Design</span>
+                <span>Video Editing</span>
               </div>
-              <div class="team-info">
-                <span class="team-badge team-badge-2">Co-Founder</span>
-                <h3 class="team-name">S. Praveen</h3>
-                <p class="team-role">Creative Director · UI/UX Designer · Content Strategist</p>
-                <p class="team-bio">Praveen is the creative brain behind everything you see at DueAlign. He designs interfaces, writes content, and makes sure every project looks great and communicates clearly. His job is to make sure clients feel confident — and their audience feels understood.</p>
-                <div class="team-skills">
-                  <span>UI/UX Design</span>
-                  <span>Content Creation</span>
-                  <span>Graphic Design</span>
-                  <span>Video Editing</span>
-                </div>
-                <a href="#contact" class="team-link" data-cursor="HELLO">Say Hello ↗</a>
-              </div>
+              <a href="#contact" class="team-link" data-cursor="OPEN">Say Hello ↗</a>
             </article>
           </div>
         </div>
       </section>
 
       <!-- ═══════════════════════════════
-           JOIN OUR TEAM
+           WORK WITH US — CAREERS (#0B0C10 · Crisp Stroke SVGs + 01–06 Indices)
       ═══════════════════════════════ -->
-      <section class="section-pad section-light" id="join-team" aria-labelledby="joinTeamTitle">
+      <section class="section-pad section-dark" id="join-team" aria-labelledby="joinTeamTitle">
+        <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
+        <span class="crosshair-tick crosshair-tr" aria-hidden="true"></span>
+
         <div class="container">
           <div class="join-team-inner">
             <div class="join-team-left">
               <span class="eyebrow">Work With Us</span>
               <h2 class="section-title" id="joinTeamTitle">
-                Are You a Developer<br />or Designer?<br /><span class="text-accent">We'd Love to Have You.</span>
+                Are You a Developer <br />or Designer? <br /><span class="text-accent">We'd Love to Have You.</span>
               </h2>
               <p class="body-text">
                 DueAlign is growing. We're always on the lookout for talented developers, designers, and content creators who want to do meaningful work — remotely, flexibly, and as part of a team that actually cares.
@@ -851,8 +851,10 @@
                 If you're good at what you do and want to work on real projects for real clients — send us your resume and a few lines about yourself. No fancy cover letter needed. Just tell us what you're good at.
               </p>
 
-              <a href="mailto:duealigntechsolution@gmail.com?subject=Job Application — DueAlign&body=Hi DueAlign Team,%0D%0A%0D%0AHere's a bit about me and what I can do:%0D%0A%0D%0A[Your intro here]" class="join-team-email-box" aria-label="Send resume to DueAlign" data-cursor="EMAIL">
-                <div class="join-email-icon">📩</div>
+              <a href="mailto:duealigntechsolution@gmail.com?subject=Job Application — DueAlign&body=Hi DueAlign Team,%0D%0A%0D%0AHere's a bit about me and what I can do:%0D%0A%0D%0A[Your intro here]" class="join-team-email-box" aria-label="Send resume to DueAlign" data-cursor="OPEN">
+                <div class="join-email-icon" aria-hidden="true">
+                  <svg class="svg-icon-inline" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><polyline points="3,7 12,13 21,7" /></svg>
+                </div>
                 <div class="join-email-text">
                   <strong>Send Your Resume Here</strong>
                   <span>duealigntechsolution@gmail.com</span>
@@ -868,32 +870,55 @@
               <p class="section-sub" style="margin-bottom:24px;">Currently looking for people who can help with:</p>
               <div class="join-team-roles">
                 <div class="role-card">
-                  <div class="role-icon">💻</div>
+                  <div class="role-card__top">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><polyline points="8 7 3 12 8 17" /><polyline points="16 7 21 12 16 17" /><line x1="14" y1="5" x2="10" y2="19" /></svg>
+                    <span class="role-idx">01</span>
+                  </div>
                   <div class="role-title">Web Developer</div>
                   <div class="role-desc">HTML, CSS, JavaScript, React, or any backend — if you build websites well, we want you.</div>
                 </div>
+
                 <div class="role-card">
-                  <div class="role-icon">📱</div>
+                  <div class="role-card__top">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2" /><line x1="11" y1="18.5" x2="13" y2="18.5" /></svg>
+                    <span class="role-idx">02</span>
+                  </div>
                   <div class="role-title">App Developer</div>
                   <div class="role-desc">React Native, Flutter, or native Android/iOS. Experience with real apps preferred.</div>
                 </div>
+
                 <div class="role-card">
-                  <div class="role-icon">🤖</div>
+                  <div class="role-card__top">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /><circle cx="9.5" cy="10.5" r="1" /><circle cx="14.5" cy="10.5" r="1" /><path d="M9 15h6" /><line x1="12" y1="2" x2="12" y2="5" /></svg>
+                    <span class="role-idx">03</span>
+                  </div>
                   <div class="role-title">AI / ML Engineer</div>
                   <div class="role-desc">Python, LLMs, automation pipelines, AI agents. If you've built something cool, show us.</div>
                 </div>
+
                 <div class="role-card">
-                  <div class="role-icon">🎨</div>
+                  <div class="role-card__top">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><line x1="9" y1="4" x2="9" y2="20" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+                    <span class="role-idx">04</span>
+                  </div>
                   <div class="role-title">UI/UX Designer</div>
                   <div class="role-desc">Figma, design systems, user research. Show us your portfolio and we'll talk.</div>
                 </div>
+
                 <div class="role-card">
-                  <div class="role-icon">✍️</div>
+                  <div class="role-card__top">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                    <span class="role-idx">05</span>
+                  </div>
                   <div class="role-title">Content Writer</div>
                   <div class="role-desc">Website copy, social media, blogs. Clear, human writing that actually connects.</div>
                 </div>
+
                 <div class="role-card">
-                  <div class="role-icon">🖌️</div>
+                  <div class="role-card__top">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3v9l6.5 3.8" /></svg>
+                    <span class="role-idx">06</span>
+                  </div>
                   <div class="role-title">Graphic Designer</div>
                   <div class="role-desc">Logos, branding, social creatives. Strong visual sense and attention to detail.</div>
                 </div>
@@ -904,7 +929,7 @@
       </section>
 
       <!-- ═══════════════════════════════
-           CONTACT (Dark Atmospheric Particle Ribbon Finale)
+           CONTACT FORM (#0B0C10 · Volumetric Particle Ribbons)
       ═══════════════════════════════ -->
       <section class="section-pad section-dark" id="contact" aria-labelledby="contactTitle">
         <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
@@ -915,7 +940,7 @@
             <div class="contact-left">
               <span class="eyebrow">Let's Work Together</span>
               <h2 class="section-title" id="contactTitle">
-                Ready to Get Started?<br /><span class="text-accent">We'd Love to Hear From You.</span>
+                Ready to Get Started? <br /><span class="text-accent">We'd Love to Hear From You.</span>
               </h2>
               <p class="body-text">
                 Tell us what you're working on and we'll get back to you within 2 hours. No sales pitch, no pressure — just a real conversation about what you need and how we can help.
@@ -923,29 +948,39 @@
 
               <div class="contact-reasons">
                 <div class="contact-reason">
-                  <img src="svc_web.png" alt="" class="reason-img" aria-hidden="true" />
+                  <span class="reason-icon-box" aria-hidden="true">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15 14" /></svg>
+                  </span>
                   <span>We reply within 2 hours, every day</span>
                 </div>
                 <div class="contact-reason">
-                  <img src="svc_ai.png" alt="" class="reason-img" aria-hidden="true" />
+                  <span class="reason-icon-box" aria-hidden="true">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                  </span>
                   <span>First call is completely free</span>
                 </div>
                 <div class="contact-reason">
-                  <img src="svc_remote.png" alt="" class="reason-img" aria-hidden="true" />
+                  <span class="reason-icon-box" aria-hidden="true">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
                   <span>No commitment until you're ready</span>
                 </div>
               </div>
 
               <div class="contact-direct-links">
-                <a href="mailto:duealigntechsolution@gmail.com" class="direct-link" aria-label="Email DueAlign" data-cursor="EMAIL">
-                  <img src="svc_content.png" alt="" class="direct-icon" aria-hidden="true" />
+                <a href="mailto:duealigntechsolution@gmail.com" class="direct-link" aria-label="Email DueAlign" data-cursor="OPEN">
+                  <span class="direct-icon-box" aria-hidden="true">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><polyline points="3,7 12,13 21,7" /></svg>
+                  </span>
                   <div>
                     <span class="direct-link-label">Email Us Directly</span>
                     <span class="direct-link-val">duealigntechsolution@gmail.com</span>
                   </div>
                 </a>
-                <a href="https://www.instagram.com/duealign?igsh=MTRmM3o5NXlvYTZ1OA==" target="_blank" rel="noopener noreferrer" class="direct-link" aria-label="DueAlign on Instagram" data-cursor="FOLLOW">
-                  <img src="svc_graphic.png" alt="" class="direct-icon" aria-hidden="true" />
+                <a href="https://www.instagram.com/duealign?igsh=MTRmM3o5NXlvYTZ1OA==" target="_blank" rel="noopener noreferrer" class="direct-link" aria-label="DueAlign on Instagram" data-cursor="OPEN">
+                  <span class="direct-icon-box" aria-hidden="true">
+                    <svg class="svg-icon-inline" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" /></svg>
+                  </span>
                   <div>
                     <span class="direct-link-label">Follow on Instagram</span>
                     <span class="direct-link-val">@duealign</span>
@@ -1010,7 +1045,7 @@
                   </div>
                 </div>
 
-                <button type="submit" class="lusion-btn lusion-btn--light lusion-btn--full" id="submitBtn" data-cursor="SEND ↗">
+                <button type="submit" class="lusion-btn lusion-btn--light lusion-btn--full" id="submitBtn" data-cursor="OPEN">
                   <span class="lusion-btn__dot" aria-hidden="true"></span>
                   <span>Send Message — We'll Reply in 2 Hours →</span>
                 </button>
@@ -1027,7 +1062,7 @@
     </main>
 
     <!-- ═══════════════════════════════
-         FOOTER
+         FOOTER (3D Perspective Horizon Grid)
     ═══════════════════════════════ -->
     <footer class="footer" role="contentinfo">
       <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>

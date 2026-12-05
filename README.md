@@ -56,8 +56,9 @@ DueAlign® is built on a clean, architectural white editorial design system engi
 
 - **HTML5**: Semantic, accessible structure with OpenGraph, Twitter Meta, and Google Site Verification tags.
 - **Lusion V3 Design System (`styles/lusion-system.css`)**: `#F0F1FA` cool off-white & `#0B0C10` dark obsidian chapters, `#1A2FFB` electric cobalt accent, 12-column grid, crosshair ticks, liquid distortion, and `prefers-reduced-motion` support.
-- **Three.js Procedural WebGL Engine (`scripts/webgl-engine.js`)**: Custom GLSL Simplex noise sculpture, orbiting dual spheres, morphing wireframe service lattice, and cobalt particle ribbon field with zero `.glb`/`.gltf` downloads.
-- **Interactions & Smooth Scroll (`scripts/interactions.js`)**: Odometer preloader, Lenis smooth scroll + GSAP ScrollTrigger sync, custom magnetic cursor & buttons, 3-step estimator engine, pricing spring toggle, and FormSubmit integration.
+- **Three.js 13-Chapter WebGL Director (`scripts/webgl-director.js`)**: Procedural liquid-chrome hero sculpture, stats wave sweep, orbiting dual spheres, 7 morphing service geometries, 3D `TubeGeometry` process spine, DOM-synced `PlaneGeometry` work thumbnails, bokeh, career gravity, and footer perspective horizon grid.
+- **Audio & Telemetry HUD (`scripts/audio-hud.js`)**: Tactile Web Audio API micro-click synthesizer (`SOUND` EQ toggle) and fixed chapter telemetry (`01 / HERO` → `12 / CONTACT`).
+- **Interactions & Smart Handoff (`scripts/interactions.js`)**: Odometer preloader, Lenis smooth scroll + GSAP ScrollTrigger sync, custom magnetic cursor, Estimator → Contact Form auto-handoff, pricing spring toggle, and FormSubmit integration.
 - **Fonts**: Google Fonts (`Plus Jakarta Sans`, `Space Grotesk`, `JetBrains Mono`).
 
 ---
@@ -70,8 +71,9 @@ duealign/
 ├── styles/
 │   └── lusion-system.css       # Lusion V3 CSS tokens, grid & responsive styles
 ├── scripts/
-│   ├── webgl-engine.js         # Procedural Three.js + GLSL WebGL engine
-│   └── interactions.js         # Preloader, Lenis, GSAP, cursor & UI controller
+│   ├── webgl-director.js       # 13-chapter procedural Three.js + GLSL director
+│   ├── audio-hud.js            # Web Audio API synthesizer & Telemetry HUD
+│   └── interactions.js         # Preloader, Lenis, GSAP, cursor & auto-handoff
 ├── README.md                   # Project documentation
 ├── logo.jpeg             # DueAlign brand logo
 ├── AKASH-IMAGE.jpeg      # Founder photo (Akash K.)

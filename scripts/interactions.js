@@ -1,7 +1,8 @@
 /**
- * DUEALIGN × LUSION V3 — Interactions, Lenis, GSAP ScrollTrigger & UI Logic
+ * DUEALIGN × LUSION V3 — Interactions, Telemetry HUD, Audio & Estimator Handoff
  */
-import { WebGLEngine } from './webgl-engine.js';
+import { WebGLDirector } from './webgl-director.js';
+import { StudioAudio, TelemetryHUD } from './audio-hud.js';
 
 (function () {
   'use strict';
@@ -10,16 +11,22 @@ import { WebGLEngine } from './webgl-engine.js';
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ═══════════════════════════════════════════════════════════════════════
-     1. ODOMETER PRELOADER + WEBGL ENGINE BOOT
+     1. AUDIO, TELEMETRY HUD, PRELOADER & 13-CHAPTER WEBGL DIRECTOR
   ═══════════════════════════════════════════════════════════════════════ */
+  const audio = new StudioAudio(document.getElementById('soundToggle'));
+  const hud = new TelemetryHUD(
+    document.getElementById('telemetryHud'),
+    document.getElementById('telemetryChapter'),
+    document.getElementById('telemetryFill')
+  );
+
   const preloader = document.getElementById('preloader');
   const preloaderNum = document.getElementById('preloaderNum');
   const preloaderFill = document.getElementById('preloaderFill');
-  const canvas = document.getElementById('webgl-canvas');
-  const engine = new WebGLEngine(canvas);
+  const director = new WebGLDirector(document.getElementById('webgl-canvas'));
 
   let engineReady = false;
-  const initPromise = engine.init().then((ok) => {
+  const initPromise = director.init().then((ok) => {
     engineReady = ok;
     return ok;
   });
@@ -33,10 +40,10 @@ import { WebGLEngine } from './webgl-engine.js';
     let progress = 0;
     const start = performance.now();
 
-    const step = (now) => {
+    const tickPreloader = (now) => {
       const elapsed = now - start;
-      const target = engineReady || elapsed > 1200 ? 100 : 88;
-      progress += (target - progress) * 0.14;
+      const target = engineReady || elapsed > 1100 ? 100 : 88;
+      progress += (target - progress) * 0.15;
       const rounded = Math.min(Math.round(progress), 100);
 
       if (preloaderNum) preloaderNum.textContent = String(rounded).padStart(2, '0') + '%';
@@ -51,63 +58,67 @@ import { WebGLEngine } from './webgl-engine.js';
         if (preloaderFill) preloaderFill.style.width = '100%';
         preloader.classList.add('is-done');
       } else {
-        requestAnimationFrame(step);
+        requestAnimationFrame(tickPreloader);
       }
     };
 
-    Promise.race([initPromise, new Promise((r) => setTimeout(r, 1200))]).then(() => {
+    Promise.race([initPromise, new Promise((r) => setTimeout(r, 1100))]).then(() => {
       engineReady = true;
     });
-
-    requestAnimationFrame(step);
+    requestAnimationFrame(tickPreloader);
   };
-
   runPreloader();
 
   /* ═══════════════════════════════════════════════════════════════════════
-     2. LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER + SCROLL PROGRESS
+     2. LENIS SMOOTH SCROLL + SCROLL PROGRESS + TELEMETRY SYNC
   ═══════════════════════════════════════════════════════════════════════ */
   const scrollBar = document.getElementById('scrollBar');
   const navbar = document.getElementById('navbar');
   let lenis = null;
 
-  const updateScrollBar = () => {
-    if (!scrollBar) return;
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    if (total > 0) {
-      scrollBar.style.width = `${Math.min(Math.max((window.scrollY / total) * 100, 0), 100)}%`;
+  const syncScrollUI = () => {
+    if (scrollBar) {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total > 0) {
+        scrollBar.style.width = `${Math.min(Math.max((window.scrollY / total) * 100, 0), 100)}%`;
+      }
     }
+    hud.updateFromScroll();
   };
 
   if (!prefersReducedMotion && typeof window.Lenis === 'function') {
-    lenis = new window.Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-    });
-
+    lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true });
     lenis.on('scroll', (e) => {
-      engine.setVelocity(e.velocity || 0);
-      updateScrollBar();
+      director.setVelocity(e.velocity || 0);
+      syncScrollUI();
       if (window.ScrollTrigger) window.ScrollTrigger.update();
     });
 
     if (window.gsap) {
-      window.gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
+      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
       window.gsap.ticker.lagSmoothing(0);
     } else {
-      const raf = (time) => {
-        lenis.raf(time);
+      const raf = (t) => {
+        lenis.raf(t);
         requestAnimationFrame(raf);
       };
       requestAnimationFrame(raf);
     }
   } else {
-    window.addEventListener('scroll', updateScrollBar, { passive: true });
+    window.addEventListener('scroll', syncScrollUI, { passive: true });
   }
+  syncScrollUI();
 
-  /* ── Smooth Anchor Navigation ── */
+  const scrollToSection = (target) => {
+    if (!target) return;
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -90 });
+    } else {
+      const top = target.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
   const bindSmoothAnchors = (scope = document) => {
     scope.querySelectorAll('a[href^="#"]').forEach((link) => {
       if (link.dataset.lenisBound === 'true') return;
@@ -118,18 +129,13 @@ import { WebGLEngine } from './webgl-engine.js';
         const target = document.querySelector(href);
         if (!target) return;
         e.preventDefault();
-        if (lenis) {
-          lenis.scrollTo(target, { offset: -92 });
-        } else {
-          const top = target.getBoundingClientRect().top + window.scrollY - 92;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
+        scrollToSection(target);
       });
     });
   };
   bindSmoothAnchors();
 
-  /* ── Mobile Drawer ── */
+  /* ── Mobile Navigation Drawer ── */
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobileNav');
   if (hamburger && mobileNav) {
@@ -150,35 +156,19 @@ import { WebGLEngine } from './webgl-engine.js';
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
-     3. CUSTOM CURSOR & MAGNETIC BUTTONS (40px Radius Pull)
+     3. CUSTOM CURSOR + MAGNETIC PILLS + TACTILE AUDIO HOOKS
   ═══════════════════════════════════════════════════════════════════════ */
   const cursor = document.getElementById('custom-cursor');
   const cursorLabel = cursor ? cursor.querySelector('.custom-cursor__label') : null;
 
-  if (cursor && !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let cx = -100, cy = -100, tx = -100, ty = -100;
+  const bindAudioAndCursor = (scope = document) => {
+    scope.querySelectorAll('button, a.lusion-btn, .est-opt, .budget-opt').forEach((el) => {
+      if (el.dataset.audioBound === 'true') return;
+      el.dataset.audioBound = 'true';
+      el.addEventListener('mouseenter', () => audio.playHover());
+    });
 
-    window.addEventListener(
-      'mousemove',
-      (e) => {
-        tx = e.clientX;
-        ty = e.clientY;
-        cursor.classList.add('is-visible');
-      },
-      { passive: true }
-    );
-
-    document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
-
-    const tickCursor = () => {
-      cx += (tx - cx) * 0.18;
-      cy += (ty - cy) * 0.18;
-      cursor.style.transform = `translate3d(${cx - cursor.offsetWidth / 2}px, ${cy - cursor.offsetHeight / 2}px, 0)`;
-      requestAnimationFrame(tickCursor);
-    };
-    requestAnimationFrame(tickCursor);
-
-    const bindCursorTargets = (scope = document) => {
+    if (cursor && !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       scope.querySelectorAll('[data-cursor]').forEach((el) => {
         if (el.dataset.cursorBound === 'true') return;
         el.dataset.cursorBound = 'true';
@@ -189,21 +179,40 @@ import { WebGLEngine } from './webgl-engine.js';
             cursor.classList.add('is-labeled');
           }
         });
-        el.addEventListener('mouseleave', () => {
-          cursor.classList.remove('is-labeled');
-        });
+        el.addEventListener('mouseleave', () => cursor.classList.remove('is-labeled'));
       });
-    };
-    bindCursorTargets();
+    }
+  };
+  bindAudioAndCursor();
 
-    // Global magnetic pull within 40px radius of .lusion-btn
+  if (cursor && !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        cursor.classList.add('is-visible');
+      },
+      { passive: true }
+    );
+    document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
+
+    const tickCursor = () => {
+      cx += (tx - cx) * 0.18;
+      cy += (ty - cy) * 0.18;
+      cursor.style.transform = `translate3d(${cx - cursor.offsetWidth / 2}px, ${cy - cursor.offsetHeight / 2}px, 0)`;
+      requestAnimationFrame(tickCursor);
+    };
+    requestAnimationFrame(tickCursor);
+
+    // Magnetic 40px pull on .lusion-btn
     let activeMagBtn = null;
     window.addEventListener(
       'mousemove',
       (e) => {
-        const btns = document.querySelectorAll('.lusion-btn');
         let matched = null;
-        btns.forEach((btn) => {
+        document.querySelectorAll('.lusion-btn').forEach((btn) => {
           const rect = btn.getBoundingClientRect();
           const pad = 40;
           if (
@@ -217,13 +226,11 @@ import { WebGLEngine } from './webgl-engine.js';
             btn.style.transform = '';
           }
         });
-
         if (matched) {
-          const { btn, rect } = matched;
-          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
-          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
-          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-          activeMagBtn = btn;
+          const dx = (e.clientX - (matched.rect.left + matched.rect.width / 2)) * 0.24;
+          const dy = (e.clientY - (matched.rect.top + matched.rect.height / 2)) * 0.24;
+          matched.btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          activeMagBtn = matched.btn;
         } else if (activeMagBtn) {
           activeMagBtn.style.transform = '';
           activeMagBtn = null;
@@ -234,177 +241,208 @@ import { WebGLEngine } from './webgl-engine.js';
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
-     4. GSAP SCROLLTRIGGER CHOREOGRAPHY (WebGL Chapters, Stats, SVG Path, Work)
+     4. SCROLL-SCRUBBED WORD REVEAL (Who We Are)
   ═══════════════════════════════════════════════════════════════════════ */
-  const setupScrollAnimations = () => {
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-
-    // SVG Process Path setup
-    const processPath = document.getElementById('processDrawPath');
-    let pathLength = 0;
-    if (processPath && typeof processPath.getTotalLength === 'function') {
-      pathLength = processPath.getTotalLength();
-      processPath.style.strokeDasharray = `${pathLength}`;
-      processPath.style.strokeDashoffset = prefersReducedMotion ? '0' : `${pathLength}`;
-    }
-
-    // Stats Odometer Animation (runs cleanly without initial 0 flash)
-    const runStatCounter = (el) => {
-      if (el.dataset.counted === 'true') return;
-      el.dataset.counted = 'true';
-      const target = parseFloat(el.getAttribute('data-count'));
-      const prefix = el.getAttribute('data-prefix') || '';
-      const suffix = el.getAttribute('data-suffix') || '';
-      const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-      const start = performance.now();
-      const dur = 1350;
-
-      const tick = (now) => {
-        const p = Math.min((now - start) / dur, 1);
-        const ease = 1 - Math.pow(1 - p, 3);
-        const val = target * ease;
-        const formatted = decimals > 0 ? val.toFixed(decimals) : Math.floor(val);
-        el.textContent = `${prefix}${formatted}${suffix}`;
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = `${prefix}${decimals > 0 ? target.toFixed(decimals) : target}${suffix}`;
-      };
-      requestAnimationFrame(tick);
-    };
-
-    if (gsap && ScrollTrigger && !prefersReducedMotion) {
-      gsap.registerPlugin(ScrollTrigger);
-
-      // Chapter 1 -> Estimator frame
-      ScrollTrigger.create({
-        trigger: '#estimatorCard',
-        start: 'top 80%',
-        end: 'bottom 20%',
-        scrub: true,
-        onUpdate: (self) => {
-          const p = self.progress;
-          engine.setSceneState({
-            heroX: 0.75 - p * 0.45,
-            heroY: 0.1 - p * 0.15,
-            heroScale: 1.0 - p * 0.28,
-          });
-        },
-      });
-
-      // Chapter 2: Who We Are (Dark Chapter + Orbiting Dual Spheres)
-      ScrollTrigger.create({
-        trigger: '#about',
-        start: 'top 72%',
-        end: 'bottom 30%',
-        onEnter: () => {
-          engine.setSceneState({ heroOpacity: 0, spheresOpacity: 0.95, latticeOpacity: 0 });
-          if (navbar) navbar.classList.add('on-dark');
-        },
-        onLeave: () => {
-          engine.setSceneState({ spheresOpacity: 0 });
-          if (navbar) navbar.classList.remove('on-dark');
-        },
-        onEnterBack: () => {
-          engine.setSceneState({ heroOpacity: 0, spheresOpacity: 0.95, latticeOpacity: 0 });
-          if (navbar) navbar.classList.add('on-dark');
-        },
-        onLeaveBack: () => {
-          engine.setSceneState({ heroOpacity: 0.92, spheresOpacity: 0 });
-          if (navbar) navbar.classList.remove('on-dark');
-        },
-      });
-
-      // Chapter 3: Services (Morphing Wireframe Lattice)
-      ScrollTrigger.create({
-        trigger: '#services',
-        start: 'top 70%',
-        end: 'bottom 30%',
-        onEnter: () => engine.setSceneState({ spheresOpacity: 0, latticeOpacity: 1, ribbonOpacity: 0 }),
-        onLeave: () => engine.setSceneState({ latticeOpacity: 0 }),
-        onEnterBack: () => engine.setSceneState({ spheresOpacity: 0, latticeOpacity: 1, ribbonOpacity: 0 }),
-        onLeaveBack: () => engine.setSceneState({ latticeOpacity: 0 }),
-      });
-
-      // Chapter 4: Careers & Contact Finale (Cobalt Particle Ribbon + Dark Navbar)
-      ScrollTrigger.create({
-        trigger: '#join-team',
-        start: 'top 65%',
-        endTrigger: '#contact',
-        end: 'bottom bottom',
-        onEnter: () => engine.setSceneState({ latticeOpacity: 0, ribbonOpacity: 1 }),
-        onLeaveBack: () => engine.setSceneState({ ribbonOpacity: 0 }),
-      });
-
-      ScrollTrigger.create({
-        trigger: '#contact',
-        start: 'top 25%',
-        end: 'bottom bottom',
-        onEnter: () => navbar && navbar.classList.add('on-dark'),
-        onLeaveBack: () => navbar && navbar.classList.remove('on-dark'),
-      });
-
-      // Stats Odometer Enter
-      ScrollTrigger.create({
-        trigger: '.stats-bar',
-        start: 'top 82%',
-        once: true,
-        onEnter: () => {
-          document.querySelectorAll('[data-count]').forEach(runStatCounter);
-        },
-      });
-
-      // Scroll-Drawn SVG Process Path
-      if (processPath && pathLength > 0) {
-        gsap.to(processPath, {
-          strokeDashoffset: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.process-stage',
-            start: 'top 78%',
-            end: 'bottom 58%',
-            scrub: 0.6,
-          },
-        });
-      }
-
-      // Parallax scale on Work images
-      gsap.utils.toArray('.work-img').forEach((img) => {
-        gsap.fromTo(
-          img,
-          { scale: 1.09 },
-          {
-            scale: 1.0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: img.closest('.work-card'),
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          }
-        );
-      });
-    } else if ('IntersectionObserver' in window && !prefersReducedMotion) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              document.querySelectorAll('[data-count]').forEach(runStatCounter);
-              obs.disconnect();
-            }
-          });
-        },
-        { threshold: 0.4 }
-      );
-      const statsEl = document.querySelector('.stats-bar');
-      if (statsEl) obs.observe(statsEl);
-    }
-  };
-
-  setupScrollAnimations();
+  const scrubWords = [];
+  document.querySelectorAll('[data-scrub-text]').forEach((p) => {
+    const tokens = p.textContent.trim().replace(/\s+/g, ' ').split(' ');
+    p.textContent = '';
+    tokens.forEach((word, i) => {
+      const span = document.createElement('span');
+      span.className = 'scrub-word';
+      span.textContent = word;
+      if (prefersReducedMotion) span.style.opacity = '1';
+      p.appendChild(span);
+      scrubWords.push(span);
+      if (i < tokens.length - 1) p.appendChild(document.createTextNode(' '));
+    });
+  });
 
   /* ═══════════════════════════════════════════════════════════════════════
-     5. SERVICES (01–07) ACCORDION + CURSOR-FOLLOWING PREVIEW
+     5. GSAP SCROLLTRIGGER — 13 WEBGL CHAPTERS, STATS, TUBE, DARK HEADER
+  ═══════════════════════════════════════════════════════════════════════ */
+  const runStatCounter = (el) => {
+    if (el.dataset.counted === 'true') return;
+    el.dataset.counted = 'true';
+    const target = parseFloat(el.getAttribute('data-count'));
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    const start = performance.now();
+    const dur = 1350;
+
+    const tick = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val = target * ease;
+      const formatted = decimals > 0 ? val.toFixed(decimals) : Math.floor(val);
+      el.textContent = `${prefix}${formatted}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = `${prefix}${decimals > 0 ? target.toFixed(decimals) : target}${suffix}`;
+    };
+    requestAnimationFrame(tick);
+  };
+
+  if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Ch 2->3: Hero -> Estimator
+    ScrollTrigger.create({
+      trigger: '#estimatorCard',
+      start: 'top 80%',
+      end: 'bottom 20%',
+      scrub: true,
+      onUpdate: (self) => {
+        const p = self.progress;
+        director.setSceneState({
+          heroX: 0.72 - p * 0.42,
+          heroY: 0.08 - p * 0.14,
+          heroScale: 1.0 - p * 0.28,
+        });
+      },
+    });
+
+    // Ch 4: Stats Bar Wave Sweep + Odometer
+    ScrollTrigger.create({
+      trigger: '#stats',
+      start: 'top 82%',
+      end: 'bottom 20%',
+      scrub: true,
+      onEnter: () => {
+        director.setSceneState({ heroOpacity: 0.15, statsWaveOpacity: 0.85 });
+        document.querySelectorAll('[data-count]').forEach(runStatCounter);
+      },
+      onLeave: () => director.setSceneState({ statsWaveOpacity: 0 }),
+      onEnterBack: () => director.setSceneState({ statsWaveOpacity: 0.85 }),
+      onLeaveBack: () => director.setSceneState({ heroOpacity: 0.92, statsWaveOpacity: 0 }),
+      onUpdate: (self) => director.setSceneState({ statsWaveProgress: self.progress }),
+    });
+
+    // Ch 5: Who We Are (Dark Chapter + Orbiting Dual Spheres + Scrubbed Word Reveal)
+    ScrollTrigger.create({
+      trigger: '#about',
+      start: 'top 72%',
+      end: 'bottom 30%',
+      scrub: true,
+      onEnter: () => director.setSceneState({ heroOpacity: 0, spheresOpacity: 0.95 }),
+      onLeave: () => director.setSceneState({ spheresOpacity: 0 }),
+      onEnterBack: () => director.setSceneState({ heroOpacity: 0, spheresOpacity: 0.95 }),
+      onLeaveBack: () => director.setSceneState({ spheresOpacity: 0 }),
+      onUpdate: (self) => {
+        const total = scrubWords.length;
+        scrubWords.forEach((span, idx) => {
+          const threshold = (idx / Math.max(total - 1, 1)) * 0.82;
+          const local = Math.min(Math.max((self.progress - threshold) / 0.18, 0), 1);
+          span.style.opacity = (0.25 + local * 0.75).toFixed(3);
+        });
+      },
+    });
+
+    // Ch 6: Services 01-07 (Morphing 3D Geometries)
+    ScrollTrigger.create({
+      trigger: '#services',
+      start: 'top 70%',
+      end: 'bottom 25%',
+      onEnter: () => director.setSceneState({ spheresOpacity: 0, servicesOpacity: 1 }),
+      onLeave: () => director.setSceneState({ servicesOpacity: 0 }),
+      onEnterBack: () => director.setSceneState({ servicesOpacity: 1 }),
+      onLeaveBack: () => director.setSceneState({ servicesOpacity: 0 }),
+    });
+
+    // Ch 7: How We Work (3D TubeGeometry Pulse)
+    ScrollTrigger.create({
+      trigger: '#how-we-work',
+      start: 'top 75%',
+      end: 'bottom 25%',
+      scrub: true,
+      onEnter: () => director.setSceneState({ processTubeOpacity: 0.9 }),
+      onLeave: () => director.setSceneState({ processTubeOpacity: 0 }),
+      onEnterBack: () => director.setSceneState({ processTubeOpacity: 0.9 }),
+      onLeaveBack: () => director.setSceneState({ processTubeOpacity: 0 }),
+      onUpdate: (self) => director.setSceneState({ processTubeProgress: self.progress }),
+    });
+
+    // Ch 9: Real Work (DOM-Synced PlaneGeometry)
+    ScrollTrigger.create({
+      trigger: '#our-work',
+      start: 'top 80%',
+      end: 'bottom 20%',
+      onEnter: () => director.setSceneState({ workOpacity: 1 }),
+      onLeave: () => director.setSceneState({ workOpacity: 0 }),
+      onEnterBack: () => director.setSceneState({ workOpacity: 1 }),
+      onLeaveBack: () => director.setSceneState({ workOpacity: 0 }),
+    });
+
+    // Ch 10: Reviews (Bokeh)
+    ScrollTrigger.create({
+      trigger: '#reviews',
+      start: 'top 75%',
+      end: 'bottom 25%',
+      onEnter: () => director.setSceneState({ bokehOpacity: 1 }),
+      onLeave: () => director.setSceneState({ bokehOpacity: 0 }),
+      onEnterBack: () => director.setSceneState({ bokehOpacity: 1 }),
+      onLeaveBack: () => director.setSceneState({ bokehOpacity: 0 }),
+    });
+
+    // Ch 11: The Team (Calm Near-Still Background)
+    ScrollTrigger.create({
+      trigger: '#team',
+      start: 'top 75%',
+      end: 'bottom 25%',
+      onEnter: () => director.setSceneState({ teamAmbientOpacity: 1 }),
+      onLeave: () => director.setSceneState({ teamAmbientOpacity: 0 }),
+      onEnterBack: () => director.setSceneState({ teamAmbientOpacity: 1 }),
+      onLeaveBack: () => director.setSceneState({ teamAmbientOpacity: 0 }),
+    });
+
+    // Ch 12: Careers (Gravity Particle Field)
+    ScrollTrigger.create({
+      trigger: '#join-team',
+      start: 'top 75%',
+      end: 'bottom 25%',
+      onEnter: () => director.setSceneState({ careersOpacity: 1 }),
+      onLeave: () => director.setSceneState({ careersOpacity: 0 }),
+      onEnterBack: () => director.setSceneState({ careersOpacity: 1 }),
+      onLeaveBack: () => director.setSceneState({ careersOpacity: 0 }),
+    });
+
+    // Ch 13: Contact + Footer Horizon Grid
+    ScrollTrigger.create({
+      trigger: '#contact',
+      start: 'top 75%',
+      end: 'bottom bottom',
+      onEnter: () => director.setSceneState({ contactOpacity: 1 }),
+      onLeaveBack: () => director.setSceneState({ contactOpacity: 0 }),
+    });
+
+    ScrollTrigger.create({
+      trigger: '.footer',
+      start: 'top 85%',
+      end: 'bottom bottom',
+      onEnter: () => director.setSceneState({ footerGridOpacity: 1 }),
+      onLeaveBack: () => director.setSceneState({ footerGridOpacity: 0 }),
+    });
+
+    // Dynamic Dark/Light Header Theme
+    document.querySelectorAll('.section-dark, .stats-bar, .footer').forEach((sec) => {
+      ScrollTrigger.create({
+        trigger: sec,
+        start: 'top 10%',
+        end: 'bottom 10%',
+        onEnter: () => navbar && navbar.classList.add('on-dark'),
+        onEnterBack: () => navbar && navbar.classList.add('on-dark'),
+        onLeave: () => navbar && navbar.classList.remove('on-dark'),
+        onLeaveBack: () => navbar && navbar.classList.remove('on-dark'),
+      });
+    });
+  } else {
+    scrubWords.forEach((s) => (s.style.opacity = '1'));
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     6. SERVICES (01–07) ACCORDION + 3D MORPHING + FLOATING PREVIEW
   ═══════════════════════════════════════════════════════════════════════ */
   const svcRows = Array.from(document.querySelectorAll('.svc-row'));
   const floatPreview = document.getElementById('svcFloatPreview');
@@ -416,6 +454,7 @@ import { WebGLEngine } from './webgl-engine.js';
 
     if (trigger) {
       trigger.addEventListener('click', () => {
+        audio.playSelect();
         const willOpen = !row.classList.contains('is-open');
         svcRows.forEach((r) => {
           r.classList.remove('is-open');
@@ -425,13 +464,13 @@ import { WebGLEngine } from './webgl-engine.js';
         if (willOpen) {
           row.classList.add('is-open');
           trigger.setAttribute('aria-expanded', 'true');
-          engine.setServiceIndex(idx);
+          director.setServiceIndex(idx);
         }
       });
     }
 
     row.addEventListener('mouseenter', () => {
-      engine.setServiceIndex(idx);
+      director.setServiceIndex(idx);
       if (floatPreview && floatImg && previewSrc && window.innerWidth > 768) {
         floatImg.src = previewSrc;
         floatPreview.classList.add('is-visible');
@@ -440,99 +479,42 @@ import { WebGLEngine } from './webgl-engine.js';
 
     row.addEventListener('mousemove', (e) => {
       if (floatPreview && window.innerWidth > 768) {
-        floatPreview.style.transform = `translate3d(${e.clientX + 26}px, ${e.clientY - 75}px, 0) scale(1)`;
+        floatPreview.style.transform = `translate3d(${e.clientX + 26}px, ${e.clientY - 72}px, 0) scale(1)`;
       }
     });
 
     row.addEventListener('mouseleave', () => {
-      if (floatPreview) {
-        floatPreview.classList.remove('is-visible');
-      }
+      if (floatPreview) floatPreview.classList.remove('is-visible');
     });
   });
 
   /* ═══════════════════════════════════════════════════════════════════════
-     6. LIQUID-HOVER DISTORTION ON WORK CARDS
+     7. CAREERS ROLE MAGNETIC GRAVITY PULL
   ═══════════════════════════════════════════════════════════════════════ */
-  if (!prefersReducedMotion) {
-    document.querySelectorAll('.work-img-wrap').forEach((wrap) => {
-      const img = wrap.querySelector('.work-img');
-      const c = wrap.querySelector('.work-liquid-canvas');
-      if (!img || !c) return;
-      const ctx = c.getContext('2d');
-      let hovering = false;
-      let mx = 0.5, my = 0.5, wave = 0, rafId = null;
-
-      const drawLiquid = () => {
-        if (!hovering && wave < 0.02) {
-          rafId = null;
-          return;
-        }
-        const w = (c.width = wrap.clientWidth);
-        const h = (c.height = wrap.clientHeight);
-        ctx.clearRect(0, 0, w, h);
-
-        if (img.complete && img.naturalWidth > 0) {
-          const strips = 22;
-          const sh = img.naturalHeight / strips;
-          const dh = h / strips;
-          const time = performance.now() * 0.006;
-
-          for (let i = 0; i < strips; i++) {
-            const normY = i / strips;
-            const dist = Math.abs(normY - my);
-            const ripple = Math.sin(normY * 14 - time * 2.2) * Math.exp(-dist * 3.5) * 14 * wave;
-            ctx.drawImage(img, 0, i * sh, img.naturalWidth, sh, ripple, i * dh, w, dh + 1);
-          }
-        }
-        wave += ((hovering ? 1 : 0) - wave) * 0.1;
-        rafId = requestAnimationFrame(drawLiquid);
-      };
-
-      wrap.addEventListener('mouseenter', () => {
-        hovering = true;
-        if (!rafId) rafId = requestAnimationFrame(drawLiquid);
-      });
-      wrap.addEventListener(
-        'mousemove',
-        (e) => {
-          const r = wrap.getBoundingClientRect();
-          mx = (e.clientX - r.left) / Math.max(r.width, 1);
-          my = (e.clientY - r.top) / Math.max(r.height, 1);
-        },
-        { passive: true }
-      );
-      wrap.addEventListener('mouseleave', () => {
-        hovering = false;
-      });
+  document.querySelectorAll('.role-card').forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      const r = card.getBoundingClientRect();
+      const nx = ((r.left + r.width / 2) / Math.max(window.innerWidth, 1)) * 2 - 1;
+      const ny = -(((r.top + r.height / 2) / Math.max(window.innerHeight, 1)) * 2 - 1);
+      director.setCareerAttraction(nx, ny, true);
     });
-  }
+    card.addEventListener('mouseleave', () => director.setCareerAttraction(0, 0, false));
+  });
 
   /* ═══════════════════════════════════════════════════════════════════════
-     7. 3D TILT-ON-HOVER FOR FOUNDER CARDS (Akash. K & S. Praveen)
-  ═══════════════════════════════════════════════════════════════════════ */
-  if (!prefersReducedMotion) {
-    document.querySelectorAll('.team-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        if (window.innerWidth < 768) return;
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
-      });
-    });
-  }
-
-  /* ═══════════════════════════════════════════════════════════════════════
-     8. QUICK ESTIMATOR — 3-Step Exact Matrix Preserved
+     8. QUICK ESTIMATOR + SMART AUTO-HANDOFF TO CONTACT FORM
   ═══════════════════════════════════════════════════════════════════════ */
   const steps = ['step1', 'step2', 'step3'];
   const dots = ['dot1', 'dot2', 'dot3'];
-  const stepCounter = document.getElementById('estStepLabel');
-  let estData = { service: null, size: null, urgency: null };
+  const stepLabel = document.getElementById('estStepLabel');
+  let estData = {
+    service: null,
+    serviceLabel: '',
+    size: null,
+    sizeLabel: '',
+    urgency: null,
+    urgencyLabel: '',
+  };
   let currentStep = 0;
 
   const matrix = {
@@ -579,6 +561,16 @@ import { WebGLEngine } from './webgl-engine.js';
     flexible: " (We'll suggest the optimal schedule)",
   };
 
+  const serviceToDropdownMap = {
+    website: 'Website Development',
+    app: 'Mobile App Development',
+    ai: 'AI Automation',
+    design: 'UI/UX Design',
+    content: 'Content Creation',
+    graphic: 'Graphic Design / Branding',
+    fullpackage: 'Full Package',
+  };
+
   function showStep(idx) {
     steps.forEach((id, i) => {
       const el = document.getElementById(id);
@@ -588,7 +580,7 @@ import { WebGLEngine } from './webgl-engine.js';
       const d = document.getElementById(id);
       if (d) d.classList.toggle('active', i <= idx);
     });
-    if (stepCounter) stepCounter.textContent = `STEP 0${idx + 1} / 03`;
+    if (stepLabel) stepLabel.textContent = `STEP 0${idx + 1} / 03`;
     const result = document.getElementById('estResult');
     if (result) result.classList.add('hidden');
   }
@@ -607,20 +599,23 @@ import { WebGLEngine } from './webgl-engine.js';
 
     const note = urgencyNote[estData.urgency] || '';
     document.getElementById('resTimeline').textContent =
-      data.timeline + (estData.urgency === 'asap' ? ' 🚀' : '');
+      data.timeline + (estData.urgency === 'asap' ? ' (Priority)' : '');
     document.getElementById('resPrice').textContent = data.price;
     document.getElementById('resIncludes').textContent = data.includes + note;
-    if (stepCounter) stepCounter.textContent = 'ESTIMATE READY';
+    if (stepLabel) stepLabel.textContent = 'ESTIMATE READY';
   }
 
-  function handleOptionClick(optionsId, field, nextStep) {
+  function handleOptionClick(optionsId, field, labelField, nextStep) {
     const container = document.getElementById(optionsId);
     if (!container) return;
     container.querySelectorAll('.est-opt').forEach((btn) => {
       btn.addEventListener('click', () => {
+        audio.playSelect();
+        director.triggerEstimatorImpulse(currentStep);
         container.querySelectorAll('.est-opt').forEach((b) => b.classList.remove('selected'));
         btn.classList.add('selected');
         estData[field] = btn.getAttribute('data-val');
+        estData[labelField] = btn.textContent.trim();
 
         setTimeout(() => {
           if (nextStep !== null) {
@@ -634,24 +629,60 @@ import { WebGLEngine } from './webgl-engine.js';
     });
   }
 
-  handleOptionClick('serviceOptions', 'service', 1);
-  handleOptionClick('sizeOptions', 'size', 2);
-  handleOptionClick('urgencyOptions', 'urgency', null);
+  handleOptionClick('serviceOptions', 'service', 'serviceLabel', 1);
+  handleOptionClick('sizeOptions', 'size', 'sizeLabel', 2);
+  handleOptionClick('urgencyOptions', 'urgency', 'urgencyLabel', null);
 
   const restartBtn = document.getElementById('restartBtn');
   if (restartBtn) {
     restartBtn.addEventListener('click', () => {
-      estData = { service: null, size: null, urgency: null };
+      audio.playSelect();
+      estData = { service: null, serviceLabel: '', size: null, sizeLabel: '', urgency: null, urgencyLabel: '' };
       currentStep = 0;
       document.querySelectorAll('.est-opt').forEach((b) => b.classList.remove('selected'));
       showStep(0);
     });
   }
 
+  // Smart Estimator -> Contact Form Auto-Handoff
+  const handoffLink = document.getElementById('estContactHandoff');
+  if (handoffLink) {
+    handoffLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      audio.playSelect();
+
+      const contactSec = document.getElementById('contact');
+      const formEl = document.getElementById('contactForm');
+      const selectEl = document.getElementById('fservice');
+      const briefEl = document.getElementById('fbrief');
+
+      if (selectEl && estData.service && serviceToDropdownMap[estData.service]) {
+        selectEl.value = serviceToDropdownMap[estData.service];
+      }
+
+      if (briefEl && estData.serviceLabel && estData.sizeLabel && estData.urgencyLabel) {
+        const prefix = `Quick Estimate Selection — Service: ${estData.serviceLabel} | Scale: ${estData.sizeLabel} | Timeline: ${estData.urgencyLabel}. `;
+        if (!briefEl.value.includes('Quick Estimate Selection')) {
+          briefEl.value = prefix + briefEl.value;
+        }
+      }
+
+      scrollToSection(contactSec);
+
+      if (formEl) {
+        formEl.classList.add('is-handoff-glow');
+        setTimeout(() => formEl.classList.remove('is-handoff-glow'), 2400);
+      }
+      if (briefEl) {
+        setTimeout(() => briefEl.focus({ preventScroll: true }), 650);
+      }
+    });
+  }
+
   showStep(0);
 
   /* ═══════════════════════════════════════════════════════════════════════
-     9. PRICING ELASTIC TOGGLE (Exact Copy Preserved)
+     9. PRICING ELASTIC TOGGLE + 3D CAMERA DOLLY
   ═══════════════════════════════════════════════════════════════════════ */
   const toggleWrap = document.getElementById('plansToggleWrap');
   const togOne = document.getElementById('togOne');
@@ -757,25 +788,30 @@ import { WebGLEngine } from './webgl-engine.js';
       .join('');
 
     bindSmoothAnchors(grid);
+    bindAudioAndCursor(grid);
   }
 
   if (togOne && togMonthly) {
     togOne.addEventListener('click', () => {
+      audio.playSelect();
       togOne.classList.add('tog-active');
       togMonthly.classList.remove('tog-active');
       if (toggleWrap) toggleWrap.classList.remove('is-monthly');
+      director.dollyPricing(false);
       renderPlans('one');
     });
     togMonthly.addEventListener('click', () => {
+      audio.playSelect();
       togMonthly.classList.add('tog-active');
       togOne.classList.remove('tog-active');
       if (toggleWrap) toggleWrap.classList.add('is-monthly');
+      director.dollyPricing(true);
       renderPlans('monthly');
     });
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
-     10. TESTIMONIALS KINETIC DUPLICATION + CONTACT FORM
+     10. KINETIC REVIEWS DUPLICATION & CONTACT FORM
   ═══════════════════════════════════════════════════════════════════════ */
   const reviewsTrack = document.getElementById('reviewsTrack');
   if (reviewsTrack && reviewsTrack.children.length === 4) {
@@ -790,21 +826,19 @@ import { WebGLEngine } from './webgl-engine.js';
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.querySelectorAll('input, select, textarea').forEach((el) => {
-      el.addEventListener('focus', () => engine.pulseContact());
-      el.addEventListener('input', () => engine.pulseContact());
+      el.addEventListener('focus', () => director.pulseContact(false));
+      el.addEventListener('input', () => director.pulseContact(false));
     });
 
-    contactForm.addEventListener('submit', (e) => {
-      engine.pulseContact();
+    contactForm.addEventListener('submit', () => {
+      audio.playSelect();
+      director.pulseContact(true);
       const name = document.getElementById('fname')?.value || '';
       const email = document.getElementById('femail')?.value || '';
       const service = document.getElementById('fservice')?.value || '';
       const brief = document.getElementById('fbrief')?.value || '';
       const budgetEl = contactForm.querySelector('input[name="Budget"]:checked');
       const budget = budgetEl ? budgetEl.value : 'Not specified';
-
-      const submitBtn = document.getElementById('submitBtn');
-      if (submitBtn) submitBtn.dataset.submitting = 'true';
 
       const mailtoUrl = `mailto:duealigntechsolution@gmail.com?subject=${encodeURIComponent(
         'Project Inquiry from ' + name + ' — DueAlign'
