@@ -54,10 +54,11 @@ DueAlign® is built on a clean, architectural white editorial design system engi
 
 ## 🛠️ Technology Stack
 
-- **HTML5**: Semantic, accessible structure with OpenGraph & Twitter Meta tags for SEO.
-- **Vanilla CSS3**: Custom design tokens, CSS variables, glassmorphism, responsive grid & flex layouts.
-- **Vanilla JavaScript (ES6+)**: Scroll progress bar, IntersectionObserver scroll-reveal animations, interactive estimator state machine, counter animations, and mobile nav drawer toggle.
-- **Fonts**: Google Fonts (`Outfit`, `Space Grotesk`, `JetBrains Mono`).
+- **HTML5**: Semantic, accessible structure with OpenGraph, Twitter Meta, and Google Site Verification tags.
+- **Lusion V3 Design System (`styles/lusion-system.css`)**: `#F0F1FA` cool off-white & `#0B0C10` dark obsidian chapters, `#1A2FFB` electric cobalt accent, 12-column grid, crosshair ticks, liquid distortion, and `prefers-reduced-motion` support.
+- **Three.js Procedural WebGL Engine (`scripts/webgl-engine.js`)**: Custom GLSL Simplex noise sculpture, orbiting dual spheres, morphing wireframe service lattice, and cobalt particle ribbon field with zero `.glb`/`.gltf` downloads.
+- **Interactions & Smooth Scroll (`scripts/interactions.js`)**: Odometer preloader, Lenis smooth scroll + GSAP ScrollTrigger sync, custom magnetic cursor & buttons, 3-step estimator engine, pricing spring toggle, and FormSubmit integration.
+- **Fonts**: Google Fonts (`Plus Jakarta Sans`, `Space Grotesk`, `JetBrains Mono`).
 
 ---
 
@@ -65,10 +66,13 @@ DueAlign® is built on a clean, architectural white editorial design system engi
 
 ```text
 duealign/
-├── index.html            # Main HTML markup (All sections + SEO meta)
-├── style.css             # Architectural white design system & media queries
-├── script.js             # Client-side interactive logic & Estimator engine
-├── README.md             # Project documentation
+├── index.html                  # Main HTML markup (All sections + SEO meta)
+├── styles/
+│   └── lusion-system.css       # Lusion V3 CSS tokens, grid & responsive styles
+├── scripts/
+│   ├── webgl-engine.js         # Procedural Three.js + GLSL WebGL engine
+│   └── interactions.js         # Preloader, Lenis, GSAP, cursor & UI controller
+├── README.md                   # Project documentation
 ├── logo.jpeg             # DueAlign brand logo
 ├── AKASH-IMAGE.jpeg      # Founder photo (Akash K.)
 ├── praveen_cofounder.png # Co-Founder photo (S. Praveen)
