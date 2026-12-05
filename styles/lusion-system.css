@@ -2381,66 +2381,90 @@ button {
 }
 
 @media (max-width: 960px) {
-  /* Soften WebGL canvas and increase surface contrast on tablet/mobile viewports */
+  /* Keep full 3D WebGL animations visible while sharpening text contrast & frosted glass cards */
   #webgl-canvas {
-    opacity: 0.22;
-    filter: blur(1.5px);
+    opacity: 1;
+    filter: none;
   }
 
   .hero {
-    background: radial-gradient(circle at 50% 24%, rgba(240, 241, 250, 0.84) 0%, rgba(240, 241, 250, 0.94) 100%);
+    background: none;
   }
 
   .section-light {
-    background: rgba(240, 241, 250, 0.95);
+    background: rgba(240, 241, 250, 0.72);
   }
 
   .section-dark {
-    background: rgba(11, 12, 16, 0.95);
+    background: rgba(11, 12, 16, 0.74);
   }
 
   .stats-bar {
-    background: rgba(11, 12, 16, 0.97);
+    background: rgba(11, 12, 16, 0.78);
+  }
+
+  .hero-title,
+  .section-light .section-title,
+  .section-light .eyebrow {
+    text-shadow: 0 2px 16px rgba(240, 241, 250, 0.96), 0 0 6px rgba(240, 241, 250, 0.92);
+  }
+
+  .hero-desc,
+  .hero-email-link,
+  .section-light .section-sub,
+  .section-light .body-text {
+    color: #1B1E2B;
+    text-shadow: 0 1px 14px rgba(240, 241, 250, 0.96), 0 0 5px rgba(240, 241, 250, 0.9);
+  }
+
+  .section-dark .section-title,
+  .section-dark .eyebrow,
+  .svc-title {
+    color: #FFFFFF;
+    text-shadow: 0 2px 14px rgba(7, 8, 13, 0.95), 0 0 6px rgba(7, 8, 13, 0.9);
+  }
+
+  .section-dark .section-sub,
+  .section-dark .body-text,
+  .svc-num {
+    color: rgba(244, 246, 255, 0.92);
+    text-shadow: 0 2px 12px rgba(7, 8, 13, 0.92);
+  }
+
+  .text-accent {
+    text-shadow: none !important;
+    filter: drop-shadow(0 2px 8px rgba(7, 8, 13, 0.55));
+  }
+
+  .hero .text-accent,
+  .section-light .text-accent {
+    filter: drop-shadow(0 1px 8px rgba(240, 241, 250, 0.9));
+  }
+
+  .scrub-word {
+    opacity: 0.8;
   }
 
   .hero-trust,
   .estimator-card,
   .step-card,
   .plan-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
-  .svc-row {
-    background: rgba(14, 16, 22, 0.78);
-  }
-
-  .svc-row.is-open,
-  .svc-row:hover {
-    background: rgba(20, 22, 29, 0.95);
-  }
-
-  .scrub-word {
-    opacity: 0.58;
+  .trust-card,
+  .svc-row.is-open {
+    background: rgba(13, 16, 26, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 }
 
 @media (max-width: 768px) {
   :root {
     --base-padding-x: 20px;
-  }
-
-  #webgl-canvas {
-    opacity: 0.15;
-    filter: blur(2px);
-  }
-
-  .hero {
-    background: radial-gradient(circle at 50% 22%, rgba(240, 241, 250, 0.88) 0%, rgba(240, 241, 250, 0.96) 100%);
-  }
-
-  .section-dark .section-sub,
-  .section-dark .body-text {
-    color: rgba(240, 241, 250, 0.86);
   }
 
   .nav-links,

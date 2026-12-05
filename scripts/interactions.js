@@ -376,7 +376,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
       onLeaveBack: () => director.setSceneState({ spheresOpacity: 0 }),
       onUpdate: (self) => {
         const total = scrubWords.length;
-        const floorOp = window.innerWidth <= 960 ? 0.58 : 0.25;
+        const floorOp = window.innerWidth <= 960 ? 0.8 : 0.25;
         scrubWords.forEach((span, idx) => {
           const threshold = (idx / Math.max(total - 1, 1)) * 0.82;
           const local = Math.min(Math.max((self.progress - threshold) / 0.18, 0), 1);

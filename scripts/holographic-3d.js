@@ -545,16 +545,13 @@ export class HolographicPhase3D {
     this.inputRipple *= 0.92;
     this.submitWave *= 0.95;
 
-    const w = window.innerWidth;
-    const mobileDamp = w <= 768 ? 0.35 : w <= 960 ? 0.52 : 1.0;
-
     this.syncWorkSlabs();
 
     if (this.groups.bokeh && this.uniforms.bokeh) {
       this.groups.bokeh.visible = this.state.bokehOpacity > 0.01;
       if (this.groups.bokeh.visible) {
         this.uniforms.bokeh.uTime.value = t;
-        this.uniforms.bokeh.uOpacity.value = this.state.bokehOpacity * mobileDamp;
+        this.uniforms.bokeh.uOpacity.value = this.state.bokehOpacity;
       }
     }
 
@@ -567,7 +564,7 @@ export class HolographicPhase3D {
         mesh.position.y += (this.gravity.y * 1.4 - mesh.position.y) * 0.1;
         mesh.rotation.y += dt * 0.9;
         mesh.rotation.x += dt * 0.5;
-        mat.opacity = this.state.careersOpacity * 0.35 * mobileDamp;
+        mat.opacity = this.state.careersOpacity * 0.35;
       }
     }
 
@@ -575,7 +572,7 @@ export class HolographicPhase3D {
       this.groups.horizon.visible = this.state.consoleOpacity > 0.01;
       if (this.groups.horizon.visible) {
         this.uniforms.horizon.uTime.value = t;
-        this.uniforms.horizon.uOpacity.value = this.state.consoleOpacity * mobileDamp;
+        this.uniforms.horizon.uOpacity.value = this.state.consoleOpacity;
         this.uniforms.horizon.uRipple.value = this.inputRipple;
         this.uniforms.horizon.uSubmitWave.value = this.submitWave;
       }
@@ -586,7 +583,7 @@ export class HolographicPhase3D {
       this.groups.ribbon.visible = op > 0.01;
       if (this.groups.ribbon.visible) {
         this.uniforms.ribbon.uTime.value = t;
-        this.uniforms.ribbon.uOpacity.value = op * 0.85 * mobileDamp;
+        this.uniforms.ribbon.uOpacity.value = op * 0.85;
         this.uniforms.ribbon.uRipple.value = this.inputRipple;
         this.uniforms.ribbon.uSubmitWave.value = this.submitWave;
         this.uniforms.ribbon.uGravity.value.lerp(

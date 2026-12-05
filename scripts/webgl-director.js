@@ -866,21 +866,20 @@ export class WebGLDirector {
     this.contactTypingBoost *= 0.94;
 
     const w = window.innerWidth;
-    const mobileDamp = w <= 768 ? 0.35 : w <= 960 ? 0.52 : 1.0;
-    const baseZ = w <= 768 ? 7.8 : 6.4;
+    const baseZ = w <= 768 ? 6.8 : 6.4;
 
     this.pricingDollyZ += (this.targetPricingDollyZ - this.pricingDollyZ) * 0.07;
     this.camera.position.z = baseZ + this.pricingDollyZ;
     this.camera.position.x = this.pricingDollyZ * -0.45;
 
-    // Hero Sculpture
+    // Hero Sculpture (full visibility on both desktop and mobile)
     if (this.groups.hero && this.uniforms.hero) {
       const h = this.groups.hero;
       h.visible = this.state.heroOpacity > 0.01;
       if (h.visible) {
-        const targetX = w <= 768 ? 0.28 : this.state.heroX;
-        const targetY = w <= 768 ? this.state.heroY + 0.42 : this.state.heroY;
-        const targetScale = w <= 768 ? this.state.heroScale * 0.72 : this.state.heroScale;
+        const targetX = w <= 768 ? 0.24 : this.state.heroX;
+        const targetY = w <= 768 ? this.state.heroY + 0.18 : this.state.heroY;
+        const targetScale = w <= 768 ? this.state.heroScale * 0.88 : this.state.heroScale;
         h.position.x += (targetX + this.mouse.x * 0.18 - h.position.x) * 0.08;
         h.position.y += (targetY + this.mouse.y * 0.14 - h.position.y) * 0.08;
         h.scale.setScalar(targetScale);
@@ -892,7 +891,7 @@ export class WebGLDirector {
         this.uniforms.hero.uMouseSpeed.value = this.mouse.speed;
         this.uniforms.hero.uImpulse.value = this.estimatorImpulse;
         this.uniforms.hero.uTint.value += (this.estimatorTintShift - this.uniforms.hero.uTint.value) * 0.08;
-        this.uniforms.hero.uOpacity.value = this.state.heroOpacity * mobileDamp;
+        this.uniforms.hero.uOpacity.value = this.state.heroOpacity;
       }
     }
 
@@ -901,7 +900,7 @@ export class WebGLDirector {
       this.groups.statsWave.visible = this.state.statsWaveOpacity > 0.01;
       if (this.groups.statsWave.visible) {
         this.uniforms.statsWave.uTime.value = t;
-        this.uniforms.statsWave.uOpacity.value = this.state.statsWaveOpacity * mobileDamp;
+        this.uniforms.statsWave.uOpacity.value = this.state.statsWaveOpacity;
         this.uniforms.statsWave.uSweep.value = this.state.statsWaveProgress;
       }
     }
@@ -916,8 +915,8 @@ export class WebGLDirector {
         sphereB.position.set(-Math.cos(angle) * 1.28, -Math.sin(angle * 0.8) * 0.4, -Math.sin(angle) * 0.72);
         group.rotation.y = this.mouse.x * 0.24;
         group.rotation.x = this.mouse.y * 0.14;
-        this.uniforms.spheres.uOpacity.value = this.state.spheresOpacity * mobileDamp;
-        tubeMat.opacity = this.state.spheresOpacity * 0.65 * mobileDamp;
+        this.uniforms.spheres.uOpacity.value = this.state.spheresOpacity;
+        tubeMat.opacity = this.state.spheresOpacity * 0.65;
       }
     }
 
@@ -933,7 +932,7 @@ export class WebGLDirector {
           g.userData.scale += (targetS - g.userData.scale) * 0.12;
           g.visible = g.userData.scale > 0.02;
           g.scale.setScalar(g.userData.scale);
-          const op = this.state.servicesOpacity * g.userData.scale * 0.55 * mobileDamp;
+          const op = this.state.servicesOpacity * g.userData.scale * 0.55;
           g.traverse((child) => {
             if (child.material) child.material.opacity = op;
           });
@@ -945,7 +944,7 @@ export class WebGLDirector {
     if (this.groups.processTube && this.uniforms.processTube) {
       this.groups.processTube.visible = this.state.processTubeOpacity > 0.01;
       if (this.groups.processTube.visible) {
-        this.uniforms.processTube.uOpacity.value = this.state.processTubeOpacity * mobileDamp;
+        this.uniforms.processTube.uOpacity.value = this.state.processTubeOpacity;
         this.uniforms.processTube.uProgress.value = this.state.processTubeProgress;
       }
     }
