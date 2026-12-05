@@ -1,7 +1,8 @@
 /**
- * DUEALIGN × LUSION V3 — Interactions, Telemetry HUD, Audio & Estimator Handoff
+ * DUEALIGN × LUSION V3 + HOLOGRAPHIC 3D PHASE — Interactions & Orchestration
  */
 import { WebGLDirector } from './webgl-director.js';
+import { HolographicPhase3D } from './holographic-3d.js';
 import { StudioAudio, TelemetryHUD } from './audio-hud.js';
 
 (function () {
@@ -11,7 +12,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ═══════════════════════════════════════════════════════════════════════
-     1. AUDIO, TELEMETRY HUD, PRELOADER & 13-CHAPTER WEBGL DIRECTOR
+     1. AUDIO, TELEMETRY HUD, PRELOADER & DUAL-PHASE WEBGL BOOT
   ═══════════════════════════════════════════════════════════════════════ */
   const audio = new StudioAudio(document.getElementById('soundToggle'));
   const hud = new TelemetryHUD(
@@ -23,12 +24,14 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   const preloader = document.getElementById('preloader');
   const preloaderNum = document.getElementById('preloaderNum');
   const preloaderFill = document.getElementById('preloaderFill');
+
   const director = new WebGLDirector(document.getElementById('webgl-canvas'));
+  const holo3d = new HolographicPhase3D(document.getElementById('holo-canvas'));
 
   let engineReady = false;
-  const initPromise = director.init().then((ok) => {
-    engineReady = ok;
-    return ok;
+  const initPromise = Promise.all([director.init(), holo3d.init()]).then(([topOk]) => {
+    engineReady = topOk;
+    return topOk;
   });
 
   const runPreloader = () => {
@@ -89,7 +92,9 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   if (!prefersReducedMotion && typeof window.Lenis === 'function') {
     lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true });
     lenis.on('scroll', (e) => {
-      director.setVelocity(e.velocity || 0);
+      const vel = e.velocity || 0;
+      director.setVelocity(vel);
+      holo3d.setVelocity(vel);
       syncScrollUI();
       if (window.ScrollTrigger) window.ScrollTrigger.update();
     });
@@ -162,7 +167,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   const cursorLabel = cursor ? cursor.querySelector('.custom-cursor__label') : null;
 
   const bindAudioAndCursor = (scope = document) => {
-    scope.querySelectorAll('button, a.lusion-btn, .est-opt, .budget-opt').forEach((el) => {
+    scope.querySelectorAll('button, a.lusion-btn, .est-opt, .budget-opt, .holo-resume-pill').forEach((el) => {
       if (el.dataset.audioBound === 'true') return;
       el.dataset.audioBound = 'true';
       el.addEventListener('mouseenter', () => audio.playHover());
@@ -206,13 +211,13 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
     };
     requestAnimationFrame(tickCursor);
 
-    // Magnetic 40px pull on .lusion-btn
+    // Magnetic 40px pull on .lusion-btn and .holo-resume-pill
     let activeMagBtn = null;
     window.addEventListener(
       'mousemove',
       (e) => {
         let matched = null;
-        document.querySelectorAll('.lusion-btn').forEach((btn) => {
+        document.querySelectorAll('.lusion-btn, .holo-resume-pill').forEach((btn) => {
           const rect = btn.getBoundingClientRect();
           const pad = 40;
           if (
@@ -241,7 +246,43 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
-     4. SCROLL-SCRUBBED WORD REVEAL (Who We Are)
+     4. HOLOGRAPHIC SPECULAR GLARE & 3D SPATIAL SLAB TILT
+  ═══════════════════════════════════════════════════════════════════════ */
+  if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.holo-glare').forEach((el) => {
+      el.addEventListener(
+        'mousemove',
+        (e) => {
+          const r = el.getBoundingClientRect();
+          const px = ((e.clientX - r.left) / Math.max(r.width, 1)) * 100;
+          const py = ((e.clientY - r.top) / Math.max(r.height, 1)) * 100;
+          el.style.setProperty('--mouse-x', `${px.toFixed(1)}%`);
+          el.style.setProperty('--mouse-y', `${py.toFixed(1)}%`);
+        },
+        { passive: true }
+      );
+    });
+
+    document.querySelectorAll('.holo-work-card').forEach((card) => {
+      card.addEventListener(
+        'mousemove',
+        (e) => {
+          if (window.innerWidth < 768) return;
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
+          const y = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
+          card.style.transform = `rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
+        },
+        { passive: true }
+      );
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     5. SCROLL-SCRUBBED WORD REVEAL (Who We Are)
   ═══════════════════════════════════════════════════════════════════════ */
   const scrubWords = [];
   document.querySelectorAll('[data-scrub-text]').forEach((p) => {
@@ -259,7 +300,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   });
 
   /* ═══════════════════════════════════════════════════════════════════════
-     5. GSAP SCROLLTRIGGER — 13 WEBGL CHAPTERS, STATS, TUBE, DARK HEADER
+     6. GSAP SCROLLTRIGGER — TOP HALF + BOTTOM HOLOGRAPHIC 3D PHASE
   ═══════════════════════════════════════════════════════════════════════ */
   const runStatCounter = (el) => {
     if (el.dataset.counted === 'true') return;
@@ -288,7 +329,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
     const ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
 
-    // Ch 2->3: Hero -> Estimator
+    // Top Half: Hero -> Estimator
     ScrollTrigger.create({
       trigger: '#estimatorCard',
       start: 'top 80%',
@@ -304,7 +345,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
       },
     });
 
-    // Ch 4: Stats Bar Wave Sweep + Odometer
+    // Top Half: Stats Bar Wave Sweep + Odometer
     ScrollTrigger.create({
       trigger: '#stats',
       start: 'top 82%',
@@ -320,7 +361,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
       onUpdate: (self) => director.setSceneState({ statsWaveProgress: self.progress }),
     });
 
-    // Ch 5: Who We Are (Dark Chapter + Orbiting Dual Spheres + Scrubbed Word Reveal)
+    // Top Half: Who We Are (Dark Chapter + Orbiting Dual Spheres + Scrubbed Words)
     ScrollTrigger.create({
       trigger: '#about',
       start: 'top 72%',
@@ -340,7 +381,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
       },
     });
 
-    // Ch 6: Services 01-07 (Morphing 3D Geometries)
+    // Top Half: Services 01-07
     ScrollTrigger.create({
       trigger: '#services',
       start: 'top 70%',
@@ -351,7 +392,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
       onLeaveBack: () => director.setSceneState({ servicesOpacity: 0 }),
     });
 
-    // Ch 7: How We Work (3D TubeGeometry Pulse)
+    // Top Half: How We Work (3D TubeGeometry)
     ScrollTrigger.create({
       trigger: '#how-we-work',
       start: 'top 75%',
@@ -364,69 +405,55 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
       onUpdate: (self) => director.setSceneState({ processTubeProgress: self.progress }),
     });
 
-    // Ch 9: Real Work (DOM-Synced PlaneGeometry)
+    // Bottom Half Holographic 3D Phase:
+    // 1. Our Work
     ScrollTrigger.create({
       trigger: '#our-work',
       start: 'top 80%',
       end: 'bottom 20%',
-      onEnter: () => director.setSceneState({ workOpacity: 1 }),
-      onLeave: () => director.setSceneState({ workOpacity: 0 }),
-      onEnterBack: () => director.setSceneState({ workOpacity: 1 }),
-      onLeaveBack: () => director.setSceneState({ workOpacity: 0 }),
+      onEnter: () => {
+        director.setSceneState({ heroOpacity: 0, processTubeOpacity: 0, servicesOpacity: 0 });
+        holo3d.setState({ workOpacity: 1 });
+      },
+      onLeave: () => holo3d.setState({ workOpacity: 0 }),
+      onEnterBack: () => holo3d.setState({ workOpacity: 1 }),
+      onLeaveBack: () => holo3d.setState({ workOpacity: 0 }),
     });
 
-    // Ch 10: Reviews (Bokeh)
+    // 2. What Clients Say (Holographic Bokeh)
     ScrollTrigger.create({
       trigger: '#reviews',
-      start: 'top 75%',
-      end: 'bottom 25%',
-      onEnter: () => director.setSceneState({ bokehOpacity: 1 }),
-      onLeave: () => director.setSceneState({ bokehOpacity: 0 }),
-      onEnterBack: () => director.setSceneState({ bokehOpacity: 1 }),
-      onLeaveBack: () => director.setSceneState({ bokehOpacity: 0 }),
+      start: 'top 78%',
+      end: 'bottom 20%',
+      onEnter: () => holo3d.setState({ bokehOpacity: 1 }),
+      onLeave: () => holo3d.setState({ bokehOpacity: 0 }),
+      onEnterBack: () => holo3d.setState({ bokehOpacity: 1 }),
+      onLeaveBack: () => holo3d.setState({ bokehOpacity: 0 }),
     });
 
-    // Ch 11: The Team (Calm Near-Still Background)
-    ScrollTrigger.create({
-      trigger: '#team',
-      start: 'top 75%',
-      end: 'bottom 25%',
-      onEnter: () => director.setSceneState({ teamAmbientOpacity: 1 }),
-      onLeave: () => director.setSceneState({ teamAmbientOpacity: 0 }),
-      onEnterBack: () => director.setSceneState({ teamAmbientOpacity: 1 }),
-      onLeaveBack: () => director.setSceneState({ teamAmbientOpacity: 0 }),
-    });
-
-    // Ch 12: Careers (Gravity Particle Field)
+    // 3. Work With Us / Careers (Wireframe Hologram + Gravity)
     ScrollTrigger.create({
       trigger: '#join-team',
-      start: 'top 75%',
-      end: 'bottom 25%',
-      onEnter: () => director.setSceneState({ careersOpacity: 1 }),
-      onLeave: () => director.setSceneState({ careersOpacity: 0 }),
-      onEnterBack: () => director.setSceneState({ careersOpacity: 1 }),
-      onLeaveBack: () => director.setSceneState({ careersOpacity: 0 }),
+      start: 'top 78%',
+      end: 'bottom 20%',
+      onEnter: () => holo3d.setState({ careersOpacity: 1 }),
+      onLeave: () => holo3d.setState({ careersOpacity: 0 }),
+      onEnterBack: () => holo3d.setState({ careersOpacity: 1 }),
+      onLeaveBack: () => holo3d.setState({ careersOpacity: 0 }),
     });
 
-    // Ch 13: Contact + Footer Horizon Grid
+    // 4. Contact & Footer (3D Horizon Grid + Particle Ribbons)
     ScrollTrigger.create({
       trigger: '#contact',
-      start: 'top 75%',
+      start: 'top 80%',
+      endTrigger: '.footer',
       end: 'bottom bottom',
-      onEnter: () => director.setSceneState({ contactOpacity: 1 }),
-      onLeaveBack: () => director.setSceneState({ contactOpacity: 0 }),
-    });
-
-    ScrollTrigger.create({
-      trigger: '.footer',
-      start: 'top 85%',
-      end: 'bottom bottom',
-      onEnter: () => director.setSceneState({ footerGridOpacity: 1 }),
-      onLeaveBack: () => director.setSceneState({ footerGridOpacity: 0 }),
+      onEnter: () => holo3d.setState({ consoleOpacity: 1 }),
+      onLeaveBack: () => holo3d.setState({ consoleOpacity: 0 }),
     });
 
     // Dynamic Dark/Light Header Theme
-    document.querySelectorAll('.section-dark, .stats-bar, .footer').forEach((sec) => {
+    document.querySelectorAll('.section-dark, .stats-bar, .holo-phase, .holo-footer').forEach((sec) => {
       ScrollTrigger.create({
         trigger: sec,
         start: 'top 10%',
@@ -442,7 +469,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
-     6. SERVICES (01–07) ACCORDION + 3D MORPHING + FLOATING PREVIEW
+     7. SERVICES (01–07) ACCORDION + 3D MORPHING + FLOATING PREVIEW
   ═══════════════════════════════════════════════════════════════════════ */
   const svcRows = Array.from(document.querySelectorAll('.svc-row'));
   const floatPreview = document.getElementById('svcFloatPreview');
@@ -489,20 +516,20 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   });
 
   /* ═══════════════════════════════════════════════════════════════════════
-     7. CAREERS ROLE MAGNETIC GRAVITY PULL
+     8. CAREERS HOLOGRAPHIC ROLE MATRIX GRAVITY ATTRACTION
   ═══════════════════════════════════════════════════════════════════════ */
-  document.querySelectorAll('.role-card').forEach((card) => {
+  document.querySelectorAll('.holo-role-card').forEach((card) => {
     card.addEventListener('mouseenter', () => {
       const r = card.getBoundingClientRect();
       const nx = ((r.left + r.width / 2) / Math.max(window.innerWidth, 1)) * 2 - 1;
       const ny = -(((r.top + r.height / 2) / Math.max(window.innerHeight, 1)) * 2 - 1);
-      director.setCareerAttraction(nx, ny, true);
+      holo3d.setCareerAttraction(nx, ny, true);
     });
-    card.addEventListener('mouseleave', () => director.setCareerAttraction(0, 0, false));
+    card.addEventListener('mouseleave', () => holo3d.setCareerAttraction(0, 0, false));
   });
 
   /* ═══════════════════════════════════════════════════════════════════════
-     8. QUICK ESTIMATOR + SMART AUTO-HANDOFF TO CONTACT FORM
+     9. QUICK ESTIMATOR + SMART AUTO-HANDOFF TO CONTACT FORM
   ═══════════════════════════════════════════════════════════════════════ */
   const steps = ['step1', 'step2', 'step3'];
   const dots = ['dot1', 'dot2', 'dot3'];
@@ -644,7 +671,6 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
     });
   }
 
-  // Smart Estimator -> Contact Form Auto-Handoff
   const handoffLink = document.getElementById('estContactHandoff');
   if (handoffLink) {
     handoffLink.addEventListener('click', (e) => {
@@ -682,7 +708,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   showStep(0);
 
   /* ═══════════════════════════════════════════════════════════════════════
-     9. PRICING ELASTIC TOGGLE + 3D CAMERA DOLLY
+     10. PRICING ELASTIC TOGGLE + 3D CAMERA DOLLY
   ═══════════════════════════════════════════════════════════════════════ */
   const toggleWrap = document.getElementById('plansToggleWrap');
   const togOne = document.getElementById('togOne');
@@ -811,7 +837,7 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
-     10. KINETIC REVIEWS DUPLICATION & CONTACT FORM
+     11. HOLOGRAPHIC REVIEWS ARC DUPLICATION & CONTACT FORM RIPPLES
   ═══════════════════════════════════════════════════════════════════════ */
   const reviewsTrack = document.getElementById('reviewsTrack');
   if (reviewsTrack && reviewsTrack.children.length === 4) {
@@ -826,13 +852,13 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.querySelectorAll('input, select, textarea').forEach((el) => {
-      el.addEventListener('focus', () => director.pulseContact(false));
-      el.addEventListener('input', () => director.pulseContact(false));
+      el.addEventListener('focus', () => holo3d.pulseInputRipple());
+      el.addEventListener('input', () => holo3d.pulseInputRipple());
     });
 
     contactForm.addEventListener('submit', () => {
       audio.playSelect();
-      director.pulseContact(true);
+      holo3d.triggerSubmitWave();
       const name = document.getElementById('fname')?.value || '';
       const email = document.getElementById('femail')?.value || '';
       const service = document.getElementById('fservice')?.value || '';

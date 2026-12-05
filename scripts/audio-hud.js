@@ -87,10 +87,9 @@ export class TelemetryHUD {
       { id: 'how-we-work', label: '06 / PROCESS', dark: false },
       { id: 'plans', label: '07 / PRICING', dark: false },
       { id: 'our-work', label: '08 / OUR WORK', dark: true },
-      { id: 'reviews', label: '09 / REVIEWS', dark: false },
-      { id: 'team', label: '10 / THE TEAM', dark: false },
-      { id: 'join-team', label: '11 / CAREERS', dark: true },
-      { id: 'contact', label: '12 / CONTACT', dark: true },
+      { id: 'reviews', label: '09 / REVIEWS', dark: true },
+      { id: 'join-team', label: '10 / CAREERS', dark: true },
+      { id: 'contact', label: '11 / CONTACT', dark: true },
     ];
   }
 

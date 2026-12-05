@@ -30,6 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles/lusion-system.css" />
+  <link rel="stylesheet" href="styles/holographic-phase.css" />
 </head>
 <body>
 
@@ -56,8 +57,9 @@
     </div>
   </aside>
 
-  <!-- Persistent Full-Viewport WebGL Canvas -->
+  <!-- Persistent Full-Viewport Top-Half & Holographic Bottom-Half WebGL Canvases -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <canvas id="holo-canvas" aria-hidden="true"></canvas>
 
   <!-- Scroll Progress -->
   <div class="scroll-bar" id="scrollBar"></div>
@@ -65,7 +67,7 @@
   <div class="page-shell">
 
     <!-- ═══════════════════════════════
-         NAVIGATION
+         NAVIGATION (Team Removed)
     ═══════════════════════════════ -->
     <header class="navbar" id="navbar">
       <nav class="nav-inner" aria-label="Main navigation">
@@ -84,7 +86,6 @@
           <li><a href="#services" class="nav-link">Services</a></li>
           <li><a href="#how-we-work" class="nav-link">How We Work</a></li>
           <li><a href="#our-work" class="nav-link">Our Work</a></li>
-          <li><a href="#team" class="nav-link">Team</a></li>
           <li><a href="#join-team" class="nav-link">Careers</a></li>
         </ul>
 
@@ -110,7 +111,6 @@
       <a href="#services" class="mob-link">Services</a>
       <a href="#how-we-work" class="mob-link">How We Work</a>
       <a href="#our-work" class="mob-link">Our Work</a>
-      <a href="#team" class="mob-link">Team</a>
       <a href="#join-team" class="mob-link">Careers / Join Us</a>
       <a href="#contact" class="mob-link mob-cta">Let's Talk →</a>
     </div>
@@ -262,7 +262,7 @@
       </section>
 
       <!-- ═══════════════════════════════
-           WHO WE ARE (#0B0C10 · Scroll-Scrubbed Words · Orbiting Spheres)
+           WHO WE ARE
       ═══════════════════════════════ -->
       <section class="section-pad section-dark" id="about" aria-labelledby="trustTitle">
         <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
@@ -314,7 +314,7 @@
       </section>
 
       <!-- ═══════════════════════════════
-           WHAT WE DO — 01 to 07 (#0B0C10 · 7 Procedural 3D Forms)
+           WHAT WE DO — 01 to 07
       ═══════════════════════════════ -->
       <section class="section-pad section-dark" id="services" aria-labelledby="servicesTitle">
         <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
@@ -506,7 +506,7 @@
       </section>
 
       <!-- ═══════════════════════════════
-           HOW WE WORK (#F0F1FA · Three.js 3D TubeGeometry Chapter)
+           HOW WE WORK
       ═══════════════════════════════ -->
       <section class="section-pad section-light" id="how-we-work" aria-labelledby="processTitle">
         <div class="container">
@@ -552,7 +552,7 @@
       </section>
 
       <!-- ═══════════════════════════════
-           PRICING OPTIONS (#F0F1FA · Elastic Toggle + 3D Camera Dolly)
+           PRICING OPTIONS
       ═══════════════════════════════ -->
       <section class="section-pad section-surface" id="plans" aria-labelledby="plansTitle">
         <div class="container" style="text-align:center;">
@@ -623,10 +623,11 @@
         </div>
       </section>
 
-      <!-- ═══════════════════════════════
-           REAL WORK (#0B0C10 · DOM-Synced Three.js PlaneGeometry)
-      ═══════════════════════════════ -->
-      <section class="section-pad section-dark" id="our-work" aria-labelledby="workTitle">
+      <!-- ═══════════════════════════════════════════════════════════════════════
+           BOTTOM HALF: HOLOGRAPHIC 3D PHASE (`#07080D`)
+           1. OUR WORK — 3D First-Page Holographic Glass Slabs
+      ═══════════════════════════════════════════════════════════════════════ -->
+      <section class="section-pad holo-phase" id="our-work" aria-labelledby="workTitle">
         <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
         <span class="crosshair-tick crosshair-tr" aria-hidden="true"></span>
 
@@ -639,71 +640,89 @@
             <p class="section-sub">We don't just talk about what we can do — here are actual projects we've completed for real clients.</p>
           </div>
 
-          <div class="work-grid">
-            <article class="work-card" tabindex="0" data-cursor="VIEW ↗">
-              <div class="work-img-wrap" data-webgl-img="work_ministry.png">
-                <img src="work_ministry.png" alt="CEFM Ministries website" class="work-img" loading="lazy" />
-                <div class="work-overlay">
-                  <a href="https://akashkolanchiyapan.github.io/cefm-ministries/index.html" target="_blank" rel="noopener noreferrer" class="work-view-btn" aria-label="View CEFM Ministries project">View Live Site ↗</a>
+          <div class="holo-work-grid">
+            <article class="holo-work-card holo-glare" tabindex="0" data-cursor="VIEW ↗">
+              <div class="holo-browser-frame">
+                <div class="holo-browser-bar">
+                  <div class="holo-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="holo-domain-pill">akashkolanchiyapan.github.io/cefm-ministries</span>
+                </div>
+                <div class="holo-preview-stage" data-webgl-img="work_ministry.png">
+                  <img src="work_ministry.png" alt="CEFM Ministries website" class="holo-preview-img" loading="lazy" />
+                  <div class="holo-work-overlay">
+                    <a href="https://akashkolanchiyapan.github.io/cefm-ministries/index.html" target="_blank" rel="noopener noreferrer" class="holo-view-pill" aria-label="View CEFM Ministries project">View Live Site ↗</a>
+                  </div>
                 </div>
               </div>
-              <div class="work-info">
-                <div class="work-tags">
+              <div class="holo-work-info">
+                <div class="holo-z-tags">
                   <span class="work-tag">Website</span>
                   <span class="work-tag">HTML/CSS/JS</span>
                   <span class="work-tag">Responsive</span>
                 </div>
-                <h3 class="work-title">CEFM Ministries — Full Website</h3>
-                <p class="work-desc">A complete website for a global Christian ministry. Features a sermon library, event pages, and a contact system that works on any device.</p>
-                <div class="work-results">
-                  <span class="result-chip">+140% More Visitors</span>
-                  <span class="result-chip">3x Faster Loading</span>
+                <h3 class="holo-z-title">CEFM Ministries — Full Website</h3>
+                <p class="holo-z-desc">A complete website for a global Christian ministry. Features a sermon library, event pages, and a contact system that works on any device.</p>
+                <div class="holo-z-metrics">
+                  <span class="holo-chip">+140% More Visitors</span>
+                  <span class="holo-chip">3x Faster Loading</span>
                 </div>
               </div>
             </article>
 
-            <article class="work-card" tabindex="0" data-cursor="VIEW ↗">
-              <div class="work-img-wrap" data-webgl-img="work_portfolio.png">
-                <img src="work_portfolio.png" alt="Student developer portfolio" class="work-img" loading="lazy" />
-                <div class="work-overlay">
-                  <a href="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="work-view-btn" aria-label="View portfolio project">View Live Site ↗</a>
+            <article class="holo-work-card holo-glare" tabindex="0" data-cursor="VIEW ↗">
+              <div class="holo-browser-frame">
+                <div class="holo-browser-bar">
+                  <div class="holo-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="holo-domain-pill">akashkolanchiyapan.github.io/MY-PORTFOLIO</span>
+                </div>
+                <div class="holo-preview-stage" data-webgl-img="work_portfolio.png">
+                  <img src="work_portfolio.png" alt="Student developer portfolio" class="holo-preview-img" loading="lazy" />
+                  <div class="holo-work-overlay">
+                    <a href="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="holo-view-pill" aria-label="View portfolio project">View Live Site ↗</a>
+                  </div>
                 </div>
               </div>
-              <div class="work-info">
-                <div class="work-tags">
+              <div class="holo-work-info">
+                <div class="holo-z-tags">
                   <span class="work-tag">Portfolio</span>
                   <span class="work-tag">UI Design</span>
                   <span class="work-tag">Animations</span>
                 </div>
-                <h3 class="work-title">Developer Portfolio — Akash K</h3>
-                <p class="work-desc">A modern personal portfolio for an AI Engineer and Full-Stack Developer. Built to impress recruiters and clients at first glance — fast, animated, and clean.</p>
-                <div class="work-results">
-                  <span class="result-chip">Perfect Lighthouse Score</span>
-                  <span class="result-chip">Premium Feel</span>
+                <h3 class="holo-z-title">Developer Portfolio — Akash K</h3>
+                <p class="holo-z-desc">A modern personal portfolio for an AI Engineer and Full-Stack Developer. Built to impress recruiters and clients at first glance — fast, animated, and clean.</p>
+                <div class="holo-z-metrics">
+                  <span class="holo-chip">Perfect Lighthouse Score</span>
+                  <span class="holo-chip">Premium Feel</span>
                 </div>
               </div>
             </article>
 
-            <article class="work-card work-card-wide" tabindex="0" data-cursor="VIEW ↗">
-              <div class="work-img-wrap" data-webgl-img="work_ai.png">
-                <img src="work_ai.png" alt="AI Social Content Creator Agent" class="work-img" loading="lazy" />
-                <div class="work-overlay">
-                  <a href="https://github.com/AKASHKOLANCHIYAPAN/social-content-creator-agent" target="_blank" rel="noopener noreferrer" class="work-view-btn" aria-label="View AI agent on GitHub">View on GitHub ↗</a>
+            <article class="holo-work-card holo-work-card--wide holo-glare" tabindex="0" data-cursor="VIEW ↗">
+              <div class="holo-browser-frame">
+                <div class="holo-browser-bar">
+                  <div class="holo-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="holo-domain-pill">github.com/AKASHKOLANCHIYAPAN/social-content-creator-agent</span>
+                </div>
+                <div class="holo-preview-stage" data-webgl-img="work_ai.png">
+                  <img src="work_ai.png" alt="AI Social Content Creator Agent" class="holo-preview-img" loading="lazy" />
+                  <div class="holo-work-overlay">
+                    <a href="https://github.com/AKASHKOLANCHIYAPAN/social-content-creator-agent" target="_blank" rel="noopener noreferrer" class="holo-view-pill" aria-label="View AI agent on GitHub">View on GitHub ↗</a>
+                  </div>
                 </div>
               </div>
-              <div class="work-info">
-                <div class="work-tags">
+              <div class="holo-work-info">
+                <div class="holo-z-tags">
                   <span class="work-tag work-tag-ai">AI Agent</span>
                   <span class="work-tag">Automation</span>
                   <span class="work-tag">Python</span>
                   <span class="work-tag">Open Source</span>
                 </div>
-                <h3 class="work-title">AI Content Creator — Automatic Social Media Agent</h3>
-                <p class="work-desc">An AI system that automatically finds trending topics, writes social media posts, creates matching visuals, and schedules them across platforms. The client went from spending 4 hours a day on content to doing nothing — the AI handles it all.</p>
-                <div class="work-results">
-                  <span class="result-chip">Saves 20+ hrs/week</span>
-                  <span class="result-chip">Posts on 4 Platforms</span>
-                  <span class="result-chip">Fully Automated</span>
+                <h3 class="holo-z-title">AI Content Creator — Automatic Social Media Agent</h3>
+                <p class="holo-z-desc">An AI system that automatically finds trending topics, writes social media posts, creates matching visuals, and schedules them across platforms. The client went from spending 4 hours a day on content to doing nothing — the AI handles it all.</p>
+                <div class="holo-z-metrics">
+                  <span class="holo-chip">Saves 20+ hrs/week</span>
+                  <span class="holo-chip">Posts on 4 Platforms</span>
+                  <span class="holo-chip">Fully Automated</span>
                 </div>
               </div>
             </article>
@@ -711,10 +730,13 @@
         </div>
       </section>
 
-      <!-- ═══════════════════════════════
-           WHAT CLIENTS SAY (#F0F1FA · Kinetic Z-Perspective Marquee)
-      ═══════════════════════════════ -->
-      <section class="section-pad section-light" id="reviews" aria-labelledby="reviewsTitle">
+      <!-- ═══════════════════════════════════════════════════════════════════════
+           2. WHAT CLIENTS SAY — Holographic Glass Arc
+      ═══════════════════════════════════════════════════════════════════════ -->
+      <section class="section-pad holo-phase" id="reviews" aria-labelledby="reviewsTitle">
+        <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
+        <span class="crosshair-tick crosshair-tr" aria-hidden="true"></span>
+
         <div class="container">
           <div class="section-header centered">
             <span class="eyebrow">What Clients Say</span>
@@ -724,11 +746,11 @@
           </div>
         </div>
 
-        <div class="reviews-marquee">
-          <div class="reviews-track" id="reviewsTrack">
-            <article class="review-card" tabindex="0">
+        <div class="holo-reviews-stage">
+          <div class="holo-reviews-track" id="reviewsTrack">
+            <article class="holo-review-monolith holo-glare" tabindex="0">
               <div>
-                <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                <div class="holo-stars" aria-label="5 stars">★★★★★</div>
                 <blockquote>"They built our ministry website exactly the way we imagined it. Communication was great throughout and they delivered ahead of schedule. Very professional team."</blockquote>
               </div>
               <div class="review-author">
@@ -740,9 +762,9 @@
               </div>
             </article>
 
-            <article class="review-card" tabindex="0">
+            <article class="holo-review-monolith holo-glare" tabindex="0">
               <div>
-                <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                <div class="holo-stars" aria-label="5 stars">★★★★★</div>
                 <blockquote>"My portfolio looks absolutely incredible. Every recruiter who visits it mentions how impressive it is. DueAlign understood my style immediately and nailed it."</blockquote>
               </div>
               <div class="review-author">
@@ -754,9 +776,9 @@
               </div>
             </article>
 
-            <article class="review-card" tabindex="0">
+            <article class="holo-review-monolith holo-glare" tabindex="0">
               <div>
-                <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                <div class="holo-stars" aria-label="5 stars">★★★★★</div>
                 <blockquote>"The AI automation they built saves our team more than 20 hours every single week. It was confusing at first but they walked us through everything patiently. Absolutely worth it."</blockquote>
               </div>
               <div class="review-author">
@@ -768,9 +790,9 @@
               </div>
             </article>
 
-            <article class="review-card" tabindex="0">
+            <article class="holo-review-monolith holo-glare" tabindex="0">
               <div>
-                <div class="review-stars" aria-label="5 stars">★★★★★</div>
+                <div class="holo-stars" aria-label="5 stars">★★★★★</div>
                 <blockquote>"Fast, responsive, and they actually listen. I've worked with several agencies before and none of them communicated as clearly as DueAlign. Will definitely work with them again."</blockquote>
               </div>
               <div class="review-author">
@@ -785,55 +807,10 @@
         </div>
       </section>
 
-      <!-- ═══════════════════════════════
-           THE TEAM (Photo-Free Swiss Editorial 2-Column Layout)
-      ═══════════════════════════════ -->
-      <section class="section-pad section-surface" id="team" aria-labelledby="teamTitle">
-        <div class="container">
-          <div class="section-header centered">
-            <span class="eyebrow">The Team</span>
-            <h2 class="section-title" id="teamTitle">
-              Two People. <br /><span class="text-accent">One Common Goal.</span>
-            </h2>
-            <p class="section-sub">DueAlign is built on a simple belief: a small, focused team that genuinely cares will always outperform a large agency that doesn't.</p>
-          </div>
-
-          <div class="team-swiss-grid">
-            <article class="team-swiss-col">
-              <span class="team-swiss-role-label">Founder</span>
-              <h3 class="team-name">Akash. K</h3>
-              <p class="team-role">AI Engineer · Web Developer · Automation Architect</p>
-              <p class="team-bio">Akash handles all the technical work at DueAlign. He's built AI agents, full-stack web apps, and machine learning systems. If it's complex and technical, he figures it out. He started DueAlign because he wanted to make good tech accessible to everyone — not just big companies.</p>
-              <div class="team-skills">
-                <span>AI Agents</span>
-                <span>Full-Stack Web</span>
-                <span>ML Systems</span>
-                <span>Automation</span>
-              </div>
-              <a href="https://akashkolanchiyapan.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener noreferrer" class="team-link" data-cursor="VIEW ↗">View Portfolio ↗</a>
-            </article>
-
-            <article class="team-swiss-col">
-              <span class="team-swiss-role-label">Co-Founder</span>
-              <h3 class="team-name">S. Praveen</h3>
-              <p class="team-role">Creative Director · UI/UX Designer · Content Strategist</p>
-              <p class="team-bio">Praveen is the creative brain behind everything you see at DueAlign. He designs interfaces, writes content, and makes sure every project looks great and communicates clearly. His job is to make sure clients feel confident — and their audience feels understood.</p>
-              <div class="team-skills">
-                <span>UI/UX Design</span>
-                <span>Content Creation</span>
-                <span>Graphic Design</span>
-                <span>Video Editing</span>
-              </div>
-              <a href="#contact" class="team-link" data-cursor="OPEN">Say Hello ↗</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══════════════════════════════
-           WORK WITH US — CAREERS (#0B0C10 · Crisp Stroke SVGs + 01–06 Indices)
-      ═══════════════════════════════ -->
-      <section class="section-pad section-dark" id="join-team" aria-labelledby="joinTeamTitle">
+      <!-- ═══════════════════════════════════════════════════════════════════════
+           3. WORK WITH US (CAREERS) — Holographic Role Matrix
+      ═══════════════════════════════════════════════════════════════════════ -->
+      <section class="section-pad holo-phase" id="join-team" aria-labelledby="joinTeamTitle">
         <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
         <span class="crosshair-tick crosshair-tr" aria-hidden="true"></span>
 
@@ -851,7 +828,7 @@
                 If you're good at what you do and want to work on real projects for real clients — send us your resume and a few lines about yourself. No fancy cover letter needed. Just tell us what you're good at.
               </p>
 
-              <a href="mailto:duealigntechsolution@gmail.com?subject=Job Application — DueAlign&body=Hi DueAlign Team,%0D%0A%0D%0AHere's a bit about me and what I can do:%0D%0A%0D%0A[Your intro here]" class="join-team-email-box" aria-label="Send resume to DueAlign" data-cursor="OPEN">
+              <a href="mailto:duealigntechsolution@gmail.com?subject=Job Application — DueAlign&body=Hi DueAlign Team,%0D%0A%0D%0AHere's a bit about me and what I can do:%0D%0A%0D%0A[Your intro here]" class="holo-resume-pill" aria-label="Send resume to DueAlign" data-cursor="OPEN">
                 <div class="join-email-icon" aria-hidden="true">
                   <svg class="svg-icon-inline" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><polyline points="3,7 12,13 21,7" /></svg>
                 </div>
@@ -869,7 +846,7 @@
             <div class="join-team-right">
               <p class="section-sub" style="margin-bottom:24px;">Currently looking for people who can help with:</p>
               <div class="join-team-roles">
-                <div class="role-card">
+                <div class="holo-role-card holo-glare">
                   <div class="role-card__top">
                     <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><polyline points="8 7 3 12 8 17" /><polyline points="16 7 21 12 16 17" /><line x1="14" y1="5" x2="10" y2="19" /></svg>
                     <span class="role-idx">01</span>
@@ -878,7 +855,7 @@
                   <div class="role-desc">HTML, CSS, JavaScript, React, or any backend — if you build websites well, we want you.</div>
                 </div>
 
-                <div class="role-card">
+                <div class="holo-role-card holo-glare">
                   <div class="role-card__top">
                     <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2" /><line x1="11" y1="18.5" x2="13" y2="18.5" /></svg>
                     <span class="role-idx">02</span>
@@ -887,7 +864,7 @@
                   <div class="role-desc">React Native, Flutter, or native Android/iOS. Experience with real apps preferred.</div>
                 </div>
 
-                <div class="role-card">
+                <div class="holo-role-card holo-glare">
                   <div class="role-card__top">
                     <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /><circle cx="9.5" cy="10.5" r="1" /><circle cx="14.5" cy="10.5" r="1" /><path d="M9 15h6" /><line x1="12" y1="2" x2="12" y2="5" /></svg>
                     <span class="role-idx">03</span>
@@ -896,7 +873,7 @@
                   <div class="role-desc">Python, LLMs, automation pipelines, AI agents. If you've built something cool, show us.</div>
                 </div>
 
-                <div class="role-card">
+                <div class="holo-role-card holo-glare">
                   <div class="role-card__top">
                     <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><line x1="9" y1="4" x2="9" y2="20" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
                     <span class="role-idx">04</span>
@@ -905,7 +882,7 @@
                   <div class="role-desc">Figma, design systems, user research. Show us your portfolio and we'll talk.</div>
                 </div>
 
-                <div class="role-card">
+                <div class="holo-role-card holo-glare">
                   <div class="role-card__top">
                     <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
                     <span class="role-idx">05</span>
@@ -914,7 +891,7 @@
                   <div class="role-desc">Website copy, social media, blogs. Clear, human writing that actually connects.</div>
                 </div>
 
-                <div class="role-card">
+                <div class="holo-role-card holo-glare">
                   <div class="role-card__top">
                     <svg class="svg-icon-inline" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3v9l6.5 3.8" /></svg>
                     <span class="role-idx">06</span>
@@ -928,10 +905,10 @@
         </div>
       </section>
 
-      <!-- ═══════════════════════════════
-           CONTACT FORM (#0B0C10 · Volumetric Particle Ribbons)
-      ═══════════════════════════════ -->
-      <section class="section-pad section-dark" id="contact" aria-labelledby="contactTitle">
+      <!-- ═══════════════════════════════════════════════════════════════════════
+           4. CONTACT FORM — Holographic Command Console
+      ═══════════════════════════════════════════════════════════════════════ -->
+      <section class="section-pad holo-phase" id="contact" aria-labelledby="contactTitle">
         <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
         <span class="crosshair-tick crosshair-tr" aria-hidden="true"></span>
 
@@ -991,7 +968,7 @@
 
             <div class="contact-right">
               <form
-                class="contact-form"
+                class="holo-form-console holo-glare"
                 id="contactForm"
                 action="https://formsubmit.co/duealigntechsolution@gmail.com"
                 method="POST"
@@ -1062,9 +1039,9 @@
     </main>
 
     <!-- ═══════════════════════════════
-         FOOTER (3D Perspective Horizon Grid)
+         FOOTER (Our Team Removed · Sits Over 3D Horizon Grid)
     ═══════════════════════════════ -->
-    <footer class="footer" role="contentinfo">
+    <footer class="footer holo-footer" role="contentinfo">
       <span class="crosshair-tick crosshair-tl" aria-hidden="true"></span>
       <span class="crosshair-tick crosshair-tr" aria-hidden="true"></span>
 
@@ -1091,7 +1068,6 @@
             <h4 class="footer-col-title">Company</h4>
             <ul>
               <li><a href="#our-work">Our Work</a></li>
-              <li><a href="#team">Our Team</a></li>
               <li><a href="#join-team">Careers / Join Us</a></li>
               <li><a href="#plans">Pricing</a></li>
               <li><a href="#contact">Contact</a></li>

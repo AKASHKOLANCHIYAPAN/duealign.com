@@ -1,0 +1,510 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DUEALIGN × HOLOGRAPHIC 3D PHASE (Bottom Half Visual System)
+   Deep Void (#07080D) · Cobalt (#1A2FFB) · Cyan (#00F0FF) · Violet (#8B5CF6)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --holo-void:     #07080D;
+  --holo-cobalt:   #1A2FFB;
+  --holo-cyan:     #00F0FF;
+  --holo-violet:   #8B5CF6;
+  --holo-glass:    rgba(13, 16, 28, 0.56);
+  --holo-border:   rgba(0, 240, 255, 0.18);
+}
+
+/* Dedicated Holographic Bottom-Half Canvas */
+#holo-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+#holo-canvas.is-active {
+  opacity: 1;
+}
+
+/* Unified Deep Void Holographic Backdrop for Sections 1..4 of Bottom Half */
+.holo-phase {
+  position: relative;
+  background: radial-gradient(circle at 50% 0%, rgba(26, 47, 251, 0.12), transparent 55%),
+              rgba(7, 8, 13, 0.84);
+  color: var(--ink-light);
+  border-top: 1px solid rgba(0, 240, 255, 0.14);
+}
+
+.holo-phase .eyebrow {
+  color: var(--holo-cyan);
+}
+
+.holo-phase .text-accent {
+  background: linear-gradient(95deg, #1A2FFB, #00F0FF 55%, #8B5CF6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.holo-phase .section-sub,
+.holo-phase .body-text {
+  color: rgba(240, 241, 250, 0.72);
+}
+
+/* Reusable Pointer-Tracking Specular Glare */
+.holo-glare {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+}
+
+.holo-glare::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    rgba(0, 240, 255, 0.14),
+    rgba(139, 92, 246, 0.06) 35%,
+    transparent 68%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.holo-glare:hover::after {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   1. OUR WORK — 3D First-Page Holographic Glass Slabs
+   ═══════════════════════════════════════════════════════════════════════════ */
+.holo-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  perspective: 1400px;
+}
+
+.holo-work-card {
+  background: var(--holo-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transform-style: preserve-3d;
+  transition: transform 0.28s var(--ease-out), border-color 0.3s ease;
+  will-change: transform;
+}
+
+.holo-work-card:hover {
+  border-color: rgba(0, 240, 255, 0.5);
+}
+
+.holo-work-card--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+/* Minimal Translucent Holographic Browser Frame */
+.holo-browser-frame {
+  border-radius: var(--radius-thumb);
+  overflow: hidden;
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  background: rgba(7, 8, 13, 0.85);
+  transform: translateZ(8px);
+}
+
+.holo-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(20, 24, 38, 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.14);
+}
+
+.holo-browser-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.holo-browser-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(240, 241, 250, 0.35);
+}
+
+.holo-browser-dots span:first-child { background: var(--holo-cyan); }
+.holo-browser-dots span:nth-child(2) { background: var(--holo-cobalt); }
+.holo-browser-dots span:nth-child(3) { background: var(--holo-violet); }
+
+.holo-domain-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(240, 241, 250, 0.72);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(7, 8, 13, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+}
+
+.holo-preview-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #05060A;
+}
+
+.holo-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: opacity 0.35s ease, transform 0.6s var(--ease-out);
+}
+
+/* CSS Scanlines Fallback when WebGL plane isn't active */
+.holo-preview-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 240, 255, 0.035) 4px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.holo-preview-stage.is-webgl-synced .holo-preview-img {
+  opacity: 0.04;
+}
+
+.holo-work-card:hover .holo-preview-img {
+  transform: scale(1.03);
+}
+
+.holo-work-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 8, 13, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.holo-work-card:hover .holo-work-overlay,
+.holo-work-card:focus-within .holo-work-overlay {
+  opacity: 1;
+}
+
+.holo-view-pill {
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink-dark);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.holo-view-pill:hover {
+  background: var(--holo-cyan);
+  color: #07080D;
+}
+
+/* Floating Z-Layers on Work Info */
+.holo-work-info {
+  padding: 6px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  transform-style: preserve-3d;
+}
+
+.holo-z-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  transform: translateZ(26px);
+}
+
+.holo-z-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  transform: translateZ(36px);
+}
+
+.holo-z-desc {
+  font-size: 14.5px;
+  color: rgba(240, 241, 250, 0.74);
+  line-height: 1.68;
+  transform: translateZ(18px);
+}
+
+.holo-z-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  transform: translateZ(44px);
+}
+
+.holo-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  color: var(--holo-cyan);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2. WHAT CLIENTS SAY — Holographic Glass Arc
+   ═══════════════════════════════════════════════════════════════════════════ */
+.holo-reviews-stage {
+  overflow: hidden;
+  width: 100%;
+  padding-block: 26px;
+  perspective: 1200px;
+}
+
+.holo-reviews-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: holo-arc-scroll 40s linear infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.holo-reviews-stage:hover .holo-reviews-track,
+.holo-reviews-stage:focus-within .holo-reviews-track {
+  animation-play-state: paused;
+}
+
+@keyframes holo-arc-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.holo-review-monolith {
+  width: min(440px, 82vw);
+  flex-shrink: 0;
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(150deg, rgba(20, 24, 40, 0.74), rgba(11, 12, 16, 0.64)) padding-box,
+              linear-gradient(135deg, rgba(0, 240, 255, 0.35), rgba(26, 47, 251, 0.22), rgba(139, 92, 246, 0.35)) border-box;
+  border: 1px solid transparent;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.holo-review-monolith:hover {
+  transform: translateY(-6px) translateZ(24px);
+}
+
+.holo-stars {
+  color: var(--holo-cyan);
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.holo-review-monolith blockquote {
+  font-size: 15.5px;
+  color: var(--ink-light);
+  line-height: 1.72;
+  font-weight: 500;
+}
+
+.holo-review-monolith .rev-name {
+  color: #FFFFFF;
+}
+
+.holo-review-monolith .rev-role {
+  color: rgba(240, 241, 250, 0.65);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   3. WORK WITH US (CAREERS) — Holographic Role Matrix + Scanning Beam
+   ═══════════════════════════════════════════════════════════════════════════ */
+.holo-role-card {
+  position: relative;
+  background: var(--holo-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease;
+}
+
+/* Scanning Cobalt-Cyan Border Beam */
+.holo-role-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, transparent, var(--holo-cyan), var(--holo-cobalt), var(--holo-violet), transparent);
+  background-size: 220% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.holo-role-card:hover {
+  transform: translateY(-3px);
+}
+
+.holo-role-card:hover::before {
+  opacity: 1;
+  animation: beam-scan 1.8s linear infinite;
+}
+
+@keyframes beam-scan {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.holo-role-card .role-card__top {
+  color: var(--holo-cyan);
+}
+
+.holo-resume-pill {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(120deg, rgba(26, 47, 251, 0.28), rgba(0, 240, 255, 0.14), rgba(139, 92, 246, 0.24));
+  border: 1px solid rgba(0, 240, 255, 0.42);
+  backdrop-filter: blur(18px);
+  color: #FFFFFF;
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.16);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.holo-resume-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--holo-cyan);
+  box-shadow: 0 0 38px rgba(0, 240, 255, 0.34);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4. CONTACT FORM & FOOTER — Holographic Command Console
+   ═══════════════════════════════════════════════════════════════════════════ */
+.holo-form-console {
+  background: linear-gradient(160deg, rgba(16, 20, 34, 0.72), rgba(7, 8, 13, 0.78));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: var(--radius-card);
+  padding: clamp(24px, 3.5vw, 40px);
+  transition: border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.holo-form-console.is-handoff-glow {
+  border-color: var(--holo-cyan);
+  box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.24), 0 0 42px rgba(26, 47, 251, 0.3);
+}
+
+.holo-form-console .form-input {
+  background: rgba(7, 8, 13, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.holo-form-console .form-input:focus {
+  border-color: var(--holo-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.18);
+}
+
+.holo-form-console .budget-opt {
+  background: rgba(7, 8, 13, 0.72);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.holo-form-console .budget-opt:has(input:checked) {
+  background: linear-gradient(135deg, var(--holo-cobalt), #00B8D4);
+  border-color: var(--holo-cyan);
+  color: #FFFFFF;
+}
+
+.holo-footer {
+  background: linear-gradient(to bottom, rgba(7, 8, 13, 0.48), rgba(7, 8, 13, 0.88));
+  border-top: 1px solid rgba(0, 240, 255, 0.14);
+  color: var(--ink-light);
+  padding-top: 68px;
+  position: relative;
+}
+
+/* Mobile Fallbacks */
+@media (max-width: 1100px) {
+  .holo-work-card--wide {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .holo-work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .holo-work-card {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-reviews-track {
+    animation: none !important;
+  }
+  .holo-role-card:hover::before {
+    animation: none !important;
+  }
+}
