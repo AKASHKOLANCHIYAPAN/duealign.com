@@ -665,61 +665,91 @@ button {
   gap: 10px;
 }
 
-/* Tactile Sound EQ Toggle */
+/* Lusion Glassmorphic Ambient Sound EQ Pill */
 .sound-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
+  gap: 8px;
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-light);
-  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(20, 22, 29, 0.14);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 4px 14px rgba(11, 12, 16, 0.05);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  transition: all 0.25s ease;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sound-toggle:hover {
+  border-color: rgba(26, 47, 251, 0.38);
+  color: var(--ink-dark);
 }
 
 .navbar.on-dark .sound-toggle {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--border-dark);
-  color: rgba(240, 241, 250, 0.75);
+  background: rgba(14, 17, 28, 0.55);
+  border-color: rgba(240, 241, 250, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 18px rgba(0, 0, 0, 0.25);
+  color: rgba(240, 241, 250, 0.78);
 }
 
 .sound-toggle.is-on {
-  border-color: var(--accent-cobalt);
+  border-color: rgba(26, 47, 251, 0.55);
+  background: linear-gradient(135deg, rgba(26, 47, 251, 0.12), rgba(0, 240, 255, 0.1));
   color: var(--accent-cobalt);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 18px rgba(26, 47, 251, 0.18),
+    0 0 8px rgba(0, 240, 255, 0.14);
 }
 
 .navbar.on-dark .sound-toggle.is-on {
-  color: #7D8BFF;
+  border-color: rgba(0, 240, 255, 0.5);
+  background: linear-gradient(135deg, rgba(26, 47, 251, 0.28), rgba(0, 240, 255, 0.14));
+  color: #00F0FF;
+  box-shadow:
+    inset 0 1px 0 rgba(0, 240, 255, 0.2),
+    0 0 22px rgba(0, 240, 255, 0.22);
 }
 
 .sound-bars {
   display: inline-flex;
   align-items: flex-end;
-  gap: 2px;
-  height: 11px;
+  gap: 2.5px;
+  height: 12px;
 }
 
 .sound-bars span {
   width: 2px;
-  height: 4px;
+  height: 3.5px;
   border-radius: 2px;
-  background: currentColor;
-  transition: height 0.2s ease;
+  background: linear-gradient(180deg, #00F0FF 0%, var(--accent-cobalt) 100%);
+  opacity: 0.45;
+  transition: height 0.22s ease, opacity 0.22s ease;
 }
 
-.sound-toggle.is-on .sound-bars span:nth-child(1) { animation: eq-bar 0.7s ease-in-out infinite alternate; }
-.sound-toggle.is-on .sound-bars span:nth-child(2) { animation: eq-bar 0.5s ease-in-out 0.15s infinite alternate; }
-.sound-toggle.is-on .sound-bars span:nth-child(3) { animation: eq-bar 0.65s ease-in-out 0.3s infinite alternate; }
+.sound-toggle.is-on .sound-bars span {
+  opacity: 1;
+}
+
+.sound-toggle.is-on .sound-bars span:nth-child(1) { animation: eq-bar 0.72s ease-in-out infinite alternate; }
+.sound-toggle.is-on .sound-bars span:nth-child(2) { animation: eq-bar 0.48s ease-in-out 0.14s infinite alternate; }
+.sound-toggle.is-on .sound-bars span:nth-child(3) { animation: eq-bar 0.64s ease-in-out 0.28s infinite alternate; }
+.sound-toggle.is-on .sound-bars span:nth-child(4) { animation: eq-bar 0.54s ease-in-out 0.08s infinite alternate; }
 
 @keyframes eq-bar {
   from { height: 3px; }
-  to { height: 11px; }
+  to { height: 12px; }
 }
 
 .hamburger {

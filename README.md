@@ -58,7 +58,7 @@ DueAlign® is built on a clean, architectural white editorial design system engi
 - **Lusion V3 Design System (`styles/lusion-system.css`)**: `#F0F1FA` cool off-white & `#0B0C10` dark obsidian chapters, `#1A2FFB` electric cobalt accent, 12-column grid, crosshair ticks, liquid distortion, and `prefers-reduced-motion` support.
 - **Holographic 3D Phase (`styles/holographic-phase.css`, `scripts/holographic-3d.js`)**: Deep void (`#07080D`), cobalt (`#1A2FFB`), cyan (`#00F0FF`), and violet (`#8B5CF6`) glassmorphism UI paired with Three.js GLSL slabs, Fresnel glare, volumetric bokeh, career gravity, and a 3D perspective horizon grid.
 - **Three.js WebGL Director (`scripts/webgl-director.js`)**: Procedural liquid-chrome hero sculpture, stats wave sweep, orbiting dual spheres, 7 morphing service geometries, and 3D `TubeGeometry` process spine for the top-half chapters.
-- **Audio & Telemetry HUD (`scripts/audio-hud.js`)**: Tactile Web Audio API micro-click synthesizer (`SOUND` EQ toggle) and fixed chapter telemetry (`01 / HERO` → `11 / CONTACT`).
+- **Audio & Telemetry HUD (`scripts/audio-hud.js`, `assets/ambient.mp3`)**: Muted-by-default looping ambient soundtrack (`<audio id="bg-music">`) with smooth volume fades (`0 ↔ 0.35`), automatic `visibilitychange` pause/resume, a 4-bar cobalt/cyan glassmorphic `SOUND` toggle, tactile Web Audio UI feedback, and fixed chapter telemetry (`01 / HERO` → `11 / CONTACT`).
 - **Interactions & Smart Handoff (`scripts/interactions.js`)**: Odometer preloader, Lenis smooth scroll + GSAP ScrollTrigger sync, custom magnetic cursor, holographic pointer tilt, Estimator → Contact Form auto-handoff, pricing spring toggle, and FormSubmit integration.
 - **Fonts**: Google Fonts (`Plus Jakarta Sans`, `Space Grotesk`, `JetBrains Mono`).
 

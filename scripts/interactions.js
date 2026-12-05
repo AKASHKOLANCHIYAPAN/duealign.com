@@ -14,7 +14,10 @@ import { StudioAudio, TelemetryHUD } from './audio-hud.js';
   /* ═══════════════════════════════════════════════════════════════════════
      1. AUDIO, TELEMETRY HUD, PRELOADER & DUAL-PHASE WEBGL BOOT
   ═══════════════════════════════════════════════════════════════════════ */
-  const audio = new StudioAudio(document.getElementById('soundToggle'));
+  const audio = new StudioAudio(
+    document.getElementById('soundToggle'),
+    document.getElementById('bg-music')
+  );
   const hud = new TelemetryHUD(
     document.getElementById('telemetryHud'),
     document.getElementById('telemetryChapter'),
